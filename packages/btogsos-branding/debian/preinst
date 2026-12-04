@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+# Keep Debian's os-release next to ours instead of overwriting base-files' copy.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+    dpkg-divert --package btogsos-branding --add --rename \
+        --divert /usr/lib/os-release.debian /usr/lib/os-release
+fi
+#DEBHELPER#
+exit 0

@@ -1,0 +1,20 @@
+#!/usr/bin/make -f
+export PYTHONDONTWRITEBYTECODE=1
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	python3 _src/gen/gen_colors.py debian/gen
+	python3 -m py_compile _src/btos/*.py
+
+override_dh_auto_clean:
+	rm -rf debian/gen
+
+override_dh_fixperms:
+	dh_fixperms
+	chmod 0755 debian/btogsos-settings/usr/libexec/btogsos/flathub-helper
+	chmod 0755 debian/btogsos-settings/usr/libexec/btogsos/nvidia-helper
+
+override_dh_installsystemd:
+	dh_installsystemd --name=btogsos-nvidia-firstboot

@@ -1,0 +1,3 @@
+files/chromebook-setup usr/lib/btogsos
+files/btogsos-chromebook.default etc/default
+files/btogsos-chromebook-kernel.cfg etc/default/grub.d

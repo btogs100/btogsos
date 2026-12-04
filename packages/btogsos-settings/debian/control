@@ -1,0 +1,24 @@
+Source: btogsos-settings
+Section: kde
+Priority: optional
+Maintainer: @BTOS_MAINTAINER@
+Build-Depends: debhelper-compat (= 13), python3
+Standards-Version: 4.7.0
+Homepage: @BTOS_HOME_URL@
+Rules-Requires-Root: no
+
+Package: btogsos-settings
+Architecture: all
+Depends: ${misc:Depends}, python3, python3-pyqt6, libkf6config-bin, dbus-bin, pkexec,
+ plasma-workspace, btogsos-theme, btogsos-branding, pciutils, curl
+Recommends: btogsos-dock, systemd-zram-generator
+Description: btogsOS defaults and the BtOS Settings app
+ System-wide defaults for new btogsOS users (in /etc/xdg, so users can
+ override everything): btogsOS Dark colours, Papirus icons with orange
+ folders, Aurorae decoration with buttons on the right, modest blur, no file
+ indexing, Konsole profile, Firefox ESR start page and policy, quiet Discover
+ update notifier, compressed RAM swap (zram) for 4 GB machines.
+ .
+ Also provides "BtOS Settings" (Presets, Appearance, Software, Drivers pages),
+ the btosctl command-line tool, and opt-in NVIDIA driver installation
+ (never included in the image; downloaded only when you ask for it).

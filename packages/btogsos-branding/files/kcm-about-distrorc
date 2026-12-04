@@ -1,0 +1,4 @@
+# Info Center → About this System (btogsos-branding)
+[General]
+LogoPath=/usr/share/btogsos/logo/btos-mark-256.png
+Website=@BTOS_HOME_URL@

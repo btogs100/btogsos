@@ -1,0 +1,10 @@
+debian/gen/usr/share/btogsos usr/share
+debian/gen/usr/share/icons usr/share
+debian/gen/usr/share/wallpapers usr/share
+debian/gen/usr/share/plymouth usr/share
+files/os-release usr/lib
+files/issue.d/btogsos.issue etc/issue.d
+files/sddm/10-btogsos.conf etc/sddm.conf.d
+files/sddm/theme.conf.user usr/share/sddm/themes/breeze
+files/grub/btogsos.cfg etc/default/grub.d
+files/kcm-about-distrorc etc/xdg

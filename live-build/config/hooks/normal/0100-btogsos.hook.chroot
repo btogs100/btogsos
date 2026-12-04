@@ -1,0 +1,20 @@
+#!/bin/sh
+# btogsOS image tweaks, run inside the chroot by live-build.
+set -e
+echo "I: btogsOS hook"
+
+# Installer launcher on the live desktop (Calamares deletes it from the installed system).
+mkdir -p /etc/skel/Desktop
+cp /usr/share/applications/install-btogsos.desktop /etc/skel/Desktop/install-btogsos.desktop
+chmod 0755 /etc/skel/Desktop/install-btogsos.desktop
+
+# Make sure our splash is the default (btogsos-branding's postinst normally did this).
+if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+    plymouth-set-default-theme btogsos || true
+fi
+
+# Show what Calamares will find, for the build log.
+ls -d /usr/lib/*/calamares/modules /usr/lib/calamares/modules 2>/dev/null || echo "W: calamares module dir not found"
+
+# Smaller image.
+apt-get clean

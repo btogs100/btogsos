@@ -1,0 +1,20 @@
+Source: btogsos-live
+Section: admin
+Priority: optional
+Maintainer: @BTOS_MAINTAINER@
+Build-Depends: debhelper-compat (= 13), python3
+Standards-Version: 4.7.0
+Homepage: @BTOS_HOME_URL@
+Rules-Requires-Root: no
+
+Package: btogsos-live
+Architecture: all
+Depends: ${misc:Depends}, btogsos-settings, python3, python3-pyqt6, calamares, sudo, os-prober,
+ libkf6config-bin, dbus-bin
+Description: btogsOS live session: welcome wizard and installer
+ Only for the btogsOS live USB. Logs in automatically, then shows the
+ btogsOS Welcome window: "Try btogsOS" keeps the live session, "Install
+ btogsOS" checks power, storage, internet and other systems (e.g. Ubuntu)
+ and starts the Calamares installer with btogsOS branding.
+ .
+ The installer removes this package from the installed system.

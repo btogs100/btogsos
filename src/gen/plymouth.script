@@ -1,0 +1,66 @@
+# btogsOS Plymouth splash: logo, thin orange progress line, password prompt (LUKS).
+# Text needs the plymouth-label package (pango); images are plain PNGs.
+
+Window.SetBackgroundTopColor(0.118, 0.122, 0.133);     # #1E1F22
+Window.SetBackgroundBottomColor(0.082, 0.086, 0.094);  # #151618
+
+cx = Window.GetX() + Window.GetWidth() / 2;
+cy = Window.GetY() + Window.GetHeight() / 2;
+
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetX(cx - logo.image.GetWidth() / 2);
+logo.sprite.SetY(cy - logo.image.GetHeight() / 2 - 30);
+logo.sprite.SetOpacity(1);
+
+bar_w = 160;
+bar_y = cy + logo.image.GetHeight() / 2 + 24;
+track.image = Image("track.png").Scale(bar_w, 2);
+track.sprite = Sprite(track.image);
+track.sprite.SetPosition(cx - bar_w / 2, bar_y, 1);
+track.sprite.SetOpacity(0.35);
+
+fill.sprite = Sprite();
+fill.sprite.SetPosition(cx - bar_w / 2, bar_y, 2);
+
+fun progress_cb(duration, progress) {
+    w = Math.Int(bar_w * progress);
+    if (w < 2) w = 2;
+    fill.image = Image("bar.png").Scale(w, 2);
+    fill.sprite.SetImage(fill.image);
+}
+Plymouth.SetBootProgressFunction(progress_cb);
+
+# ── password prompt ──
+prompt.sprite = Sprite();
+bullets.sprite = Sprite();
+
+fun display_password_cb(text, nbullets) {
+    prompt.image = Image.Text(text, 0.79, 0.80, 0.81);
+    prompt.sprite.SetImage(prompt.image);
+    prompt.sprite.SetPosition(cx - prompt.image.GetWidth() / 2, bar_y + 30, 3);
+    s = "";
+    for (i = 0; i < nbullets && i < 32; i++) s += "•";
+    bullets.image = Image.Text(s + " ", 1, 0.478, 0.102);
+    bullets.sprite.SetImage(bullets.image);
+    bullets.sprite.SetPosition(cx - bullets.image.GetWidth() / 2, bar_y + 56, 3);
+    prompt.sprite.SetOpacity(1);
+    bullets.sprite.SetOpacity(1);
+}
+
+fun display_normal_cb() {
+    prompt.sprite.SetOpacity(0);
+    bullets.sprite.SetOpacity(0);
+}
+
+Plymouth.SetDisplayPasswordFunction(display_password_cb);
+Plymouth.SetDisplayNormalFunction(display_normal_cb);
+
+# ── messages (e.g. fsck) ──
+msg.sprite = Sprite();
+fun message_cb(text) {
+    msg.image = Image.Text(text, 0.6, 0.62, 0.64);
+    msg.sprite.SetImage(msg.image);
+    msg.sprite.SetPosition(cx - msg.image.GetWidth() / 2, Window.GetY() + Window.GetHeight() - 48, 3);
+}
+Plymouth.SetMessageFunction(message_cb);

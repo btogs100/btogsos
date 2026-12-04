@@ -1,0 +1,24 @@
+Source: btogsos-chromebook
+Section: admin
+Priority: optional
+Maintainer: @BTOS_MAINTAINER@
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: @BTOS_HOME_URL@
+Rules-Requires-Root: no
+
+Package: btogsos-chromebook
+Architecture: all
+Depends: ${misc:Depends}, keyd, alsa-ucm-conf, firmware-sof-signed, pipewire, wireplumber
+Description: btogsOS support for Intel Chromebooks on MrChromebox firmware
+ Hardware glue for Chromebooks such as the Dell Chromebook 3110 (Jasper Lake):
+  * audio: SOF firmware plus the ChromeOS UCM overlay from WeirdTreeThing's
+    alsa-ucm-conf-cros (as used by chromebook-linux-audio), merged into a
+    private copy of ALSA's UCM tree so no file of alsa-ucm-conf is touched
+    (re-merged automatically on updates), plus two WirePlumber fixes
+  * keyboard: keyd mapping for the Chromebook top row and Search key
+    (Search+top row = F1-F10, Search+Backspace = Delete, Search+arrows =
+    Home/End/PgUp/PgDn, Alt+Search = Caps Lock)
+ Everything activates only when the firmware reports a Google device, so the
+ package is harmless on other hardware. Configure in
+ /etc/default/btogsos-chromebook.

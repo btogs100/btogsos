@@ -1,0 +1,6 @@
+debian/gen/usr/share/color-schemes usr/share
+debian/gen/usr/share/konsole usr/share
+debian/gen/usr/share/aurorae usr/share
+debian/gen/usr/share/plasma usr/share
+debian/gen/usr/share/icons usr/share
+debian/gen/usr/share/doc/btogsos-theme usr/share/doc

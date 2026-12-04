@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Install btogsOS
+GenericName=System Installer
+Comment=Install btogsOS on this computer
+Icon=btogsos-logo
+Exec=sudo --preserve-env=WAYLAND_DISPLAY,XDG_RUNTIME_DIR,DISPLAY,XAUTHORITY,QT_QPA_PLATFORM,XDG_SESSION_TYPE calamares
+Terminal=false
+Categories=System;
+Keywords=install;installer;calamares;

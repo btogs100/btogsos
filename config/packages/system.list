@@ -1,0 +1,89 @@
+# Base system. Made for the Chromebook, but boots on ordinary PCs and laptops too.
+# The NVIDIA *driver* is never on the ISO (optional download in the installer);
+# firmware-nvidia-graphics below is only firmware for the open nouveau driver.
+
+# Firmware. Without the right one the graphics driver of that chip can't start, which
+# looks like a hang or black screen right after the loading splash. (0.1.0–0.1.7 had
+# Intel only, so AMD graphics and most non-Intel Wi-Fi didn't work.)
+firmware-linux-free
+firmware-intel-graphics
+firmware-intel-misc
+firmware-intel-sound
+firmware-sof-signed
+firmware-iwlwifi
+firmware-amd-graphics
+firmware-nvidia-graphics
+firmware-misc-nonfree
+firmware-realtek
+firmware-mediatek
+firmware-atheros
+firmware-brcm80211
+firmware-libertas
+firmware-cirrus
+intel-microcode
+amd64-microcode
+
+# Graphics userspace. The image is built without "Recommends", and some of these only
+# come in as recommendations, so name them: OpenGL/EGL (KWin and Plasma need them),
+# Vulkan, video decoding for Intel and AMD, and the X11 bits for the "Plasma (X11)"
+# session and the safe-graphics boot entry.
+libgl1-mesa-dri
+libegl-mesa0
+libglx-mesa0
+mesa-vulkan-drivers
+mesa-va-drivers
+intel-media-va-driver
+xserver-xorg-core
+xserver-xorg-input-libinput
+xserver-xorg-video-fbdev
+xserver-xorg-video-vesa
+
+# audio
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+libspa-0.2-bluetooth
+alsa-utils
+alsa-ucm-conf
+
+# network
+network-manager
+wpasupplicant
+bluez
+
+# boot (UEFI). Secure Boot works through Debian's Microsoft-signed shim, the
+# Debian-signed GRUB and the signed kernel; it also boots with Secure Boot off.
+grub-efi-amd64
+grub-efi-amd64-signed
+# BIOS installs (VirtualBox/older PCs with "EFI" off): GRUB's BIOS files. Coexists with
+# grub-efi-amd64; the installer picks the right one for the machine.
+grub-pc-bin
+shim-signed
+mokutil
+efibootmgr
+os-prober
+plymouth
+plymouth-label
+
+# memory: compressed swap in RAM, important with 4 GB
+systemd-zram-generator
+
+# kernel (live-build also installs it; listed so the meta-package keeps it)
+linux-image-amd64
+
+# basics
+sudo
+locales
+console-setup
+keyboard-configuration
+tzdata
+ca-certificates
+systemd-timesyncd
+bash-completion
+less
+nano
+curl
+usbutils
+pciutils
+exfatprogs

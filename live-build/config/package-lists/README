@@ -1,0 +1,2 @@
+build.sh writes btogsos.list.chroot here from config/packages/live.list plus the
+btogsos-desktop and btogsos-chromebook meta-packages. Do not edit generated files.

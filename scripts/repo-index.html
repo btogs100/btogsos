@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>btogsOS APT repository</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #1E1F22; color: #C9CBCF; font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 720px; margin: 64px auto; padding: 0 24px; }
+  h1 { color: #E2E3E5; font-weight: 650; letter-spacing: -.01em; margin: 0 0 4px; }
+  h1 span { color: #FF7A1A; }
+  p.tag { color: #9A9DA3; margin: 0 0 40px; }
+  pre { background: #2A2C30; border: 1px solid #3A3C41; border-radius: 8px; padding: 16px; overflow-x: auto; color: #E2E3E5; }
+  a { color: #4FD0DE; }
+</style>
+</head>
+<body>
+<main>
+  <h1>btogs<span>OS</span> packages</h1>
+  <p class="tag">A Debian system, cut to fit.</p>
+  <p>This is the APT repository for the <code>btogsos-*</code> packages. Installed btogsOS systems already use it. To add it by hand on Debian 13:</p>
+<pre>sudo curl -fsSLo /usr/share/keyrings/btogsos-archive-keyring.gpg \
+  @REPO_URL@/btogsos-archive-keyring.gpg
+sudo tee /etc/apt/sources.list.d/btogsos.sources &lt;&lt;EOF
+Types: deb
+URIs: @REPO_URL@
+Suites: @REPO_SUITE@
+Components: @REPO_COMPONENT@
+Signed-By: /usr/share/keyrings/btogsos-archive-keyring.gpg
+EOF
+sudo apt update</pre>
+  <p><a href="dists/">dists/</a> · <a href="pool/">pool/</a> · <a href="btogsos-archive-keyring.asc">signing key (ASCII)</a></p>
+</main>
+</body>
+</html>

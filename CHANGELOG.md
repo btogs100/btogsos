@@ -1,0 +1,143 @@
+# Changelog
+
+## 0.1.8
+
+- **Boots on more than Intel machines.** The image only had Intel firmware (it was cut
+  for the Chromebook). AMD graphics can't start without their firmware, which looks like
+  a hang or black screen right after the loading splash, and most non-Intel Wi-Fi had no
+  firmware either. Added firmware for AMD and NVIDIA (nouveau) graphics, Realtek,
+  MediaTek, Atheros, Broadcom and Marvell Wi-Fi/network, Intel and Cirrus audio, plus
+  AMD CPU microcode. This makes the image a few hundred MB bigger.
+- **Graphics drivers named explicitly.** The image is built without "Recommends", and
+  parts of Mesa (OpenGL/EGL, Vulkan, video decoding) and the X11 input/display drivers
+  only come in that way. They're now listed in `config/packages/system.list`.
+- **The btogsOS boot menu shows on every stick.** live-build's own menus (the Debian one)
+  were still on the ISO next to ours, and some setups (Rufus' "ISO mode", which copies
+  files instead of the image, and some firmware) ended up in them. They're removed now,
+  and every place a menu can be read from points at ours (`grub.cfg`,
+  `x86_64-efi/grub.cfg`, `loopback.cfg` for Ventoy/GRUB loopback, ISOLINUX).
+  Tested with a Rufus-ISO-mode-style FAT32 stick under UEFI + Secure Boot.
+- New boot entry **"show boot messages"**: no splash, every start-up step on screen. If
+  btogsOS doesn't start on a machine, this shows where and why.
+- **Safe graphics now works.** It turns graphics drivers off, which Plasma's Wayland
+  session can't run without; the live session now switches to Plasma (X11) for it
+  (`btogsos-live-graphics.service`; `btogsos.x11` on the kernel line does the same).
+- Boot menu rows a bit tighter so all entries fit on small screens.
+- **Builds and tests on GitHub.** `.github/workflows/build.yml` builds the ISO on every
+  push, runs the four boot-menu tests, then boots the live system in a VM for 7 minutes
+  with every start-up message recorded (`scripts/ci-live-test.sh`: serial log,
+  screenshots every 30 s, a summary of failed services). The ISO and the test results are
+  downloadable from the run's page. Each CI build makes its own throwaway signing key.
+
+## 0.1.7
+
+- **The ISO now starts everywhere: VirtualBox, other VMs, USB sticks, BIOS and UEFI.**
+  Earlier versions left the ISO's boot setup to live-build, and the result could be
+  missing the BIOS boot record or the signed UEFI files. VirtualBox VMs start in BIOS
+  mode unless "Enable EFI" is ticked, so they found nothing to boot. `build.sh` now writes
+  the boot setup itself after `lb build` (`scripts/isoboot.sh`):
+  - BIOS: an ISOLINUX menu in the btogsOS colours (live / safe graphics / copy to RAM).
+  - UEFI: Debian's Microsoft-signed shim → Debian-signed GRUB → the themed GRUB menu.
+  - The same hybrid layout as Debian's own ISOs (El Torito BIOS + UEFI, MBR + GPT), so
+    it works burned/attached as a DVD and written to a USB stick with dd/Rufus/Etcher.
+  - The build checks all of this and stops if something is missing or unsigned.
+  Tested in QEMU four ways (BIOS and UEFI with Secure Boot on, each as DVD and as USB):
+  all reach the btogsOS menu and start the kernel.
+- `./build.sh boottest` runs those four boots on your machine and saves screenshots in
+  `out/boot-test/`. `./build.sh bootfix` redoes only the boot setup of the last ISO.
+  (They replace 0.1.6's `sbtest`/`sbfix`.)
+- **Installer: BIOS machines.** The image only had GRUB's UEFI files, so installing on a
+  BIOS machine (including a VirtualBox VM with EFI off) failed at the bootloader step.
+  `grub-pc-bin` is now included.
+- **Installer: Secure Boot on the installed system.** A new step after the bootloader
+  (`shellprocess@secureboot`) makes sure `EFI/btogsos` has the signed shim, GRUB and MOK
+  manager plus a `grub.cfg` pointing at `/boot/grub`, and that the "btogsOS" boot entry
+  points at shim. Before, it depended on how `grub-install` was run.
+- ISO volume label is now `BTOS_LIVE` (dots aren't valid in ISO 9660 labels).
+- `./build.sh verify` accepts versioned kernel names (`/live/vmlinuz-6.12…`) and checks
+  both boot menus; its VM instructions now include VirtualBox.
+- Small code clean-ups (unused imports).
+- No separate `./build.sh deps` needed any more: every step (`check`, `packages`, `repo`,
+  `iso`, `verify`, `bootfix`) installs whichever build tools are missing before it starts,
+  and `boottest` installs QEMU and OVMF itself. A full `./build.sh` already did this.
+
+## 0.1.6
+
+- **Secure Boot fixed for real.** The build no longer trusts live-build to set up the
+  ISO's EFI boot image. After `lb build` it puts Debian's Microsoft-signed shim
+  (`bootx64.efi`), the MOK manager and the Debian-signed GRUB (`grubx64.efi`) into the EFI
+  image itself, rewrites the ISO with the same boot setup, and stops the build if the
+  result isn't signed correctly. Tested here by booting under OVMF with Secure Boot on:
+  an ISO with an unsigned loader is refused ("Access Denied"), the repaired one boots.
+- `./build.sh sbtest` boots your ISO in QEMU with Secure Boot ON and saves
+  `out/secureboot-test.png`. `./build.sh sbfix` repairs an ISO you already built
+  (needs the `build/live` folder from that build). `./build.sh verify` checks the signatures.
+- **The boot menu theme now actually shows on the USB stick.** 0.1.5 hooked it into
+  `theme.cfg`, which live-build only reads in submenus. The theme is now copied straight
+  into the ISO and loaded from `config.cfg`, which the main menu reads first.
+- With Secure Boot on, signed GRUB refuses to load extra fonts, so the menu falls back
+  to GRUB's built-in font. The name and tagline are now part of the header image so the
+  menu still looks right that way (`docs/img/grub-menu-secureboot.png`).
+- New build tools: `mtools`, `dosfstools`, `sbsigntool` (run `./build.sh deps` once).
+
+## 0.1.5
+
+- **New boot menu look.** GRUB now has a btogsOS theme on the USB stick and on installed
+  systems: logo and name on top, the entries in one rounded panel, the selected entry in
+  orange with a cyan edge, a cyan countdown bar and key hints at the bottom. It's generated
+  from the palette like everything else (`src/gen/gen_branding.py`, fonts made with
+  `grub-mkfont`, so `grub-common` is now a build dependency). Screenshot: `docs/img/grub-menu.png`.
+- The installer now sets the graphical GRUB terminal (it was the plain text console).
+  For the old text menu: `GRUB_TERMINAL_OUTPUT=console` in `/etc/default/grub`, then `sudo update-grub`.
+
+## 0.1.4
+
+- **Start menus fixed.** The Classic list and Fullscreen grid menus (and so the macOS- and
+  Ubuntu-style presets) couldn't load, because btogsOS installs without "recommended" packages
+  and three pieces were missing: `plasma-widgets-addons` (it contains the fullscreen grid
+  menu) and the QML modules `org.kde.draganddrop` and `org.kde.kquickcontrolsaddons`.
+- **The dock never breaks on a missing widget again.** A missing widget falls back to the
+  default start menu, a crashing one is skipped, and if the layout still fails a plain default
+  dock is restored. BtOS Settings says which package is missing. A failing dock theme no
+  longer blocks the layout.
+- **Secure Boot.** The USB stick and installed systems now boot through Debian's signed shim
+  and GRUB, so firmware with Secure Boot on no longer says "the selected boot image did not
+  authenticate". `./build.sh verify` checks the signed boot files are on the ISO.
+- **NVIDIA with Secure Boot on:** the driver is signed and its key queued for enrollment
+  (blue "MOK management" screen once, password `btogsos12`) instead of asking you to turn Secure Boot off.
+- `btosctl doctor` checks the start-menu QML modules; `./build.sh verify` checks the menus' files are in the image.
+
+## 0.1.3
+
+- **Opt-in NVIDIA driver.** The ISO still contains no NVIDIA drivers. When an NVIDIA card is found:
+  - btogsOS Welcome → *Before you install* offers "Install the NVIDIA driver for <your card>"; if ticked,
+    the installed system downloads and installs it on first start (shown on the boot splash), then restarts once.
+  - **BtOS Settings → Drivers** (and `btosctl drivers status|install|remove`) installs or removes it any time,
+    and opens at login while an NVIDIA card runs without its driver (can be turned off).
+  - Turing and newer (GTX 16xx, RTX 20xx–50xx, incl. RTX 5060 Ti) get NVIDIA's open-module driver from
+    NVIDIA's Debian 13 repository; GTX 9xx/10xx get Debian 13's own 550 driver; older cards keep the open-source driver.
+- BtOS Settings: explanatory notes use the full page width.
+
+## 0.1.2
+
+Fixes from a full review:
+- **Live USB login:** add `user-setup`; without it live-config can't create the live user, so autologin and the welcome wizard never appeared.
+- **ISO stage:** retitling the boot menu no longer aborts the build when a live-build template has no "Live system" text.
+- **Container build:** always runs the container as real root (`sudo podman`), because rootless podman can't create the device files debootstrap needs. Run the script as your normal user; files are handed back to you even if you used sudo. No longer needs an interactive terminal.
+- **Preflight:** stops early with a clear message on FAT/exFAT/NTFS drives and on `noexec`/`nodev` mounts (typical for USB sticks), and warns about unusual characters in the path.
+- **Welcome wizard:** detects USB-C chargers (Chromebooks) and battery state; hides only once the installer is really running; shows an error instead of vanishing when the installer can't start.
+- **GRUB in the image:** debconf answers stop grub's package scripts from touching UEFI boot entries during the image build; the build log is checked for grub errors.
+- **Dock, "all screens":** extra docks are only kept if Plasma really moved them to the other screen.
+- **`./build.sh check`** also validates the packages named in btogsos-* `Depends`/`Recommends`.
+- **Package versions** are timestamped to the second, so two rebuilds in one minute no longer break the repo step.
+- **`./build.sh verify`** checks installed packages (no more false "nvidia" alarm from the kernel's nvidiafb module).
+- No stray `/.keep` file in the image.
+
+## 0.1.1
+
+- Cyan secondary accent: focus, hover, links, active app in the dock, logo.
+- Live USB: autologin and the btogsOS Welcome wizard (Try / Install), new `btogsos-live` package.
+
+## 0.1.0
+
+- First complete build system: packages, theme, dock, settings, Chromebook support, live-build, Calamares, APT repo, docs.

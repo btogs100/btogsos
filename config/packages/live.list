@@ -1,0 +1,20 @@
+# Only on the live ISO. Calamares removes these from the installed system
+# (see live-build/config/includes.chroot/etc/calamares/modules/packages.conf).
+live-boot
+live-config
+live-config-systemd
+# creates the live user; live-config only Recommends it and we build without Recommends
+user-setup
+calamares
+qml6-module-qtquick
+qml6-module-qtquick-window
+qml6-module-qtquick-layouts
+qml6-module-qtquick-controls
+rsync
+cryptsetup
+dosfstools
+e2fsprogs
+parted
+zstd
+# Graphical partition editor, live session only (useful for shrinking Ubuntu).
+partitionmanager

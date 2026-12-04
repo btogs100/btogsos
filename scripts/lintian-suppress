@@ -1,0 +1,7 @@
+# Expected for a personal distro's config packages; review occasionally.
+initial-upload-closes-no-bugs
+no-manual-page
+debian-changelog-line-too-short
+maintainer-address-causes-mail-loops-or-bounces
+bad-distribution-in-changes-file
+desktop-command-not-in-package

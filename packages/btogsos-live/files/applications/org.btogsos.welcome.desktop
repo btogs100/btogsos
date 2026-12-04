@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=btogsOS Welcome
+GenericName=Try or Install
+Comment=Try btogsOS from the USB stick or install it
+Exec=btos-welcome
+Icon=btogsos-logo
+Categories=System;
+Keywords=install;welcome;live;try;

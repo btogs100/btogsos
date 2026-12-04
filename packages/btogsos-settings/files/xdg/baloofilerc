@@ -1,0 +1,3 @@
+# btogsOS does not ship file indexing; this keeps it off if baloo is ever pulled in.
+[Basic Settings]
+Indexing-Enabled=false

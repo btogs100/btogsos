@@ -1,0 +1,22 @@
+Source: btogsos-branding
+Section: misc
+Priority: optional
+Maintainer: @BTOS_MAINTAINER@
+Build-Depends: debhelper-compat (= 13), python3, librsvg2-bin, fonts-dejavu-core, grub-common
+Standards-Version: 4.7.0
+Homepage: @BTOS_HOME_URL@
+Rules-Requires-Root: no
+
+Package: btogsos-branding
+Architecture: all
+Depends: ${misc:Depends}
+Recommends: plymouth, plymouth-label
+Description: btogsOS identity: name, logo, wallpapers, boot splash
+ Makes a Debian 13 system identify as btogsOS:
+  * /usr/lib/os-release (NAME="btogsOS", ID=btogsos, ID_LIKE=debian);
+    Debian's file is kept as /usr/lib/os-release.debian (dpkg-divert)
+  * the BtOS logo and launcher icons
+  * dark and light btogsOS wallpapers
+  * Plymouth boot splash, SDDM background, GRUB menu name and theme
+ VERSION_CODENAME stays "trixie" so third-party Debian repositories keep
+ working.

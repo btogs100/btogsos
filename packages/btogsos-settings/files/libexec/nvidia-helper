@@ -1,0 +1,156 @@
+#!/bin/bash
+# btogsOS NVIDIA driver helper (root). Called by BtOS Settings / btosctl via
+# pkexec, and by btogsos-nvidia-firstboot.service after an install where the
+# "Install the NVIDIA driver" box was ticked.
+#
+#   nvidia-helper status     what is installed / loaded
+#   nvidia-helper install    install the right driver for this card
+#   nvidia-helper remove     remove NVIDIA driver packages and NVIDIA's repository
+#   nvidia-helper firstboot  install if /var/lib/btogsos/nvidia-pending exists, then reboot
+#
+# Turing+ cards (GTX 16xx, RTX 20xx-50xx) use NVIDIA's Debian 13 repository with
+# open kernel modules (the only option for RTX 50); Maxwell/Pascal/Volta use
+# Debian 13's own driver.
+# Secure Boot on: DKMS signs the module with its own key (/var/lib/dkms/mok.*);
+# we queue that key for enrollment with the one-time password "btogsos12". On the
+# next restart a blue "MOK management" screen asks to enroll it (once).
+set -uo pipefail
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
+
+STATE=/var/lib/btogsos
+PENDING=$STATE/nvidia-pending
+FAILED=$STATE/nvidia-failed
+LOG=/var/log/btogsos-nvidia.log
+REPO=https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64
+MODPROBE=/etc/modprobe.d/btogsos-nvidia.conf
+MOK_PUB=/var/lib/dkms/mok.pub
+MOK_PASSWORD=btogsos12
+
+say() { echo "$*"; if command -v plymouth >/dev/null && plymouth --ping 2>/dev/null; then plymouth display-message --text="$*" || true; fi; }
+die() { say "NVIDIA driver: $1"; echo "$1" >"$FAILED"; exit "${2:-1}"; }
+
+[[ $EUID -eq 0 ]] || { echo "run as root (pkexec $0 $*)" >&2; exit 2; }
+mkdir -p "$STATE"
+
+gpu_line() { lspci -nn -d 10de: 2>/dev/null | grep -E '\[03(00|02|80)\]' | head -n1; }
+flavour() {
+  local l=$1
+  if grep -qE '\b(TU|GA|AD|GB|GH)[0-9]{3}|RTX|GTX 16' <<<"$l"; then echo open
+  elif grep -qE '\b(GM|GP|GV)[0-9]{3}|GTX (9|10)[0-9]{2}|Titan X' <<<"$l"; then echo debian
+  else echo unsupported; fi
+}
+
+online() {
+  local _
+  for _ in $(seq 1 "${1:-1}"); do
+    curl -fsSI --max-time 8 "$REPO/Release" >/dev/null 2>&1 && return 0
+    sleep 3
+  done
+  return 1
+}
+
+do_install() {
+  local line fl
+  line=$(gpu_line) || true
+  [[ -n $line ]] || { echo "No NVIDIA graphics card found."; rm -f "$PENDING"; exit 3; }
+  fl=$(flavour "$line")
+  echo "Card: ${line#*: }"
+  echo "Driver flavour: $fl"
+  [[ $fl != unsupported ]] || die "this card is too old for current NVIDIA drivers; keeping the open-source driver." 4
+  local sb=0
+  if [[ -d /sys/firmware/efi ]] && command -v mokutil >/dev/null && mokutil --sb-state 2>/dev/null | grep -qi 'enabled'; then
+    sb=1
+    echo "Secure Boot is on: the driver will be signed and its key enrolled on the next restart."
+  fi
+  online 20 || die "no internet connection (needed to download the driver)." 5
+  rm -f "$FAILED"
+
+  say "Installing the NVIDIA driver (one-time, about 5-10 minutes)…"
+  apt-get update || die "apt-get update failed."
+  apt-get install -y linux-headers-amd64 openssl || die "could not install kernel headers."
+  if [[ $fl == open ]]; then
+    local deb=/tmp/cuda-keyring.deb
+    curl -fsSLo "$deb" "$REPO/cuda-keyring_1.1-1_all.deb" || die "could not download NVIDIA's repository key."
+    dpkg -i "$deb" || die "could not install NVIDIA's repository key."
+    rm -f "$deb"
+    apt-get update || die "apt-get update failed after adding NVIDIA's repository."
+    apt-get install -y nvidia-driver nvidia-kernel-open-dkms || die "installing nvidia-driver + nvidia-kernel-open-dkms failed."
+  else
+    apt-get install -y nvidia-driver nvidia-kernel-dkms || die "installing Debian's nvidia-driver failed."
+  fi
+  if ! dkms status 2>/dev/null | grep -qi 'nvidia.*installed'; then
+    die "the NVIDIA kernel module did not build for this kernel (dkms status shows no installed module)."
+  fi
+  # Needed for Plasma on Wayland (default in newer drivers, harmless if already set).
+  mkdir -p "$(dirname "$MODPROBE")"
+  printf '# btogsOS: kernel modesetting for Plasma Wayland\noptions nvidia-drm modeset=1 fbdev=1\n' >"$MODPROBE"
+  update-initramfs -u || true
+  rm -f "$PENDING" "$FAILED"
+  if ((sb)); then
+    [[ -r $MOK_PUB ]] || die "Secure Boot is on but DKMS made no signing key ($MOK_PUB)."
+    if mokutil --test-key "$MOK_PUB" 2>&1 | grep -qi 'already enrolled'; then
+      echo "Signing key already enrolled."
+    else
+      printf '%s\n%s\n' "$MOK_PASSWORD" "$MOK_PASSWORD" | mokutil --import "$MOK_PUB" \
+        || die "could not queue the signing key for enrollment (mokutil --import)."
+      echo "MOK_ENROLL_NEEDED"
+      say "On the next restart a blue 'MOK management' screen appears: Enroll MOK → Continue → Yes → password: $MOK_PASSWORD → Reboot."
+    fi
+  fi
+  say "NVIDIA driver installed. Restart to use it."
+}
+
+do_remove() {
+  local pkgs
+  pkgs=$(dpkg-query -W -f '${Package} ${Status}\n' 'nvidia-*' 'libnvidia-*' 'libcuda*' 'xserver-xorg-video-nvidia*' 'cuda-keyring' 2>/dev/null \
+         | awk '/install ok installed/ {print $1}')
+  if [[ -n $pkgs ]]; then
+    # shellcheck disable=SC2086
+    apt-get purge -y $pkgs
+    apt-get autoremove -y --purge
+  fi
+  rm -f /etc/apt/sources.list.d/cuda-debian13-x86_64.list "$MODPROBE" "$PENDING" "$FAILED"
+  update-initramfs -u || true
+  echo "NVIDIA driver removed. Restart to go back to the open-source driver."
+}
+
+do_status() {
+  local line; line=$(gpu_line) || true
+  echo "Card     : ${line:-none}"
+  [[ -n $line ]] && echo "Flavour  : $(flavour "$line")"
+  echo "Loaded   : $([[ -e /proc/driver/nvidia/version ]] && head -n1 /proc/driver/nvidia/version || echo no)"
+  echo "Packages : $(dpkg-query -W -f '${Package} ' nvidia-driver nvidia-kernel-open-dkms nvidia-kernel-dkms 2>/dev/null || true)"
+  echo "DKMS     : $(dkms status 2>/dev/null | grep -i nvidia || echo none)"
+  echo "Pending  : $([[ -e $PENDING ]] && echo yes || echo no)   Failed: $([[ -e $FAILED ]] && cat "$FAILED" || echo no)"
+}
+
+case "${1:-}" in
+  install)   do_install 2>&1 | tee -a "$LOG"; exit "${PIPESTATUS[0]}" ;;
+  remove)    do_remove 2>&1 | tee -a "$LOG"; exit "${PIPESTATUS[0]}" ;;
+  status)    do_status ;;
+  firstboot)
+    [[ -e $PENDING ]] || exit 0
+    {
+      echo "=== first boot $(date -Is) ==="
+      if ! online 30; then
+        say "No internet: the NVIDIA driver will be offered after you log in."
+        exit 0
+      fi
+      if (do_install); then
+        if [[ -r $MOK_PUB ]] && mokutil --sb-state 2>/dev/null | grep -qi enabled; then
+          say "Restarting. On the blue 'MOK management' screen: Enroll MOK → Continue → Yes → password $MOK_PASSWORD → Reboot."
+          sleep 20
+        else
+          say "NVIDIA driver installed. Restarting…"
+          sleep 3
+        fi
+        systemctl --no-block reboot
+      else
+        rm -f "$PENDING"        # don't retry a failing install on every boot
+        say "The NVIDIA driver could not be installed; continuing with the open-source driver."
+        sleep 5
+      fi
+    } 2>&1 | tee -a "$LOG"
+    exit 0 ;;
+  *) echo "usage: $0 status|install|remove|firstboot" >&2; exit 2 ;;
+esac

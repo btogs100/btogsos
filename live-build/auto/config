@@ -1,0 +1,36 @@
+#!/bin/sh
+# live-build configuration for the btogsOS ISO. Values come from config/build.conf
+# (build.sh fills in the placeholders). Run through build.sh, not by hand.
+set -e
+
+lb config noauto \
+  --mode debian \
+  --distribution "@DEBIAN_SUITE@" \
+  --architectures "@ARCH@" \
+  --archive-areas "@ARCHIVE_AREAS@" \
+  --mirror-bootstrap "@MIRROR@" \
+  --mirror-chroot "@MIRROR@" \
+  --mirror-binary "@MIRROR@" \
+  --mirror-chroot-security "@SECURITY_MIRROR@" \
+  --mirror-binary-security "@SECURITY_MIRROR@" \
+  --security true \
+  --updates true \
+  --backports false \
+  --apt-recommends false \
+  --firmware-chroot false \
+  --firmware-binary false \
+  --linux-flavours amd64 \
+  --linux-packages linux-image \
+  --binary-images iso-hybrid \
+  --bootloaders "syslinux,grub-efi" \
+  --uefi-secure-boot enable \
+  --debian-installer none \
+  --memtest none \
+  --win32-loader false \
+  --iso-application "@BTOS_NAME@" \
+  --iso-publisher "@BTOS_NAME@" \
+  --iso-volume "BTOS_LIVE" \
+  --image-name "@BTOS_ID@" \
+  --chroot-squashfs-compression-type "@SQUASHFS_COMPRESSION@" \
+  --bootappend-live "boot=live components quiet splash username=@LIVE_USER@ hostname=@LIVE_HOSTNAME@ locales=@LIVE_LOCALE@ keyboard-layouts=@LIVE_KEYBOARD@ timezone=@LIVE_TIMEZONE@" \
+  "${@}"

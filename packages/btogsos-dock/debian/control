@@ -1,0 +1,23 @@
+Source: btogsos-dock
+Section: kde
+Priority: optional
+Maintainer: @BTOS_MAINTAINER@
+Build-Depends: debhelper-compat (= 13), python3
+Standards-Version: 4.7.0
+Homepage: @BTOS_HOME_URL@
+Rules-Requires-Root: no
+
+Package: btogsos-dock
+Architecture: all
+Depends: ${misc:Depends}, btogsos-settings, btogsos-theme, plasma-workspace, plasma-desktop
+Description: BtOS Dock: a very configurable Plasma 6 dock
+ The btogsOS dock is Plasma's own floating panel with the Icons-only Task
+ Manager, with the system tray and clock at its end (btogsOS has no top bar).
+ This package adds:
+  * the "BtOS Dock" and "BtOS Start Menu" pages of BtOS Settings
+  * a per-user Plasma theme generator for corner roundness (sharp, 8 px,
+    14 px, pill), translucency and the running-app indicator (dot or line)
+  * one-click presets: btogsOS, Windows-style, macOS-style, Ubuntu-style
+    (layout and behaviour only, no third-party artwork)
+  * a tiny "Divider" panel widget
+ It does not use Latte Dock.

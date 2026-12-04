@@ -1,0 +1,4 @@
+# btogsOS background for the Breeze SDDM theme (btogsos-branding).
+[General]
+type=image
+background=/usr/share/wallpapers/btogsOS/contents/images_dark/1920x1080.png

@@ -1,0 +1,19 @@
+# btogsOS Chromebook settings. Apply changes with:
+#   sudo /usr/lib/btogsos/chromebook-setup --force && sudo systemctl restart keyd
+# then log out and in (audio picks up the new UCM path at login).
+
+# auto = only on Google hardware (DMI sys_vendor "Google"), yes = always, no = never
+ENABLE_AUDIO=auto
+ENABLE_KEYBOARD=auto
+
+# The physical top row, left to right, after Esc. Check yours with:
+#   sudo keyd monitor      (press each top-row key; note what it prints)
+# Names: back forward refresh fullscreen overview screenshot brightnessdown
+#        brightnessup mute volumedown volumeup playpause micmute
+#        kbdillumdown kbdillumup none
+# Assumed layout for the Dell Chromebook 3110 (verify!):
+TOPROW="back refresh fullscreen overview brightnessdown brightnessup mute volumedown volumeup"
+
+# keyd device id of the built-in keyboard (AT keyboard = 0001:0001 on most
+# Intel Chromebooks). `sudo keyd monitor` shows it next to each key press.
+KEYBOARD_ID="0001:0001"

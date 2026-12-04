@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+case "$1" in
+    configure|triggered)
+        # No-op on non-Google hardware and inside image builds.
+        /usr/lib/btogsos/chromebook-setup --quiet || true
+        ;;
+esac
+#DEBHELPER#
+exit 0

@@ -1,0 +1,10 @@
+_src/btos/welcome.py usr/lib/btogsos/python/btos
+files/bin/btos-welcome usr/bin
+files/autostart/org.btogsos.welcome.desktop etc/xdg/autostart
+files/applications/org.btogsos.welcome.desktop usr/share/applications
+files/applications/install-btogsos.desktop usr/share/applications
+files/sddm/50-btogsos-live.conf etc/sddm.conf.d
+files/calamares/* etc/calamares
+_docs/DUAL-BOOT.md usr/share/doc/btogsos-live
+files/installer/bootloader-secureboot.sh usr/lib/btogsos/installer
+files/bin/btogsos-live-graphics usr/lib/btogsos

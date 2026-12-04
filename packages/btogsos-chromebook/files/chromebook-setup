@@ -1,0 +1,205 @@
+#!/bin/bash
+# btogsOS Chromebook setup: audio UCM overlay + keyd keyboard map.
+#
+#   chromebook-setup            apply (no-op if nothing changed)
+#   chromebook-setup --force    rebuild everything
+#   chromebook-setup --status   show detection and current state
+#   chromebook-setup --boot     used by btogsos-chromebook-setup.service
+#
+# Audio follows WeirdTreeThing's chromebook-linux-audio (BSD-3-Clause) for
+# Intel SOF platforms such as Jasper Lake: overlay alsa-ucm-conf-cros (ucm2/ on
+# top of ALSA's tree, overrides/ into conf.d/) plus two WirePlumber fixes.
+# Unlike that script it never touches files owned by other packages: the UCM
+# tree is a private copy in /var/lib/btogsos/ucm2, selected for user sessions
+# via ALSA_CONFIG_UCM2 in /etc/environment.d/60-btogsos-ucm.conf (read by
+# systemd --user at login).
+set -euo pipefail
+
+CONF=/etc/default/btogsos-chromebook
+VENDOR=/usr/share/btogsos/chromebook/ucm
+UCM_SRC=/usr/share/alsa/ucm2
+STATE=/var/lib/btogsos
+UCM_DST=$STATE/ucm2
+ENVFILE=/etc/environment.d/60-btogsos-ucm.conf
+WP_DIR=/etc/wireplumber/wireplumber.conf.d
+KEYD_CONF=/etc/keyd/btogsos-chromebook.conf
+STAMP=$STATE/chromebook.stamp
+
+ENABLE_AUDIO=auto ENABLE_KEYBOARD=auto KEYBOARD_ID="0001:0001"
+TOPROW="back refresh fullscreen overview brightnessdown brightnessup mute volumedown volumeup"
+# shellcheck source=/dev/null
+[[ -r $CONF ]] && . "$CONF"
+
+QUIET=0 FORCE=0 BOOT=0
+for a in "$@"; do
+  case $a in
+    --quiet) QUIET=1 ;; --force) FORCE=1 ;; --boot) BOOT=1 ;;
+    --status) MODE=status ;;
+    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
+    *) echo "unknown option $a" >&2; exit 2 ;;
+  esac
+done
+MODE=${MODE:-apply}
+
+log() { ((QUIET)) || echo "btogsos-chromebook: $*"; }
+
+vendor_name() { cat /sys/class/dmi/id/sys_vendor 2>/dev/null || echo unknown; }
+is_google() { local v; v=$(vendor_name); [[ ${v,,} == google* ]]; }
+wanted() { case $1 in yes) return 0 ;; no) return 1 ;; *) is_google ;; esac; }
+in_chroot() { command -v systemd-detect-virt >/dev/null && systemd-detect-virt --quiet --chroot; }
+
+if [[ $MODE == status ]]; then
+  echo "DMI vendor     : $(vendor_name) ($(cat /sys/class/dmi/id/product_name 2>/dev/null || echo ?))"
+  echo "Google device  : $(is_google && echo yes || echo no)"
+  echo "Audio overlay  : ENABLE_AUDIO=$ENABLE_AUDIO, $( [[ -f $ENVFILE ]] && echo "active ($UCM_DST)" || echo inactive)"
+  echo "UCM vendor     : $( [[ -f $VENDOR/SOURCE ]] && cat "$VENDOR/SOURCE" || echo "not shipped")"
+  echo "Keyboard map   : ENABLE_KEYBOARD=$ENABLE_KEYBOARD, $( [[ -f $KEYD_CONF ]] && echo "$KEYD_CONF" || echo none)"
+  echo "keyd service   : $(systemctl is-active keyd 2>/dev/null || echo unknown)"
+  echo "Sound cards    :"; (aplay -l 2>/dev/null | grep '^card' || echo "  none found") | sed 's/^/  /'
+  echo "Kernel driver  :"; (grep -h . /proc/asound/cards 2>/dev/null || true) | sed 's/^/  /'
+  if [[ -d /lib/firmware/intel/sof || -d /usr/lib/firmware/intel/sof ]]; then
+    echo "SOF firmware   : present"
+  else
+    echo "SOF firmware   : MISSING (sudo apt install firmware-sof-signed)"
+  fi
+  if dmesg 2>/dev/null | grep -q "CSE_IPC_RESET_PHASE_1, waiting for: CSE_CSR"; then
+    echo "WARNING        : Intel ME/CSE is disabled in firmware; the audio DSP cannot boot."
+  fi
+  exit 0
+fi
+
+if in_chroot; then
+  log "inside a chroot (image build): skipping hardware setup"
+  exit 0
+fi
+
+ucm_ver=$(dpkg-query -W -f='${Version}' alsa-ucm-conf 2>/dev/null || echo none)
+want_sig="audio=$ENABLE_AUDIO/$(wanted "$ENABLE_AUDIO" && echo on || echo off) ucm=$ucm_ver \
+vendor=$(cat "$VENDOR/SOURCE" 2>/dev/null || echo none) kb=$ENABLE_KEYBOARD/$(wanted "$ENABLE_KEYBOARD" && echo on || echo off) \
+id=$KEYBOARD_ID row=$TOPROW"
+if ((!FORCE)) && [[ -f $STAMP && $(cat "$STAMP") == "$want_sig" ]]; then
+  ((BOOT)) || log "already up to date"
+  exit 0
+fi
+mkdir -p "$STATE"
+
+# ── audio ──────────────────────────────────────────────────────────────────
+setup_audio() {
+  if ! wanted "$ENABLE_AUDIO"; then
+    rm -rf "$UCM_DST"; rm -f "$ENVFILE" "$WP_DIR"/51-btogsos-chromebook-*.conf
+    log "audio overlay off"
+    return
+  fi
+  setup_wireplumber
+  if [[ ! -d $VENDOR/ucm2 ]]; then
+    log "no Chromebook UCM files shipped (built with SKIP_UCM=1); using stock ALSA profiles"
+    rm -f "$ENVFILE"
+    return
+  fi
+  local tmp; tmp=$(mktemp -d "$STATE/ucm2.new.XXXXXX")
+  cp -a "$UCM_SRC/." "$tmp/"
+  cp -a "$VENDOR/ucm2/." "$tmp/"
+  mkdir -p "$tmp/conf.d"
+  cp -a "$VENDOR/overrides/." "$tmp/conf.d/"
+  chmod -R a+rX "$tmp"
+  rm -rf "$UCM_DST.old"; [[ -d $UCM_DST ]] && mv "$UCM_DST" "$UCM_DST.old"
+  mv "$tmp" "$UCM_DST"; rm -rf "$UCM_DST.old"
+  mkdir -p "$(dirname "$ENVFILE")"
+  printf '# btogsos-chromebook: Chromebook UCM profiles (see /usr/lib/btogsos/chromebook-setup)\nALSA_CONFIG_UCM2=%s\n' \
+    "$UCM_DST" >"$ENVFILE"
+  log "audio: UCM overlay ready in $UCM_DST (log out and in, or reboot)"
+}
+
+# WirePlumber 0.5 rules from chromebook-linux-audio/conf/common (BSD-3-Clause):
+# more ALSA headroom avoids overruns on SOF; the "Pro Audio" profile is hidden
+# because it bypasses the UCM routing.
+setup_wireplumber() {
+  mkdir -p "$WP_DIR"
+  cat >"$WP_DIR/51-btogsos-chromebook-headroom.conf" <<'WP'
+# btogsos-chromebook (from WeirdTreeThing/chromebook-linux-audio, BSD-3-Clause)
+monitor.alsa.rules = [
+  {
+    matches = [ { node.name = "~alsa_output.*" } ]
+    actions = { update-props = { api.alsa.headroom = 2048 } }
+  }
+]
+WP
+  cat >"$WP_DIR/51-btogsos-chromebook-no-pro-audio.conf" <<'WP'
+# btogsos-chromebook (from WeirdTreeThing/chromebook-linux-audio, BSD-3-Clause)
+monitor.alsa.rules = [
+  {
+    matches = [ { api.alsa.card.name = "~(sof|avs|acp).*" } ]
+    actions = { update-props = { api.acp.disable-pro-audio = true } }
+  }
+]
+WP
+}
+
+# ── keyboard ───────────────────────────────────────────────────────────────
+action_out() {   # what a top-row key should do
+  case $1 in
+    back|forward|refresh|brightnessdown|brightnessup|mute|volumedown|volumeup|playpause|micmute|kbdillumdown|kbdillumup) echo "$1" ;;
+    fullscreen) echo f11 ;;
+    overview) echo M-w ;;            # Plasma Overview (Meta+W)
+    screenshot) echo sysrq ;;        # Print → Spectacle
+    none) echo noop ;;
+    *) echo "" ;;
+  esac
+}
+native_key() {   # what the key sends if the kernel already maps it to an action
+  case $1 in
+    fullscreen) echo zoom ;; overview) echo scale ;; screenshot|none) echo "" ;; *) echo "$1" ;;
+  esac
+}
+
+setup_keyboard() {
+  if ! wanted "$ENABLE_KEYBOARD"; then
+    rm -f "$KEYD_CONF"; log "keyboard map off"
+    return
+  fi
+  local i=0 main="" meta="" k out nat
+  for k in $TOPROW; do
+    i=$((i + 1))
+    out=$(action_out "$k")
+    [[ -n $out ]] || { log "unknown top-row name '$k' in $CONF (ignored)"; continue; }
+    main+="f$i = $out"$'\n'
+    meta+="f$i = f$i"$'\n'
+    nat=$(native_key "$k")
+    [[ -n $nat ]] && meta+="$nat = f$i"$'\n'
+  done
+  mkdir -p "$(dirname "$KEYD_CONF")"
+  cat >"$KEYD_CONF" <<EOF
+# Generated by btogsos-chromebook from $CONF — edit that file instead,
+# then run: sudo /usr/lib/btogsos/chromebook-setup --force
+[ids]
+k:$KEYBOARD_ID
+
+# Top row: actions by default (works whether the firmware sends F-keys or action keys).
+[main]
+${main}
+# Search held: real F-keys and the missing navigation keys.
+[meta]
+${meta}backspace = delete
+up = pageup
+down = pagedown
+left = home
+right = end
+
+# Alt+Search = Caps Lock
+[alt]
+leftmeta = capslock
+EOF
+  log "keyboard: wrote $KEYD_CONF"
+  if [[ -d /run/systemd/system ]]; then
+    systemctl enable keyd.service >/dev/null 2>&1 || true
+    if ((BOOT)); then
+      systemctl --no-block start keyd.service || true   # we run Before=keyd; just queue it
+    else
+      systemctl restart keyd.service 2>/dev/null || log "keyd did not restart; check: journalctl -u keyd"
+    fi
+  fi
+}
+
+setup_audio
+setup_keyboard
+printf '%s' "$want_sig" >"$STAMP"

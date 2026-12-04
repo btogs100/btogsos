@@ -1,0 +1,16 @@
+Source: btogsos-archive-keyring
+Section: misc
+Priority: optional
+Maintainer: @BTOS_MAINTAINER@
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: @BTOS_HOME_URL@
+Rules-Requires-Root: no
+
+Package: btogsos-archive-keyring
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: OpenPGP key of the btogsOS package repository
+ The public key that signs the btogsOS APT repository. Referenced by
+ /etc/apt/sources.list.d/btogsos.sources through Signed-By.

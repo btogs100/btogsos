@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BtOS Start Menu
+GenericName=Start Menu Settings
+Comment=Compact, fullscreen grid or classic list launcher
+Exec=btos-settings --page startmenu
+Icon=btogsos-app-grid
+Categories=Qt;KDE;Settings;DesktopSettings;
+Keywords=start menu;launcher;kickoff;application menu;btogsos;

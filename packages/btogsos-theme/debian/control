@@ -1,0 +1,24 @@
+Source: btogsos-theme
+Section: kde
+Priority: optional
+Maintainer: @BTOS_MAINTAINER@
+Build-Depends: debhelper-compat (= 13), python3, librsvg2-bin, papirus-icon-theme
+Standards-Version: 4.7.0
+Homepage: @BTOS_HOME_URL@
+Rules-Requires-Root: no
+
+Package: btogsos-theme
+Architecture: all
+Depends: ${misc:Depends}, papirus-icon-theme, breeze-cursor-theme
+Recommends: btogsos-branding
+Description: btogsOS look: colours, dock themes, window decoration, icons
+ The visual identity of the btogsOS Plasma 6 desktop:
+  * colour schemes btogsOS Dark (default) and btogsOS Light
+  * Global Themes org.btogsos.desktop and org.btogsos.desktop.light,
+    including the default "dock only, no top bar" layout and a login splash
+  * Plasma themes btogsos-sharp, btogsos (8 px), btogsos-medium, btogsos-pill:
+    translucent dock with orange running-app dots
+  * Aurorae window decorations with flat buttons, close in the accent colour
+  * icon themes built on Papirus with orange folders (update-safe)
+  * matching Konsole colour schemes
+ All of it is generated from one palette (assets/palette.json).

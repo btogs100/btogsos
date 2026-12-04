@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=btogsOS Welcome
+Comment=Try or install btogsOS
+Exec=btos-welcome
+Icon=btogsos-logo
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
+NoDisplay=true

@@ -1,0 +1,38 @@
+# btogsOS branding for Calamares. Images are the ones btogsos-branding installs.
+---
+componentName: btogsos
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 920px,620px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         "@BTOS_NAME@"
+    shortProductName:    "@BTOS_SHORT@"
+    version:             "@BTOS_VERSION@"
+    shortVersion:        "@BTOS_VERSION@"
+    versionedName:       "@BTOS_NAME@ @BTOS_VERSION@"
+    shortVersionedName:  "@BTOS_SHORT@ @BTOS_VERSION@"
+    bootloaderEntryName: "@BTOS_NAME@"
+    productUrl:          "@BTOS_HOME_URL@"
+    supportUrl:          "@BTOS_SUPPORT_URL@"
+
+images:
+    productLogo:    "/usr/share/btogsos/logo/btos-mark-256.png"
+    productIcon:    "/usr/share/btogsos/logo/btos-mark-64.png"
+    productWelcome: "/usr/share/btogsos/logo/btos-wordmark-dark.png"
+
+slideshow: "show.qml"
+slideshowAPI: 2
+
+style:
+   SidebarBackground:        "#2A2C30"
+   SidebarText:              "#C9CBCF"
+   SidebarTextCurrent:       "#1E1F22"
+   SidebarBackgroundCurrent: "#FF7A1A"
+
+uploadServer:
+    type: "none"

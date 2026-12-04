@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "btogsOS" }],
+        "Category": "Windows and Tasks",
+        "Description": "A thin line that separates groups of widgets in a panel",
+        "Icon": "distribute-horizontal-x",
+        "Id": "org.btogsos.divider",
+        "License": "GPL-3.0-or-later",
+        "Name": "Divider",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

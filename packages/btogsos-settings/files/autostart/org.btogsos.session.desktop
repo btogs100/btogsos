@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=btogsOS session setup
+Comment=Creates ~/.config/btogsosrc on first login
+Exec=btosctl session-start
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

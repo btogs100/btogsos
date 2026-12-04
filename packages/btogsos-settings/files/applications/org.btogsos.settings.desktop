@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=BtOS Settings
+GenericName=Desktop Settings
+Comment=Presets, dock, start menu, dark/light mode and window buttons
+Exec=btos-settings
+Icon=btogsos-logo
+Categories=Qt;KDE;Settings;DesktopSettings;
+Keywords=dock;panel;taskbar;start menu;launcher;preset;theme;dark;light;window buttons;btogsos;
+StartupNotify=true

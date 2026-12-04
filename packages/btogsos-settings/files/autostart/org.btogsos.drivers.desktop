@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=btogsOS driver check
+Comment=Offers the NVIDIA driver when an NVIDIA card has none
+Exec=btosctl drivers check
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

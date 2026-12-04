@@ -1,0 +1,11 @@
+#!/usr/bin/make -f
+LISTS := _config/packages/desktop.list _config/packages/apps.list _config/packages/system.list
+
+%:
+	dh $@
+
+# One source of truth: the package lists that `./build.sh check` verifies.
+override_dh_gencontrol:
+	printf 'btogsos:Depends=%s\n' "$$(sed -e 's/#.*//' -e 's/[[:space:]]//g' -e '/^$$/d' $(LISTS) | sort -u | paste -sd, - | sed 's/,/, /g')" \
+	  >> debian/btogsos-desktop.substvars
+	dh_gencontrol

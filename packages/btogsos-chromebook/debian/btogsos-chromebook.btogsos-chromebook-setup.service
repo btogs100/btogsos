@@ -1,0 +1,15 @@
+[Unit]
+Description=btogsOS Chromebook setup (audio UCM, keyboard map)
+Documentation=file:///usr/share/doc/btogsos-chromebook/README
+ConditionPathExists=/sys/class/dmi/id/sys_vendor
+DefaultDependencies=no
+After=local-fs.target
+Before=keyd.service sound.target display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/btogsos/chromebook-setup --boot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

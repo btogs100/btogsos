@@ -1,0 +1,20 @@
+#!/bin/sh
+# Opt-in Flathub for Discover. Called via pkexec by BtOS Settings / btosctl.
+set -eu
+export DEBIAN_FRONTEND=noninteractive
+case "${1:-}" in
+  enable)
+    apt-get update
+    apt-get install -y --no-install-recommends flatpak plasma-discover-backend-flatpak
+    flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    echo "Flathub enabled. Restart Discover to see Flathub apps."
+    ;;
+  disable)
+    if command -v flatpak >/dev/null 2>&1; then
+      flatpak remote-delete --system --force flathub 2>/dev/null || true
+    fi
+    apt-get remove -y plasma-discover-backend-flatpak || true
+    echo "Flathub disabled. Installed Flatpak apps were left in place (flatpak list)."
+    ;;
+  *) echo "usage: $0 enable|disable" >&2; exit 2 ;;
+esac

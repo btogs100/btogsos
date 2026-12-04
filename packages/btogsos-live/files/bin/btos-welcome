@@ -1,0 +1,3 @@
+#!/bin/sh
+# btogsOS Welcome (live session). --force --windowed to test outside the live USB.
+PYTHONPATH="/usr/lib/btogsos/python${PYTHONPATH:+:$PYTHONPATH}" exec /usr/bin/python3 -m btos.welcome "$@"

@@ -1,0 +1,31 @@
+# System apps + Firefox ESR. Nothing else.
+dolphin
+konsole
+kate
+systemsettings
+plasma-systemmonitor
+kde-spectacle
+ark
+gwenview
+okular
+kinfocenter
+kcalc
+firefox-esr
+
+# Discover: APT (PackageKit) backend only. The flatpak backend is installed
+# on demand by "BtOS Settings → Software → Flathub" (opt-in).
+plasma-discover
+packagekit
+appstream
+
+# archive formats for Ark
+7zip
+unzip
+zip
+
+# media codecs, but no media player
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-ugly
+gstreamer1.0-libav
+libavcodec61

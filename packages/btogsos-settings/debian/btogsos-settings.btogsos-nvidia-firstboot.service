@@ -1,0 +1,16 @@
+[Unit]
+Description=btogsOS: install the NVIDIA driver chosen in the installer
+Documentation=file:///usr/share/doc/btogsos-settings/README.Debian
+ConditionPathExists=/var/lib/btogsos/nvidia-pending
+Wants=network-online.target
+After=network-online.target
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/btogsos/nvidia-helper firstboot
+TimeoutStartSec=45min
+StandardOutput=journal+console
+
+[Install]
+WantedBy=multi-user.target

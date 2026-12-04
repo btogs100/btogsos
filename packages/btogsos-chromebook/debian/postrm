@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    rm -rf /var/lib/btogsos/ucm2 /var/lib/btogsos/chromebook.stamp
+    rm -f /etc/environment.d/60-btogsos-ucm.conf /etc/keyd/btogsos-chromebook.conf \
+          /etc/wireplumber/wireplumber.conf.d/51-btogsos-chromebook-*.conf
+    rmdir /var/lib/btogsos 2>/dev/null || true
+    if [ -d /run/systemd/system ]; then systemctl try-restart keyd.service 2>/dev/null || true; fi
+fi
+#DEBHELPER#
+exit 0

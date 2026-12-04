@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>btogsOS</title>
+<link rel="icon" href="/usr/share/btogsos/logo/btos-mark.svg">
+<style>
+  :root {
+    --base: #1E1F22; --surface: #2A2C30; --border: #3A3C41;
+    --text: #C9CBCF; --strong: #E2E3E5; --muted: #9A9DA3; --accent: #FF7A1A; --on-accent: #1E1F22;
+    --focus: #2EC4D6;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --base: #F4F3F1; --surface: #FFFFFF; --border: #DAD7D2;
+            --text: #2B2D31; --strong: #1E1F22; --muted: #5E6168; --accent: #E0620A; --on-accent: #FFFFFF;
+            --focus: #0A7380;
+            color-scheme: light; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: radial-gradient(1200px 700px at 85% 110%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+                radial-gradient(900px 600px at 5% -10%, color-mix(in srgb, var(--focus) 12%, transparent), transparent 70%), var(--base);
+    color: var(--text); font: 15px/1.5 "Noto Sans", system-ui, sans-serif;
+    display: grid; place-items: center;
+  }
+  main { width: min(640px, 90vw); text-align: center; margin-top: -8vh; }
+  img { width: 56px; height: 56px; }
+  .time { font-size: 64px; font-weight: 300; letter-spacing: -.02em; color: var(--strong); margin: 18px 0 2px; font-variant-numeric: tabular-nums; }
+  .date { color: var(--muted); margin-bottom: 34px; }
+  form { display: flex; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px; }
+  form:focus-within { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent); }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--strong); font: inherit; padding: 8px 10px; }
+  button { border: 0; border-radius: 6px; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600; padding: 0 16px; cursor: pointer; }
+  nav { margin-top: 28px; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--focus); }
+  footer { position: fixed; bottom: 14px; width: 100%; text-align: center; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/usr/share/btogsos/logo/btos-mark.svg" alt="btogsOS">
+  <div class="time" id="t">--:--</div>
+  <div class="date" id="d"></div>
+  <form action="https://duckduckgo.com/" method="get" role="search">
+    <input name="q" placeholder="Search the web" autocomplete="off" autofocus aria-label="Search">
+    <button type="submit">Search</button>
+  </form>
+  <nav>
+    <a href="https://www.debian.org/doc/">Debian docs</a>
+    <a href="https://userbase.kde.org/Plasma">Plasma guide</a>
+    <a href="https://wiki.debian.org/">Debian wiki</a>
+  </nav>
+</main>
+<footer>btogsOS — A Debian system, cut to fit.</footer>
+<script>
+  const t = document.getElementById("t"), d = document.getElementById("d");
+  function tick() {
+    const now = new Date();
+    t.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    d.textContent = now.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });
+  }
+  tick(); setInterval(tick, 10000);
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BtOS Dock
+GenericName=Dock Settings
+Comment=Position, size, corners, translucency, indicators and behaviour of the dock
+Exec=btos-settings --page dock
+Icon=btogsos-launcher
+Categories=Qt;KDE;Settings;DesktopSettings;
+Keywords=dock;panel;taskbar;tray;clock;btogsos;

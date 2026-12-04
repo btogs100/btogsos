@@ -1,0 +1,17 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_install:
+	dh_install
+	if [ -d _vendor_ucm ]; then \
+	  mkdir -p debian/btogsos-chromebook/usr/share/btogsos/chromebook/ucm && \
+	  cp -a _vendor_ucm/. debian/btogsos-chromebook/usr/share/btogsos/chromebook/ucm/ ; \
+	else echo "NOTE: building without Chromebook UCM files (SKIP_UCM=1)"; fi
+
+override_dh_fixperms:
+	dh_fixperms
+	chmod 0755 debian/btogsos-chromebook/usr/lib/btogsos/chromebook-setup
+
+override_dh_installsystemd:
+	dh_installsystemd --name=btogsos-chromebook-setup

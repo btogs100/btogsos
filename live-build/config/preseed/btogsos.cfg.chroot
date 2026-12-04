@@ -1,0 +1,5 @@
+# Debconf answers baked into the image (live-build preseed).
+# Never let grub's package scripts touch UEFI boot entries inside the build chroot;
+# the installer (Calamares bootloader module) creates the btogsos entry itself.
+grub-efi-amd64 grub2/update_nvram boolean false
+grub-efi-amd64 grub2/force_efi_extra_removable boolean false

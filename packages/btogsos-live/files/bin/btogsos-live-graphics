@@ -1,0 +1,13 @@
+#!/bin/sh
+# btogsOS live session: choose the desktop session before the login manager starts.
+# "safe graphics" (nomodeset) or btogsos.x11 on the kernel command line → Plasma (X11),
+# because Plasma's Wayland session needs a working graphics driver. Otherwise Wayland.
+CONF=/etc/sddm.conf.d/60-btogsos-live-session.conf
+if grep -qwE 'nomodeset|btogsos\.x11' /proc/cmdline; then
+  mkdir -p /etc/sddm.conf.d
+  printf '# written at boot by btogsos-live-graphics\n[Autologin]\nSession=plasmax11\n' >"$CONF"
+  echo "btogsos-live-graphics: safe graphics, using the Plasma (X11) session"
+else
+  rm -f "$CONF"
+fi
+exit 0

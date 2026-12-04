@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+    # Boot splash (initramfs is rebuilt through the initramfs-tools trigger).
+    if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+        plymouth-set-default-theme btogsos || true
+        dpkg-trigger --no-await update-initramfs 2>/dev/null || true
+    fi
+    # Refresh the GRUB menu name on installed systems (not inside image builds).
+    if [ -e /boot/grub/grub.cfg ] && command -v update-grub >/dev/null 2>&1; then
+        update-grub || true
+    fi
+fi
+#DEBHELPER#
+exit 0

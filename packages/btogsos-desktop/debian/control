@@ -1,0 +1,25 @@
+Source: btogsos-desktop
+Section: metapackages
+Priority: optional
+Maintainer: @BTOS_MAINTAINER@
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: @BTOS_HOME_URL@
+Rules-Requires-Root: no
+
+Package: btogsos-desktop
+Architecture: all
+Depends: ${misc:Depends}, btogsos-branding, btogsos-theme, btogsos-settings, btogsos-dock,
+ ${btogsos:Depends}
+Recommends: btogsos-archive-keyring, btogsos-chromebook
+Description: btogsOS desktop (meta-package)
+ Installs the complete btogsOS desktop: a trimmed KDE Plasma 6 (Wayland by
+ default, X11 session available), the btogsOS look and dock, the system apps
+ (Dolphin, Konsole, Kate, System Settings, System Monitor, Spectacle, Ark,
+ Gwenview, Okular, Info Center, KCalc), Firefox ESR and Discover (APT only),
+ media codecs, PipeWire audio and zram swap.
+ .
+ Intentionally absent: Baloo indexing, Akonadi/KDE PIM, office suites, mail,
+ games, media players, print/scan tools, NVIDIA drivers.
+ .
+ The dependency list is generated from config/packages/*.list at build time.

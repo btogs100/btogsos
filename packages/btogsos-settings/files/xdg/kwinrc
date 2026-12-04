@@ -1,0 +1,15 @@
+# btogsOS defaults (btogsos-settings). Users override in ~/.config/kwinrc.
+[org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__btogsos-dark
+ButtonsOnLeft=M
+ButtonsOnRight=IAX
+BorderSize=Normal
+
+[Plugins]
+blurEnabled=true
+contrastEnabled=false
+
+[Effect-blur]
+BlurStrength=6
+NoiseStrength=0

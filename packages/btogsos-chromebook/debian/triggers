@@ -1,0 +1,2 @@
+# Re-merge the private UCM tree when alsa-ucm-conf changes.
+interest-noawait /usr/share/alsa/ucm2

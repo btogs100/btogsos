@@ -1,0 +1,11 @@
+[Unit]
+Description=btogsOS live: pick the desktop session (X11 for safe graphics)
+Before=display-manager.service
+ConditionKernelCommandLine=boot=live
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/btogsos/btogsos-live-graphics
+
+[Install]
+WantedBy=multi-user.target

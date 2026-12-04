@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>btogsOS</vendor>
+  <action id="org.btogsos.flathub">
+    <description>Turn Flathub on or off</description>
+    <message>Authentication is required to change where Discover installs software from</message>
+    <icon_name>plasmadiscover</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/btogsos/flathub-helper</annotate>
+  </action>
+</policyconfig>
