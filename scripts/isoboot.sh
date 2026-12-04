@@ -41,7 +41,7 @@ _grub_menu() {  # THEME TITLE KERNEL INITRD APPEND EXTRA -> grub.cfg on stdout
   for f in "$theme"/*.pf2; do echo "loadfont /boot/grub/btogsos-theme/$(basename "$f")"; done
   echo "set theme=/boot/grub/btogsos-theme/theme.txt"
   echo "export theme"
-  local entry
+  local label params
   while IFS='|' read -r label params; do
     echo ""
     echo "menuentry \"${title} (${label})\" --class btogsos {"
@@ -58,7 +58,6 @@ ENTRIES
   echo "if [ \"\$grub_platform\" = \"efi\" ]; then"
   echo "  menuentry \"UEFI Firmware Settings\" { fwsetup }"
   echo "fi"
-  : "$entry"
 }
 
 iso_setup_boot() {
@@ -318,16 +317,16 @@ boot_test() {
               -drive "if=pflash,format=raw,unit=0,file=$code,readonly=on")
   local fails=0
   log "Booting the ISO four ways (1–6 minutes)…"
-  _qemu_shot "BIOS, as a DVD"            "$outdir/boot-bios-dvd.png" 90 "${accel[@]}" -cdrom "$iso" || ((fails++))
+  _qemu_shot "BIOS, as a DVD"            "$outdir/boot-bios-dvd.png" 90 "${accel[@]}" -cdrom "$iso" || fails=$((fails + 1))
   _qemu_shot "BIOS, as a USB stick"      "$outdir/boot-bios-usb.png" 90 "${accel[@]}" \
-    -drive "if=none,id=stick,format=raw,file=$iso,readonly=on" -device qemu-xhci -device usb-storage,drive=stick || ((fails++))
+    -drive "if=none,id=stick,format=raw,file=$iso,readonly=on" -device qemu-xhci -device usb-storage,drive=stick || fails=$((fails + 1))
   cp "$vars" "$tmp/v1.fd"
   _qemu_shot "UEFI + Secure Boot, DVD"   "$outdir/boot-uefi-sb-dvd.png" 150 "${accel[@]}" "${uefi[@]}" \
-    -drive "if=pflash,format=raw,unit=1,file=$tmp/v1.fd" -cdrom "$iso" || ((fails++))
+    -drive "if=pflash,format=raw,unit=1,file=$tmp/v1.fd" -cdrom "$iso" || fails=$((fails + 1))
   cp "$vars" "$tmp/v2.fd"
   _qemu_shot "UEFI + Secure Boot, USB"   "$outdir/boot-uefi-sb-usb.png" 150 "${accel[@]}" "${uefi[@]}" \
     -drive "if=pflash,format=raw,unit=1,file=$tmp/v2.fd" \
-    -drive "if=none,id=stick,format=raw,file=$iso,readonly=on" -device qemu-xhci -device usb-storage,drive=stick || ((fails++))
+    -drive "if=none,id=stick,format=raw,file=$iso,readonly=on" -device qemu-xhci -device usb-storage,drive=stick || fails=$((fails + 1))
   rm -rf "$tmp"
   ((fails == 0)) || die "$fails of 4 boot tests failed; screenshots in ${outdir#"$BTOS_ROOT"/}."
   ok "All four boot tests passed (BIOS and UEFI with Secure Boot, as DVD and as USB stick)."
