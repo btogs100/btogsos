@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: btogsos-website
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./

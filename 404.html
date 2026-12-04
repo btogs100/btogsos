@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found · btogsOS</title>
+<script>
+// Works at a domain root (Codeberg user site, Render) and in a sub-folder
+// (GitHub Pages project site: /btogsos/): find the site's base and load from there.
+(function () {
+  var seg = location.pathname.split("/")[1];
+  var base = /\.github\.io$/.test(location.hostname) && seg ? "/" + seg + "/" : "/";
+  document.write('<base href="' + base + '">');
+})();
+</script>
+<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="style.css"></head>
+<body><main style="display:grid;place-items:center;text-align:center"><div class="page"><img src="assets/logo.svg" alt="" width="72"><h1>404</h1><p>This page was cut a little too close.</p><a class="btn primary" href="./">Back to btogsOS</a></div></main></body></html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>btogsOS — A Debian system, cut to fit.</title>
+<meta name="description" content="btogsOS is a personal Linux distribution built on Debian 13 with a trimmed, dark-first KDE Plasma 6 desktop and one very configurable dock.">
+<meta name="theme-color" content="#1E1F22">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="btogsOS">
+<meta property="og:description" content="A Debian system, cut to fit.">
+<meta property="og:image" content="assets/preview-dark.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home" data-tab="home"><img src="assets/logo.svg" alt=""><span>btogs<b>OS</b></span></a>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <a href="#home" role="tab" data-tab="home">Home</a>
+    <a href="#preview" role="tab" data-tab="preview">Desktop preview</a>
+    <a href="#download" role="tab" data-tab="download">Download</a>
+    <a href="#docs" role="tab" data-tab="docs">Docs</a>
+  </nav>
+  <button class="mode" id="siteMode" aria-label="Switch light/dark">◐</button>
+</header>
+
+<main>
+<!-- ═══ HOME ═══ -->
+<section id="home" class="page" role="tabpanel">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Debian 13 · KDE Plasma 6 · v0.1.8</p>
+      <h1>A Debian system,<br><span class="cut">cut to fit.</span></h1>
+      <p class="lede">btogsOS is a small personal distribution: Debian underneath, a trimmed and quiet Plasma desktop on top, and one dock you can shape into whatever you're used to.</p>
+      <div class="cta">
+        <a class="btn primary" href="#preview" data-tab="preview">Try the desktop preview</a>
+        <a class="btn" href="downloads/btogsos-latest.zip" download>Download source (.zip)</a>
+      </div>
+    </div>
+    <a class="hero-shot" href="#preview" data-tab="preview" aria-label="Open the desktop preview">
+      <img src="assets/preview-dark.jpg" alt="btogsOS desktop: dark wallpaper with an orange glow, a file manager window, and a floating dock" class="shot-dark">
+      <img src="assets/preview-light.jpg" alt="btogsOS desktop in light mode" class="shot-light">
+    </a>
+  </div>
+
+  <div class="grid features">
+    <article class="card"><div class="ico">▭</div><h3>No top bar</h3><p>One floating dock holds your apps, the tray and the clock. Nothing else competes for the screen.</p></article>
+    <article class="card"><div class="ico">⇄</div><h3>Four layouts, one click</h3><p>btogsOS, Windows-style, macOS-style or Ubuntu-style. Layout and behaviour only; your apps stay pinned.</p></article>
+    <article class="card"><div class="ico">◐</div><h3>Dark first, light too</h3><p>Charcoal with orange for the brand and cyan for whatever you're interacting with. Effects switch off for weak graphics.</p></article>
+    <article class="card"><div class="ico">⌁</div><h3>Light on resources</h3><p>No file indexing, no mail or calendar services, compressed swap in RAM. Made for a 4&nbsp;GB Chromebook.</p></article>
+    <article class="card"><div class="ico">⌨</div><h3>Chromebook-aware</h3><p>Top row as media keys, Search+top row for F1–F10, SOF audio profiles, all switched on only on Chromebooks.</p></article>
+    <article class="card"><div class="ico">⛨</div><h3>Secure Boot ready</h3><p>Boots through Debian's signed shim and GRUB, with Secure Boot on or off. Opt-in NVIDIA driver for PCs.</p></article>
+  </div>
+
+  <div class="split">
+    <div>
+      <h2>Try it or install it</h2>
+      <p>Boot the USB stick and you go straight to the desktop: no sign-in. The welcome screen asks one question, try or install. Installing checks your power, storage and any other system on the disk (like Ubuntu) before a guided installer takes over.</p>
+      <a class="link" href="#docs" data-tab="docs">How installing works →</a>
+    </div>
+    <img src="assets/welcome.jpg" alt="The btogsOS welcome screen with Try btogsOS and Install btogsOS choices" loading="lazy">
+  </div>
+</section>
+
+<!-- ═══ PREVIEW ═══ -->
+<section id="preview" class="page" role="tabpanel" hidden>
+  <div class="page-head">
+    <h1>Desktop preview</h1>
+    <p>A small HTML model of the btogsOS desktop. Click the dock, open the start menu, drag windows, and switch layouts. It's a sketch, not the real thing: apps are stand-ins and icons are simplified.</p>
+  </div>
+  <div class="controls" aria-label="Preview options">
+    <label>Layout
+      <select id="pPreset">
+        <option value="btogsos">btogsOS</option>
+        <option value="windows">Windows-style</option>
+        <option value="macos">macOS-style</option>
+        <option value="ubuntu">Ubuntu-style</option>
+      </select></label>
+    <label>Start menu
+      <select id="pMenu">
+        <option value="compact">Compact</option>
+        <option value="grid">Fullscreen grid</option>
+        <option value="list">Classic list</option>
+      </select></label>
+    <label>Mode
+      <select id="pMode"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+    <label>Buttons
+      <select id="pButtons"><option value="right">Right</option><option value="left">Left</option></select></label>
+    <label class="chk"><input type="checkbox" id="pEffects" checked> Blur &amp; translucency</label>
+  </div>
+  <div class="stage-wrap">
+    <div class="desk" id="desk" data-mode="dark" data-preset="btogsos" tabindex="-1" aria-label="btogsOS desktop preview">
+      <div class="windows" id="windows"></div>
+      <div class="menu" id="menu" hidden></div>
+      <div class="dock" id="dock"></div>
+      <div class="traywidget" id="trayWidget" hidden></div>
+    </div>
+  </div>
+  <p class="hint">Tip: click empty desktop to close the menu. Double-click a title bar to maximise.</p>
+</section>
+
+<!-- ═══ DOWNLOAD ═══ -->
+<section id="download" class="page" role="tabpanel" hidden>
+  <div class="page-head">
+    <h1>Get btogsOS</h1>
+    <p>btogsOS is built from one source folder with one command. There's no hosted ISO yet: download the source, then build your own ISO in 30–45 minutes on a normal PC.</p>
+  </div>
+  <div class="dl">
+    <div>
+      <h2>btogsOS <span data-version>0.1.8</span> source</h2>
+      <p>Build scripts, packages, installer and docs in one zip. Unzip it into your home folder (not on a USB stick).</p>
+    </div>
+    <a class="btn primary big" href="downloads/btogsos-latest.zip" download>⭳ Download .zip</a>
+  </div>
+  <div class="steps">
+    <div class="step"><span>1</span><div><h3>Build the ISO</h3>
+      <p>On Debian 13: <code>./build.sh</code>. On any other Linux (needs podman or docker): <code>./scripts/container-build.sh</code>. On Windows: inside WSL2 Debian. Keep the folder in your home directory, not on a USB stick; it needs about 25&nbsp;GB free.</p></div></div>
+    <div class="step"><span>2</span><div><h3>Write it to a USB stick</h3>
+      <p>Linux: <code>sudo dd if=out/btogsos-0.1.8-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code> (check <code>/dev/sdX</code> with <code>lsblk</code> first). Windows: Rufus in DD mode, or balenaEtcher.</p></div></div>
+    <div class="step"><span>3</span><div><h3>Boot and try it</h3>
+      <p>Pick the stick in your firmware's boot menu. Secure Boot can stay on. Choose <em>Try btogsOS</em> to look around without changing anything.</p></div></div>
+  </div>
+  <div class="specs">
+    <h2>What it needs</h2>
+    <table>
+      <tr><th>Processor</th><td>64-bit x86 (amd64), UEFI or BIOS</td></tr>
+      <tr><th>Memory</th><td>4 GB recommended (2 GB minimum for the installer)</td></tr>
+      <tr><th>Storage</th><td>12 GB or more; installs to about 6–7 GB</td></tr>
+      <tr><th>Graphics</th><td>Intel and AMD work out of the box; NVIDIA driver is an optional download</td></tr>
+      <tr><th>Made for</th><td>Dell Chromebook 3100/3110 on MrChromebox UEFI firmware; runs on regular PCs and VMs too</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ DOCS ═══ -->
+<section id="docs" class="page" role="tabpanel" hidden>
+  <div class="page-head"><h1>Docs</h1><p>The short version. The full guides ship in the source folder under <code>docs/</code>.</p></div>
+  <div class="docs">
+    <details open><summary>What's in the box</summary>
+      <p>A trimmed KDE Plasma 6 on Debian 13 (Wayland, with an X11 session as fallback): Dolphin, Konsole, Kate, System Settings, System Monitor, Spectacle, Ark, Gwenview, Okular, Info Center, KCalc, Firefox ESR and Discover. Media codecs are included, no media player. No file indexing, no KDE PIM, no office suite, no games.</p></details>
+    <details><summary>BtOS Settings</summary>
+      <p>One app for the dock (position, size, corners, translucency, indicators, behaviour), tray and clock, start menu (compact, fullscreen grid or classic list), the four presets, dark/light mode, window buttons left or right, effects on/off, Flathub and drivers. The same things work from a terminal: <code>btosctl preset macos</code>, <code>btosctl set Dock.roundness pill</code>, <code>btosctl doctor</code>.</p></details>
+    <details><summary>Installing next to Ubuntu</summary>
+      <p>Back up first (the guide shows a full disk image). Shrink Ubuntu from the live USB, then in the installer choose <em>Manual partitioning</em>: keep the existing EFI partition (mount at <code>/boot/efi</code>, don't format) and create an ext4 <code>/</code> in the free space. GRUB then lists both systems. Rollback steps are in <code>docs/DUAL-BOOT.md</code>.</p></details>
+    <details><summary>Secure Boot</summary>
+      <p>btogsOS boots through Debian's Microsoft-signed shim, Debian-signed GRUB and the signed kernel, on the USB stick and after installing. Leave Secure Boot on or off, either works.</p></details>
+    <details><summary>NVIDIA graphics</summary>
+      <p>Not on the ISO. If the installer finds an NVIDIA card it offers to download the driver on first start (or later in BtOS Settings → Drivers). RTX 20–50 series get NVIDIA's open-module driver; GTX 9xx/10xx get Debian's. With Secure Boot on, a blue "MOK management" screen asks once to enroll the driver's key: Enroll MOK → Continue → Yes → password <code>btogsos12</code>.</p></details>
+    <details><summary>Chromebook keys</summary>
+      <p>The top row works as back, refresh, full screen, overview, brightness and volume. Hold Search for F1–F10. Search+Backspace is Delete, Search+arrows are Home/End/Page Up/Page Down, Alt+Search is Caps Lock. If a key does the wrong thing, run <code>sudo keyd monitor</code> and adjust <code>/etc/default/btogsos-chromebook</code>.</p></details>
+    <details><summary>Updates</summary>
+      <p>Debian packages update as on any Debian 13. btogsOS's own packages come from a signed APT repository you can host for free (for example on GitHub Pages or Codeberg Pages). Updates arrive through Discover or <code>sudo apt full-upgrade</code>.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <img src="assets/logo.svg" alt="">
+  <span>btogsOS — A Debian system, cut to fit.</span>
+  <span class="muted">Built on Debian and KDE Plasma. Not affiliated with Debian, KDE, Microsoft, Apple or Canonical.</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
