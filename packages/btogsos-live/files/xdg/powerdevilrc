@@ -1,0 +1,24 @@
+# Live session only (btogsos-live, removed by the installer): no dimming, no screen
+# off, no automatic sleep while you try btogsOS or install it.
+# Plasma 6 powerdevil keys. Verify on the image: kreadconfig6 --file powerdevilrc
+#   --group AC --group Display --key DimDisplayWhenIdle  → false
+[AC][Display]
+DimDisplayWhenIdle=false
+TurnOffDisplayWhenIdle=false
+
+[AC][SuspendAndShutdown]
+AutoSuspendAction=0
+
+[Battery][Display]
+DimDisplayWhenIdle=false
+TurnOffDisplayWhenIdle=false
+
+[Battery][SuspendAndShutdown]
+AutoSuspendAction=0
+
+[LowBattery][Display]
+DimDisplayWhenIdle=false
+TurnOffDisplayWhenIdle=false
+
+[LowBattery][SuspendAndShutdown]
+AutoSuspendAction=0

@@ -62,11 +62,11 @@ log=$OUT/serial.log
   echo "btogsOS live boot test: $(basename "$ISO"), ${SECS}s, KVM $([[ -w /dev/kvm ]] && echo yes || echo no)"
   echo
   echo "== Milestones"
-  for m in "Run /init" "live-boot" "Mounting.*squashfs\|filesystem.squashfs" "Reached target.*Basic System" \
-           "Reached target.*Multi-User" "Started.*Simple Desktop Display Manager\|Started sddm" \
-           "Reached target.*Graphical" "Started.*btogsOS"; do
+  for m in "Run /init" "filesystem.squashfs" "Reached target.*Basic System" "Startup finished" \
+           "Started.*sddm\|Simple Desktop Display Manager" "Reached target.*Graphical\|graphical.target"; do
     if grep -aq "$m" "$log"; then echo "  ok      $m"; else echo "  MISSING $m"; fi
   done
+  grep -aq "login: " "$log" && echo "  note    a text login prompt appeared on the serial console (normal; check screenshots for the desktop)"
   echo
   echo "== Failures"
   grep -a -E "FAILED|Failed to start|failed with result|Kernel panic|Unable to find a medium|\(initramfs\)|Emergency|Dependency failed|segfault|core dumped" "$log" \

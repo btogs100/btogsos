@@ -8,6 +8,15 @@ mkdir -p /etc/skel/Desktop
 cp /usr/share/applications/install-btogsos.desktop /etc/skel/Desktop/install-btogsos.desktop
 chmod 0755 /etc/skel/Desktop/install-btogsos.desktop
 
+# Login manager. sddm's own setup only enables itself when it is picked as the
+# default display manager, which doesn't happen in an unattended image build: the
+# first CI build booted to a text login prompt. Do it explicitly (the installed
+# system is copied from this image, so it gets the same).
+echo /usr/bin/sddm > /etc/X11/default-display-manager
+ln -sf /usr/lib/systemd/system/sddm.service /etc/systemd/system/display-manager.service
+ln -sf /usr/lib/systemd/system/graphical.target /etc/systemd/system/default.target
+[ -f /usr/lib/systemd/system/sddm.service ] || { echo "E: sddm.service missing"; exit 1; }
+
 # Make sure our splash is the default (btogsos-branding's postinst normally did this).
 if command -v plymouth-set-default-theme >/dev/null 2>&1; then
     plymouth-set-default-theme btogsos || true

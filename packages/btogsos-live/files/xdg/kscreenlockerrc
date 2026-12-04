@@ -1,0 +1,5 @@
+# Live session only (btogsos-live, removed by the installer): never lock the screen.
+# The live user has no password you know, so a locked screen couldn't be unlocked.
+[Daemon]
+Autolock=false
+LockOnResume=false

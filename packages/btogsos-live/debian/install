@@ -8,3 +8,5 @@ files/calamares/* etc/calamares
 _docs/DUAL-BOOT.md usr/share/doc/btogsos-live
 files/installer/bootloader-secureboot.sh usr/lib/btogsos/installer
 files/bin/btogsos-live-graphics usr/lib/btogsos
+files/xdg/kscreenlockerrc etc/xdg
+files/xdg/powerdevilrc etc/xdg
