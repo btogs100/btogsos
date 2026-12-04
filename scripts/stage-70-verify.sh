@@ -46,9 +46,9 @@ stage_verify() {
     # open nouveau driver, firmware-nvidia-graphics, is wanted). baloo: its libraries come
     # in as dependencies of Dolphin/Plasma; indexing itself is off (/etc/xdg/baloofilerc).
     local hits
-    hits=$(grep -iE '^[a-z0-9.+-]*akonadi' <<<"$pkgs" | head -3 | tr '\n' ' ')
+    hits=$(grep -iE '^[a-z0-9.+-]*akonadi' <<<"$pkgs" | head -3 | tr '\n' ' ' || true)
     [[ -z $hits ]] && ok "no akonadi packages" || warn "image contains akonadi packages: $hits"
-    hits=$(grep -iE '^[a-z0-9.+-]*nvidia' <<<"$pkgs" | grep -v '^firmware-nvidia-graphics$' | head -3 | tr '\n' ' ')
+    hits=$(grep -iE '^[a-z0-9.+-]*nvidia' <<<"$pkgs" | grep -v '^firmware-nvidia-graphics$' | head -3 | tr '\n' ' ' || true)
     [[ -z $hits ]] && ok "no NVIDIA driver packages" || warn "image contains NVIDIA driver packages: $hits"
     if unsquashfs -cat "$tmp/fs.squashfs" etc/xdg/baloofilerc 2>/dev/null | grep -q 'Indexing-Enabled=false'; then
       ok "file indexing (baloo) is switched off"
