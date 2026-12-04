@@ -3,3 +3,8 @@
 [Daemon]
 Autolock=false
 LockOnResume=false
+
+# (btogsos-settings' version of this file, which btogsos-live replaces while the live
+# session runs, only sets the lock-screen wallpaper; kept here too.)
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///usr/share/wallpapers/btogsOS/

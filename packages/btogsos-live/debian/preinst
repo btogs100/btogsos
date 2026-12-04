@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+# btogsos-settings owns /etc/xdg/kscreenlockerrc; the live session needs a version that
+# never locks. Divert it while btogsos-live is installed (only on the live USB); the
+# installer removes btogsos-live, which puts the btogsos-settings file back.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+    dpkg-divert --package btogsos-live --add --rename \
+        --divert /etc/xdg/kscreenlockerrc.btogsos-settings /etc/xdg/kscreenlockerrc
+fi
+#DEBHELPER#
+exit 0
