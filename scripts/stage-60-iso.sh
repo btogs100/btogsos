@@ -58,19 +58,24 @@ EOF
     || { tail -n 30 "$BTOS_BUILD/logs/lb-config.log" >&2; die "lb config failed." "See build/logs/lb-config.log"; }
 
   log "Running lb build (30–90 min; full output in build/logs/lb-build.log)…"
-  set +e
-  (cd "$live" && as_root lb build) 2>&1 | tee "$BTOS_BUILD/logs/lb-build.log" | \
-    grep --line-buffered -E '^(P:|E:|W:)|\[[0-9-]+ [0-9:]+\] lb ' >&2
-  local rc=${PIPESTATUS[0]}
-  set -e
+  # lb's exit code goes through a file: a failing pipeline would trip the ERR trap
+  # before the error summary below could be printed.
+  local rcfile="$BTOS_BUILD/logs/lb-build.rc"
+  { (cd "$live" && as_root lb build); echo $? >"$rcfile"; } 2>&1 | tee "$BTOS_BUILD/logs/lb-build.log" | \
+    { grep --line-buffered -E '^(P:|E:|W:)|\[[0-9-]+ [0-9:]+\] lb ' >&2 || true; }
+  local rc; rc=$(cat "$rcfile" 2>/dev/null || echo 1)
 
   local iso; iso=$(find "$live" -maxdepth 1 -name '*.iso' -print -quit)
   if grep -qE 'grub-install|grub-probe: error|Failed to get canonical path' "$BTOS_BUILD/logs/lb-build.log"; then
     warn "GRUB's package scripts reported errors inside the image build (see lb-build.log, search 'grub')."
   fi
   if ((rc != 0)) || [[ -z $iso ]]; then
-    grep -nE '^E: |Unable to locate|has no installation candidate|dpkg: error|Errors were encountered' \
-      "$BTOS_BUILD/logs/lb-build.log" | tail -n 15 >&2 || true
+    {
+      echo "── first errors in build/logs/lb-build.log, with context ──"
+      grep -nE -B 15 -A 3 'dpkg: error processing|has no installation candidate|Unable to locate package|unmet dependencies|^E: ' \
+        "$BTOS_BUILD/logs/lb-build.log" | head -n 120
+      echo "── end ──"
+    } >&2 || true
     die "live-build did not produce an ISO (exit $rc)." "The lines above are the first real errors; full log: build/logs/lb-build.log"
   fi
 
