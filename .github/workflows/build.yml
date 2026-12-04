@@ -45,6 +45,7 @@ jobs:
           ./scripts/container-build.sh
 
       - name: Boot-menu tests (BIOS/UEFI + Secure Boot, DVD/USB)
+        id: boottest
         if: always()
         run: |
           cd "$BTOS_DIR"
@@ -54,9 +55,10 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm || true
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 ovmf python3-pil xorriso mtools sbsigntool >/dev/null
-          ./build.sh boottest --yes || echo "::warning::boot-menu test failed"
+          ./build.sh boottest --yes
 
       - name: Live system test (boot to desktop, record everything)
+        id: livetest
         if: always()
         run: |
           cd "$BTOS_DIR"
@@ -67,6 +69,44 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           head -n 120 out/live-test/summary.txt >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      # Only an ISO that built and passed all four boot tests becomes a download.
+      - name: Publish the ISO as a GitHub Release
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$BTOS_DIR"
+          . config/build.conf
+          iso=$(ls out/*.iso | head -n1)
+          size=$(stat -c %s "$iso")
+          if [ "$size" -ge 2147483648 ]; then
+            echo "::warning::ISO is $((size / 1048576)) MB; GitHub Releases take files up to 2 GB, not publishing."
+            exit 0
+          fi
+          tag="v${BTOS_VERSION}"
+          # Stable file names, so .../releases/latest/download/btogsos-amd64.iso always works.
+          mkdir -p rel
+          cp "$iso" rel/btogsos-amd64.iso
+          (cd rel && sha256sum btogsos-amd64.iso > btogsos-amd64.iso.sha256)
+          # Notes: this version's section of CHANGELOG.md + how to verify and write it.
+          awk -v v="## ${BTOS_VERSION}" '$0==v{p=1;next} /^## /{if(p)exit} p' CHANGELOG.md > rel/notes.md
+          cat >> rel/notes.md <<NOTES
+
+          ---
+          **Download:** \`btogsos-amd64.iso\` below ($((size / 1048576)) MB). Check it with
+          \`sha256sum -c btogsos-amd64.iso.sha256\`, then write it to a USB stick (dd, Rufus in DD mode, or balenaEtcher).
+          Built from ${GITHUB_SHA::7} by run ${GITHUB_RUN_ID}; passed the BIOS and UEFI + Secure Boot boot tests.
+          NOTES
+          sed -i 's/^          //' rel/notes.md
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" rel/btogsos-amd64.iso rel/btogsos-amd64.iso.sha256 --clobber -R "$GITHUB_REPOSITORY"
+            gh release edit "$tag" --notes-file rel/notes.md --target "$GITHUB_SHA" -R "$GITHUB_REPOSITORY"
+          else
+            gh release create "$tag" rel/btogsos-amd64.iso rel/btogsos-amd64.iso.sha256 \
+              --title "btogsOS ${BTOS_VERSION}" --notes-file rel/notes.md --target "$GITHUB_SHA" --latest -R "$GITHUB_REPOSITORY"
+          fi
+          echo "Published https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Collect test results and logs
         if: always()
