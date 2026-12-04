@@ -23,6 +23,22 @@
   session can't run without; the live session now switches to Plasma (X11) for it
   (`btogsos-live-graphics.service`; `btogsos.x11` on the kernel line does the same).
 - Boot menu rows a bit tighter so all entries fit on small screens.
+- **Fixes found by the first real builds on GitHub:**
+  - The image build stopped with a dpkg error: btogsos-branding set the boot splash
+    before plymouth was set up, so plymouth's setup stopped at a "keep or replace
+    plymouthd.conf?" question. Branding now depends on plymouth, and package installs in
+    the image never stop at such questions.
+  - The GRUB theme added in 0.1.5 was generated but never put in the package, so the
+    ISO's boot setup failed and installed systems had no themed menu.
+  - Two strict-mode errors in the new boot setup and boot test scripts.
+  - When live-build failed, the build stopped before printing the actual error.
+  - The login manager (sddm) is now enabled explicitly in the image instead of relying on
+    Debian's package setup choosing it.
+  - The live session dimmed the screen after 5 minutes and could then lock it (the live
+    user has no password you know). Dimming, screen-off, sleep and locking are off in the
+    live session; installed systems keep the normal behaviour.
+  - `verify` no longer warns about baloo's libraries (indexing is switched off) or about
+    nouveau's firmware.
 - **Builds and tests on GitHub.** `.github/workflows/build.yml` builds the ISO on every
   push, runs the four boot-menu tests, then boots the live system in a VM for 7 minutes
   with every start-up message recorded (`scripts/ci-live-test.sh`: serial log,

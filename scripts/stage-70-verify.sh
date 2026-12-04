@@ -42,13 +42,19 @@ stage_verify() {
       grep -q "/$need\$" <<<"$files" && ok "image has /$need" || warn "image lacks /$need"
     done
     local pkgs; pkgs=$(unsquashfs -cat "$tmp/fs.squashfs" var/lib/dpkg/status 2>/dev/null | awk '/^Package: / {print $2}')
-    for need in baloo akonadi nvidia; do
-      if grep -qiE "^[a-z0-9.+-]*${need}" <<<"$pkgs"; then
-        warn "image contains '$need' packages: $(grep -iE "^[a-z0-9.+-]*${need}" <<<"$pkgs" | head -3 | tr '\n' ' ')"
-      else
-        ok "no $need packages"
-      fi
-    done
+    # akonadi: must not be there. nvidia: the driver must not be there (firmware for the
+    # open nouveau driver, firmware-nvidia-graphics, is wanted). baloo: its libraries come
+    # in as dependencies of Dolphin/Plasma; indexing itself is off (/etc/xdg/baloofilerc).
+    local hits
+    hits=$(grep -iE '^[a-z0-9.+-]*akonadi' <<<"$pkgs" | head -3 | tr '\n' ' ')
+    [[ -z $hits ]] && ok "no akonadi packages" || warn "image contains akonadi packages: $hits"
+    hits=$(grep -iE '^[a-z0-9.+-]*nvidia' <<<"$pkgs" | grep -v '^firmware-nvidia-graphics$' | head -3 | tr '\n' ' ')
+    [[ -z $hits ]] && ok "no NVIDIA driver packages" || warn "image contains NVIDIA driver packages: $hits"
+    if unsquashfs -cat "$tmp/fs.squashfs" etc/xdg/baloofilerc 2>/dev/null | grep -q 'Indexing-Enabled=false'; then
+      ok "file indexing (baloo) is switched off"
+    else
+      warn "file indexing (baloo) is not switched off in /etc/xdg/baloofilerc"
+    fi
   fi
   safe_rm "$tmp"
 
