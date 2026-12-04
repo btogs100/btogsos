@@ -34,7 +34,7 @@
       <p class="lede">btogsOS is a small personal distribution: Debian underneath, a trimmed and quiet Plasma desktop on top, and one dock you can shape into whatever you're used to.</p>
       <div class="cta">
         <a class="btn primary" href="#preview" data-tab="preview">Try the desktop preview</a>
-        <a class="btn" href="downloads/btogsos-latest.zip" download>Download source (.zip)</a>
+        <a class="btn" href="https://github.com/btogs100/btogsos/releases/latest/download/btogsos-amd64.iso">Download ISO</a>
       </div>
     </div>
     <a class="hero-shot" href="#preview" data-tab="preview" aria-label="Open the desktop preview">
@@ -103,22 +103,30 @@
 <section id="download" class="page" role="tabpanel" hidden>
   <div class="page-head">
     <h1>Get btogsOS</h1>
-    <p>btogsOS is built from one source folder with one command. There's no hosted ISO yet: download the source, then build your own ISO in 30–45 minutes on a normal PC.</p>
+    <p>Download the ISO, write it to a USB stick, and start your computer from it. Every ISO here was built automatically from the source and passed boot tests on BIOS and UEFI with Secure Boot before it was published.</p>
   </div>
   <div class="dl">
     <div>
-      <h2>btogsOS <span data-version>0.1.8</span> source</h2>
-      <p>Build scripts, packages, installer and docs in one zip. Unzip it into your home folder (not on a USB stick).</p>
+      <h2>btogsOS <span data-rel-version>0.1.8</span></h2>
+      <p data-rel-info>64-bit PC (amd64) · live USB with installer</p>
     </div>
-    <a class="btn primary big" href="downloads/btogsos-latest.zip" download>⭳ Download .zip</a>
+    <a class="btn primary big" href="https://github.com/btogs100/btogsos/releases/latest/download/btogsos-amd64.iso">⭳ Download ISO</a>
   </div>
+  <p class="dl-more">
+    <a href="https://github.com/btogs100/btogsos/releases/latest/download/btogsos-amd64.iso.sha256">SHA-256 checksum</a> ·
+    <a href="https://github.com/btogs100/btogsos/releases" data-rel-notes>Release notes &amp; older versions</a> ·
+    <a href="downloads/btogsos-latest.zip" download>Source (.zip)</a> ·
+    <a href="https://github.com/btogs100/btogsos">Source on GitHub</a>
+  </p>
   <div class="steps">
-    <div class="step"><span>1</span><div><h3>Build the ISO</h3>
-      <p>On Debian 13: <code>./build.sh</code>. On any other Linux (needs podman or docker): <code>./scripts/container-build.sh</code>. On Windows: inside WSL2 Debian. Keep the folder in your home directory, not on a USB stick; it needs about 25&nbsp;GB free.</p></div></div>
+    <div class="step"><span>1</span><div><h3>Check the download (optional)</h3>
+      <p>Linux: <code>sha256sum -c btogsos-amd64.iso.sha256</code> in the folder with both files. Windows: <code>certutil -hashfile btogsos-amd64.iso SHA256</code> and compare with the checksum file.</p></div></div>
     <div class="step"><span>2</span><div><h3>Write it to a USB stick</h3>
-      <p>Linux: <code>sudo dd if=out/btogsos-0.1.8-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code> (check <code>/dev/sdX</code> with <code>lsblk</code> first). Windows: Rufus in DD mode, or balenaEtcher.</p></div></div>
-    <div class="step"><span>3</span><div><h3>Boot and try it</h3>
-      <p>Pick the stick in your firmware's boot menu. Secure Boot can stay on. Choose <em>Try btogsOS</em> to look around without changing anything.</p></div></div>
+      <p>Linux: <code>sudo dd if=btogsos-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code> (check <code>/dev/sdX</code> with <code>lsblk</code> first; everything on the stick is erased). Windows: Rufus (pick <em>DD mode</em> when it asks) or balenaEtcher.</p></div></div>
+    <div class="step"><span>3</span><div><h3>Start from the stick</h3>
+      <p>Pick the stick in your computer's boot menu (often F12, F11, F8 or Esc right after power-on). Secure Boot can stay on. Choose <em>Try btogsOS</em> to look around without changing anything. If it doesn't start, pick <em>show boot messages</em> in the btogsOS menu to see why.</p></div></div>
+    <div class="step"><span>4</span><div><h3>Or build it yourself</h3>
+      <p>Download the source, then <code>./build.sh</code> on Debian 13, or <code>./scripts/container-build.sh</code> on any other Linux (podman or docker). It needs about 25&nbsp;GB free and takes 30–45 minutes on a normal PC.</p></div></div>
   </div>
   <div class="specs">
     <h2>What it needs</h2>

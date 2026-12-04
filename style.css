@@ -91,6 +91,9 @@ h3 { font-size: 18px; margin: 0 0 6px; }
   border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: inset 4px 0 0 var(--focus); }
 .dl h2 { font-size: 22px; margin-bottom: 4px; }
 .dl p { margin: 0; color: var(--muted); max-width: 34em; }
+.dl-more { max-width: 860px; margin: -14px 0 28px; font-size: 14px; color: var(--muted); }
+.dl-more a { text-decoration: none; }
+.dl-more a:hover { text-decoration: underline; }
 .btn.big { padding: 14px 26px; font-size: 17px; }
 .steps { display: grid; gap: 14px; max-width: 860px; }
 .step { display: flex; gap: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }

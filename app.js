@@ -320,5 +320,23 @@ PRETTY_NAME="btogsOS 0.1.8"<br>NAME="btogsOS"<br>
     },
   };
 
+  /* ── newest release: version, size, date (falls back to the text in the page) ── */
+  fetch("https://api.github.com/repos/btogs100/btogsos/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+    .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then(rel => {
+      const v = String(rel.tag_name || "").replace(/^v/, "");
+      const iso = (rel.assets || []).find(a => a.name === "btogsos-amd64.iso");
+      if (v) $$("[data-rel-version], [data-version]").forEach(e => { e.textContent = v; });
+      const info = $("[data-rel-info]");
+      if (info && iso) {
+        const gb = (iso.size / 1073741824).toFixed(1);
+        const day = new Date(iso.updated_at || rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        info.textContent = `64-bit PC (amd64) · ${gb} GB · built ${day}`;
+      }
+      const notes = $("[data-rel-notes]");
+      if (notes && rel.html_url) notes.href = rel.html_url;
+    })
+    .catch(() => { /* offline or rate-limited: keep the built-in text */ });
+
   show(location.hash.slice(1) || "home");
 })();
