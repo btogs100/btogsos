@@ -61,7 +61,7 @@ EOF
   # lb's exit code goes through a file: a failing pipeline would trip the ERR trap
   # before the error summary below could be printed.
   local rcfile="$BTOS_BUILD/logs/lb-build.rc"
-  { (cd "$live" && as_root lb build); echo $? >"$rcfile"; } 2>&1 | tee "$BTOS_BUILD/logs/lb-build.log" | \
+  { if (cd "$live" && as_root lb build); then echo 0 >"$rcfile"; else echo $? >"$rcfile"; fi; } 2>&1 | tee "$BTOS_BUILD/logs/lb-build.log" | \
     { grep --line-buffered -E '^(P:|E:|W:)|\[[0-9-]+ [0-9:]+\] lb ' >&2 || true; }
   local rc; rc=$(cat "$rcfile" 2>/dev/null || echo 1)
 

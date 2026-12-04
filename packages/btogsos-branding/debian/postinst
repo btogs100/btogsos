@@ -2,7 +2,11 @@
 set -e
 if [ "$1" = configure ]; then
     # Boot splash (initramfs is rebuilt through the initramfs-tools trigger).
-    if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+    # Depends: plymouth makes dpkg configure plymouth first; writing its plymouthd.conf
+    # before that turns it into a "modified conffile" and plymouth's own setup then stops
+    # at a keep/replace question (that broke the first CI build).
+    if command -v plymouth-set-default-theme >/dev/null 2>&1 && \
+       dpkg-query -W -f='${Status}' plymouth 2>/dev/null | grep -q "install ok installed"; then
         plymouth-set-default-theme btogsos || true
         dpkg-trigger --no-await update-initramfs 2>/dev/null || true
     fi

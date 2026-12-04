@@ -17,6 +17,7 @@ lb config noauto \
   --updates true \
   --backports false \
   --apt-recommends false \
+  --apt-options "--yes -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold" \
   --firmware-chroot false \
   --firmware-binary false \
   --linux-flavours amd64 \

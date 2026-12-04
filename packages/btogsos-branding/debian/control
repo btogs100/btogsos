@@ -9,8 +9,8 @@ Rules-Requires-Root: no
 
 Package: btogsos-branding
 Architecture: all
-Depends: ${misc:Depends}
-Recommends: plymouth, plymouth-label
+Depends: ${misc:Depends}, plymouth
+Recommends: plymouth-label
 Description: btogsOS identity: name, logo, wallpapers, boot splash
  Makes a Debian 13 system identify as btogsOS:
   * /usr/lib/os-release (NAME="btogsOS", ID=btogsos, ID_LIKE=debian);
