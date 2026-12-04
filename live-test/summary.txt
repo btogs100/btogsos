@@ -1,0 +1,74 @@
+btogsOS live boot test: btogsos-0.1.8-amd64.iso, 420s, KVM yes
+
+== Milestones
+  ok      Run /init
+  MISSING filesystem.squashfs
+  ok      Reached target.*Basic System
+  ok      Startup finished
+  MISSING Started.*sddm\|Simple Desktop Display Manager
+  ok      Reached target.*Graphical\|graphical.target
+  note    a text login prompt appeared on the serial console (normal; check screenshots for the desktop)
+
+== Failures
+
+== Last 60 lines
+         Starting systemd-update-done.service - Update is Completed...
+[  OK  ] Finished systemd-update-done.service - Update is Completed.
+[  OK  ] Reached target sysinit.target - System Initialization.
+[  OK  ] Started apt-daily.timer - Daily apt download activities.
+[  OK  ] Started apt-daily-upgrade.timer - …y apt upgrade and clean activities.
+[  OK  ] Started dpkg-db-backup.timer - Daily dpkg database backup timer.
+[  OK  ] Started e2scrub_all.timer - Period…Metadata Check for All Filesystems.
+[  OK  ] Started fstrim.timer - Discard unused filesystem blocks once a week.
+[  OK  ] Started logrotate.timer - Daily rotation of log files.
+[  OK  ] Started systemd-tmpfiles-clean.tim…y Cleanup of Temporary Directories.
+[  OK  ] Reached target timers.target - Timer Units.
+[  OK  ] Listening on dbus.socket - D-Bus System Message Bus Socket.
+[  OK  ] Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[  OK  ] Reached target sockets.target - Socket Units.
+[  OK  ] Reached target basic.target - Basic System.
+System is tainted: unmerged-bin
+         Starting accounts-daemon.service - Accounts Service...
+[  OK  ] Started cron.service - Regular background program processing daemon.
+         Starting dbus.service - D-Bus System Message Bus...
+         Starting e2scrub_reap.service - Re…ne ext4 Metadata Check Snapshots...
+[  OK  ] Started keyd.service - key remapping daemon.
+         Starting systemd-logind.service - User Login Management...
+         Starting udisks2.service - Disk Manager...
+e2scrub_reap.service: Deactivated successfully.
+[  OK  ] Finished e2scrub_reap.service - Re…line ext4 Metadata Check Snapshots.
+[   12.190850] input: keyd virtual keyboard as /devices/virtual/input/input6
+input: keyd virtual keyboard as /devices/virtual/input/input6
+[  OK  ] Started dbus.service - D-Bus System Message Bus.
+         Starting NetworkManager.service - Network Manager...
+         Starting wpa_supplicant.service - WPA supplicant...
+[   12.254612] input: keyd virtual pointer as /devices/virtual/input/input7
+input: keyd virtual pointer as /devices/virtual/input/input7
+[  OK  ] Started systemd-logind.service - User Login Management.
+         Starting polkit.service - Authorization Manager...
+[  OK  ] Started wpa_supplicant.service - WPA supplicant.
+[  OK  ] Started polkit.service - Authorization Manager.
+[  OK  ] Started accounts-daemon.service - Accounts Service.
+         Starting systemd-hostnamed.service - Hostname Service...
+[  OK  ] Started udisks2.service - Disk Manager.
+[  OK  ] Started systemd-hostnamed.service - Hostname Service.
+[  OK  ] Listening on systemd-rfkill.socket…ll Switch Status /dev/rfkill Watch.
+         Starting NetworkManager-dispatcher…anager Script Dispatcher Service...
+[  OK  ] Started NetworkManager.service - Network Manager.
+[  OK  ] Reached target network.target - Network.
+         Starting NetworkManager-wait-onlin…ce - Network Manager Wait Online...
+         Starting systemd-user-sessions.service - Permit User Sessions...
+[  OK  ] Finished systemd-user-sessions.service - Permit User Sessions.
+         Starting plymouth-quit-wait.servic…d until boot process finishes up...
+         Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+[  OK  ] Started NetworkManager-dispatcher.… Manager Script Dispatcher Service.
+Received SIGRTMIN+21 from PID 212 (plymouthd).
+[!p]104[?7h[6n[32766;32766H[6nStartup finished in 4.416s (kernel) + 7.992s (userspace) = 12.408s.
+[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 btogsos ttyS0
+
+btogsOS 0.1.8 — A Debian system, cut to fit.
+
+btogsos login: NetworkManager-dispatcher.service: Deactivated successfully.
+systemd-hostnamed.service: Deactivated successfully.
+systemd-localed.service: Deactivated successfully.
