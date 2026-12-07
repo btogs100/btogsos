@@ -1,0 +1,67 @@
+// btogsOS Arch edition: a floating dock at the bottom, like the Debian edition's.
+{
+  "layer": "top",
+  "position": "bottom",
+  "height": 44,
+  "margin-bottom": 8,
+  "margin-left": 120,
+  "margin-right": 120,
+  "spacing": 4,
+  "modules-left": ["image#launcher", "hyprland/workspaces", "custom/install"],
+  "modules-center": ["hyprland/window"],
+  "modules-right": ["tray", "pulseaudio", "network", "battery", "clock", "custom/power"],
+
+  "image#launcher": {
+    "path": "/usr/share/btogsos/launcher.png",
+    "size": 26,
+    "on-click": "fuzzel",
+    "tooltip": false
+  },
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "on-scroll-up": "hyprctl dispatch workspace e-1",
+    "on-scroll-down": "hyprctl dispatch workspace e+1",
+    "persistent-workspaces": { "*": 3 }
+  },
+  "custom/install": {
+    "format": "  Install btogsOS",
+    "exec-if": "test -d /run/archiso",
+    "exec": "echo",
+    "interval": "once",
+    "on-click": "btogsos-install",
+    "tooltip-format": "Start the graphical installer"
+  },
+  "hyprland/window": { "max-length": 60, "separate-outputs": true },
+  "tray": { "icon-size": 18, "spacing": 8 },
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "  muted",
+    "format-icons": { "default": ["", "", ""] },
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  "network": {
+    "format-wifi": "  {essid}",
+    "format-ethernet": "  wired",
+    "format-disconnected": "⚠ offline",
+    "tooltip-format": "{ifname} {ipaddr}",
+    "on-click": "nm-connection-editor"
+  },
+  "battery": {
+    "states": { "warning": 25, "critical": 10 },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "  {capacity}%",
+    "format-icons": ["", "", "", "", ""]
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "format-alt": "{:%a %d %b  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": { "format": { "today": "<span color='#ff7a1a'><b>{}</b></span>" } }
+  },
+  "custom/power": {
+    "format": "⏻",
+    "on-click": "btogsos-power",
+    "tooltip-format": "Lock, log out, restart, shut down"
+  }
+}

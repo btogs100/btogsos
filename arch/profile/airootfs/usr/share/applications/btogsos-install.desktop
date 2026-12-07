@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install btogsOS
+Comment=Install btogsOS on this computer
+Exec=btogsos-install
+Icon=btogsos
+Categories=System;

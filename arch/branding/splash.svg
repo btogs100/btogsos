@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <defs>
+    <radialGradient id="g" cx="0.85" cy="1.1" r="0.9"><stop offset="0" stop-color="#FF7A1A" stop-opacity=".35"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="c" cx="0.05" cy="-0.1" r="0.7"><stop offset="0" stop-color="#2EC4D6" stop-opacity=".18"/><stop offset="1" stop-color="#2EC4D6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="#17181B"/>
+  <rect width="640" height="480" fill="url(#g)"/>
+  <rect width="640" height="480" fill="url(#c)"/>
+  <text x="320" y="70" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="26" fill="#E2E3E5">btogs<tspan fill="#FF7A1A">OS</tspan> <tspan fill="#2EC4D6" font-weight="normal">Arch</tspan></text>
+</svg>

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Every shortcut, searchable. Choosing one runs it where that makes sense.
+fuzzel --dmenu --prompt="Shortcuts › " --width=60 --lines=18 <<'KEYS' | grep -q . || true
+Super+Space        open an app (type to search)
+Super+Enter        terminal
+Super+E            files
+Super+B            web browser
+Super+Q            close the window
+Super+F            full screen
+Super+V            float / tile the window
+Super+J            split the other way
+Super+arrows       move focus
+Super+Shift+arrows move the window
+Super+1 … 9        go to workspace 1 … 9
+Super+Shift+1 … 9  send the window to a workspace
+Super+mouse drag   move (left button) / resize (right button)
+Alt+Tab            next window
+Super+L            lock
+Super+Escape       power menu (log out, restart, shut down)
+Super+Shift+S      screenshot of an area (copied + saved in Pictures)
+Print              screenshot of the screen
+Super+/            this list
+KEYS

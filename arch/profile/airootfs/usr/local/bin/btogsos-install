@@ -1,0 +1,8 @@
+#!/bin/sh
+# Start the Calamares installer as root, on this Wayland session.
+if ! [ -d /run/archiso ]; then
+  zenity --info --text="btogsOS is already installed on this computer." 2>/dev/null; exit 0
+fi
+pgrep -x calamares >/dev/null && exit 0
+exec sudo --preserve-env=WAYLAND_DISPLAY,XDG_RUNTIME_DIR,XDG_SESSION_TYPE,QT_QPA_PLATFORM,DISPLAY,XAUTHORITY \
+  env QT_QPA_PLATFORM=wayland calamares -d

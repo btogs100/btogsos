@@ -1,0 +1,97 @@
+# btogsOS Arch edition: packages on top of Arch's releng list (merged at build time).
+# Everything here is in the official repositories, except calamares (built from the
+# AUR into [btogsos-local] by arch/aur/aur-build.py).
+
+# ── Hyprland desktop ──
+hyprland
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+hyprpaper
+hypridle
+hyprlock
+hyprpolkitagent
+waybar
+fuzzel
+mako
+foot
+xorg-xwayland
+qt6-wayland
+qt5-wayland
+brightnessctl
+playerctl
+grim
+slurp
+wl-clipboard
+zenity
+libnotify
+
+# ── login, session ──
+sddm
+xdg-user-dirs
+xdg-utils
+polkit
+sudo
+
+# ── apps ──
+thunar
+thunar-volman
+thunar-archive-plugin
+tumbler
+gvfs
+file-roller
+firefox
+mousepad
+ristretto
+pavucontrol
+gnome-calculator
+htop
+fastfetch
+
+# ── look ──
+papirus-icon-theme
+adwaita-icon-theme
+gnome-themes-extra
+noto-fonts
+noto-fonts-emoji
+ttf-dejavu
+ttf-jetbrains-mono
+otf-font-awesome
+
+# ── hardware: graphics, sound, network, power ──
+mesa
+vulkan-intel
+vulkan-radeon
+intel-media-driver
+libva-intel-driver
+linux-firmware
+sof-firmware
+alsa-ucm-conf
+intel-ucode
+amd-ucode
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+networkmanager
+network-manager-applet
+bluez
+bluez-utils
+blueman
+power-profiles-daemon
+upower
+zram-generator
+
+# ── disks (for the installer and Files) ──
+udisks2
+dosfstools
+e2fsprogs
+btrfs-progs
+ntfs-3g
+os-prober
+efibootmgr
+grub
+
+# ── installer ──
+calamares
+kpmcore
+python

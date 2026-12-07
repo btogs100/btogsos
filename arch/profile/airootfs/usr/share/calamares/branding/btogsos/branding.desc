@@ -1,0 +1,40 @@
+---
+componentName: btogsos
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 960px,660px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+  productName: btogsOS
+  shortProductName: btogsOS
+  version: 0.1.0 (Arch edition)
+  shortVersion: 0.1.0
+  versionedName: btogsOS Arch 0.1.0
+  shortVersionedName: btogsOS 0.1.0
+  bootloaderEntryName: btogsOS
+  productUrl: https://btogs100.github.io/btogsos/
+  supportUrl: https://github.com/btogs100/btogsos/issues
+  releaseNotesUrl: https://github.com/btogs100/btogsos/releases
+
+images:
+  productLogo: "logo.png"
+  productIcon: "logo.png"
+  productWelcome: "welcome.png"
+
+slideshow: "show.qml"
+slideshowAPI: 2
+
+# Calamares 3.3+ names, then the older ones (unknown keys are ignored)
+style:
+  SidebarBackground: "#1E1F22"
+  SidebarText: "#C9CBCF"
+  SidebarTextCurrent: "#1E1F22"
+  SidebarBackgroundCurrent: "#FF7A1A"
+  sidebarBackground: "#1E1F22"
+  sidebarText: "#C9CBCF"
+  sidebarTextSelect: "#1E1F22"
+  sidebarSelect: "#FF7A1A"

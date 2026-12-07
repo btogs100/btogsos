@@ -1,0 +1,20 @@
+#!/bin/sh
+# Live USB only (btogsos-live.service): create the live user and log it in.
+# Runs at every live boot; nothing here ends up on an installed system.
+set -e
+U=btogsos
+if ! id "$U" >/dev/null 2>&1; then
+  groups=$(for g in wheel audio video input storage network lp; do getent group "$g" >/dev/null && printf '%s,' "$g"; done)
+  useradd -m -G "${groups%,}" -s /bin/bash -c "btogsOS live" "$U"
+  passwd -d "$U" >/dev/null
+fi
+install -m 0440 /dev/stdin /etc/sudoers.d/10-btogsos-live <<SUDO
+$U ALL=(ALL) NOPASSWD: ALL
+SUDO
+mkdir -p /etc/sddm.conf.d
+cat >/etc/sddm.conf.d/10-btogsos-live.conf <<CONF
+[Autologin]
+User=$U
+Session=hyprland.desktop
+Relogin=false
+CONF

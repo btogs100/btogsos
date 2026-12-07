@@ -1,0 +1,14 @@
+#!/bin/sh
+# Started once by Hyprland (exec-once): bar, wallpaper, notifications, tray apps.
+# On the live USB: the welcome window instead of idle/lock.
+waybar &
+hyprpaper &
+mako &
+nm-applet --indicator &
+systemctl --user start hyprpolkitagent 2>/dev/null || /usr/lib/hyprpolkitagent/hyprpolkitagent &
+xdg-user-dirs-update 2>/dev/null
+if [ -d /run/archiso ]; then
+  (sleep 2; btogsos-welcome) &
+else
+  hypridle &
+fi

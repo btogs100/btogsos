@@ -1,0 +1,3 @@
+# Packages from Arch's releng list that the btogsOS live desktop doesn't want.
+# (Exact package names; one per line.)
+cloud-init
