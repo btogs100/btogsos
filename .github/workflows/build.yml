@@ -9,6 +9,7 @@ name: Build btogsOS ISO
 on:
   push:
     branches: [main]
+    paths-ignore: ["arch/**", ".github/workflows/build-arch.yml"]
   workflow_dispatch:
 
 permissions:
