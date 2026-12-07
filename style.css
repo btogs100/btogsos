@@ -89,8 +89,13 @@ h3 { font-size: 18px; margin: 0 0 6px; }
 .dl { display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; max-width: 860px; margin-bottom: 28px;
   padding: 24px 26px; border-radius: 12px; background: var(--surface);
   border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: inset 4px 0 0 var(--focus); }
+.dl > div { flex: 1 1 320px; }
 .dl h2 { font-size: 22px; margin-bottom: 4px; }
-.dl p { margin: 0; color: var(--muted); max-width: 34em; }
+.dl p { margin: 0; color: var(--muted); max-width: 40em; }
+.dl-src { margin-top: -12px; border-color: var(--border); box-shadow: inset 4px 0 0 var(--accent); }
+.dl-src .btn.big { border-color: var(--focus); color: var(--strong); }
+.dl-src .btn.big:hover { background: color-mix(in srgb, var(--focus) 14%, transparent); }
+.muted-v { color: var(--muted); font-weight: 400; font-size: 16px; }
 .dl-more { max-width: 860px; margin: -14px 0 28px; font-size: 14px; color: var(--muted); }
 .dl-more a { text-decoration: none; }
 .dl-more a:hover { text-decoration: underline; }

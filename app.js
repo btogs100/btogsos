@@ -333,6 +333,12 @@ PRETTY_NAME="btogsOS 0.1.8"<br>NAME="btogsOS"<br>
         const day = new Date(iso.updated_at || rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
         info.textContent = `64-bit PC (amd64) · ${gb} GB · built ${day}`;
       }
+      // Source of exactly this ISO when the release has it; otherwise the button keeps
+      // GitHub's zip of the newest source (always there).
+      const src = (rel.assets || []).find(a => a.name === "btogsos-source.zip");
+      const srcBtn = $("[data-src-zip]");
+      if (srcBtn && src) srcBtn.href = src.browser_download_url;
+      else if (srcBtn && rel.tag_name) srcBtn.href = `https://github.com/btogs100/btogsos/archive/refs/tags/${rel.tag_name}.zip`;
       const notes = $("[data-rel-notes]");
       if (notes && rel.html_url) notes.href = rel.html_url;
     })

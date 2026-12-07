@@ -19,8 +19,8 @@ https://btogs100.github.io/btogsos/ (repository Settings → Pages → Source: g
 2. Render → New → Static Site (or Blueprint, which reads `render.yaml`).
 3. Build command: empty. Publish directory: `.`
 
-## Updating the download
-The Download buttons link to `downloads/btogsos-latest.zip`. For a new release, replace that
-file with the new zip (keep the name), and change the version number in `index.html`
-(search for `0.1.8`). If you'd rather not host the zip here, point the two
-`downloads/btogsos-latest.zip` links at a Codeberg release asset instead.
+## Downloads
+The ISO and source buttons link to GitHub Releases of btogs100/btogsos
+(`releases/latest/download/btogsos-amd64.iso` and `.../btogsos-source.zip`). Each tested
+build publishes both there automatically, so the site never needs a new upload.
+The version, size and date next to the button are read from GitHub when the page opens.
