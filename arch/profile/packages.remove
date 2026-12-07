@@ -1,3 +1,13 @@
 # Packages from Arch's releng list that the btogsOS live desktop doesn't want.
 # (Exact package names; one per line.)
 cloud-init
+# console-only extras from releng (the live desktop is graphical)
+brltty
+espeakup
+livecd-sounds
+irssi
+lynx
+grml-zsh-config
+open-vm-tools
+virtualbox-guest-utils-nox
+hyperv

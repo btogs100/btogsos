@@ -121,6 +121,24 @@ cp "$ROOT/assets/logo/btos-mark.svg" "$A/usr/share/icons/hicolor/scalable/apps/b
 
 # boot menus: name, and the BIOS splash
 log "Boot menus"
+# drop the "with speech" entries (espeakup/brltty are not on this ISO)
+find "$P/efiboot" -name '*speech*' -delete 2>/dev/null || true
+for f in "$P"/grub/*.cfg; do
+  [[ -f $f ]] && python3 - "$f" <<'PY'
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+s = re.sub(r"\nmenuentry [^\n]*speech[^\n]*\{.*?\n\}\n", "\n", s, flags=re.S)
+open(p, "w").write(s)
+PY
+done
+for f in "$P"/syslinux/*.cfg; do
+  [[ -f $f ]] && python3 - "$f" <<'PY'
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+s = re.sub(r"\nLABEL [^\n]*speech[^\n]*\n(?:(?!LABEL )[^\n]*\n)*", "\n", s)
+open(p, "w").write(s)
+PY
+done
 { grep -rl "Arch Linux" "$P/efiboot" "$P/grub" "$P/syslinux" 2>/dev/null || true; } | while read -r f; do
   sed -i 's/Arch Linux install medium/btogsOS Arch '"$VERSION"' (live)/g; s/Arch Linux/btogsOS Arch/g' "$f"
 done

@@ -42,7 +42,7 @@ k=/etc/X11/xorg.conf.d/00-keyboard.conf
 layout=$(sed -n 's/.*Option *"XkbLayout" *"\([^"]*\)".*/\1/p' "$k" 2>/dev/null | head -n1)
 variant=$(sed -n 's/.*Option *"XkbVariant" *"\([^"]*\)".*/\1/p' "$k" 2>/dev/null | head -n1)
 mkdir -p /etc/btogsos
-printf 'input {\n    kb_layout = %s\n    kb_variant = %s\n}\n' "${layout:-us}" "$variant" >/etc/btogsos/hypr-keyboard.conf
+printf -- '-- written by the installer\nreturn { layout = "%s", variant = "%s" }\n' "${layout:-us}" "$variant" >/etc/btogsos/hypr-keyboard.lua
 
 log "removing the installer and live-only packages"
 for p in calamares mkinitcpio-archiso; do

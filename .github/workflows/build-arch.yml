@@ -57,13 +57,17 @@ jobs:
           git archive --format=zip --prefix=btogsos/ -o out-arch/btogsos-source.zip "$GITHUB_SHA"
           printf 'btogsOS **Arch edition** %s: Hyprland desktop, Calamares graphical installer.\n\nBuilt from %s by run %s and boot-tested in a VM.\n\n**Download:** `btogsos-arch-x86_64.iso` (%s MB). Secure Boot must be **off** for this edition.\nWrite it to a USB stick with dd, Rufus (DD mode) or balenaEtcher.\n' \
             "$v" "${GITHUB_SHA::7}" "$GITHUB_RUN_ID" "$((size / 1048576))" > notes.md
-          if gh release view arch-latest >/dev/null 2>&1; then
-            gh release upload arch-latest out-arch/btogsos-arch-x86_64.iso out-arch/btogsos-arch-x86_64.iso.sha256 out-arch/btogsos-source.zip --clobber
-            gh release edit arch-latest --title "btogsOS Arch $v" --notes-file notes.md --target "$GITHUB_SHA" --prerelease --latest=false
+          R="$GITHUB_REPOSITORY"
+          git config --global --add safe.directory "$PWD"
+          git tag -f arch-latest "$GITHUB_SHA" && git push -f "https://x-access-token:${GH_TOKEN}@github.com/$R" refs/tags/arch-latest
+          if gh release view arch-latest -R "$R" >/dev/null 2>&1; then
+            gh release upload arch-latest out-arch/btogsos-arch-x86_64.iso out-arch/btogsos-arch-x86_64.iso.sha256 out-arch/btogsos-source.zip --clobber -R "$R"
+            gh release edit arch-latest --title "btogsOS Arch $v" --notes-file notes.md --prerelease --latest=false -R "$R"
           else
             gh release create arch-latest out-arch/btogsos-arch-x86_64.iso out-arch/btogsos-arch-x86_64.iso.sha256 out-arch/btogsos-source.zip \
-              --title "btogsOS Arch $v" --notes-file notes.md --target "$GITHUB_SHA" --prerelease --latest=false
+              --title "btogsOS Arch $v" --notes-file notes.md --verify-tag --prerelease --latest=false -R "$R"
           fi
+          echo "Published https://github.com/$R/releases/tag/arch-latest" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish test results to the ci-results-arch branch
         if: always()
@@ -77,9 +81,11 @@ jobs:
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-results-arch
 
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: always()
         with:
           name: btogsos-arch-iso
+          if-no-files-found: ignore
+          compression-level: 0
           path: |
             out-arch/btogsos-arch-x86_64.iso
             out-arch/btogsos-arch-x86_64.iso.sha256

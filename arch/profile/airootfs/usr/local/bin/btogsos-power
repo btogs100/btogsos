@@ -2,7 +2,7 @@
 choice=$(printf '  Lock\n  Log out\n  Sleep\n  Restart\n  Shut down\n' | fuzzel --dmenu --prompt="Power › " --lines=5 --width=24) || exit 0
 case "$choice" in
   *Lock*) loginctl lock-session; pidof hyprlock || hyprlock ;;
-  *"Log out"*) hyprctl dispatch exit ;;
+  *"Log out"*) hyprctl dispatch 'hl.dsp.exit()' ;;
   *Sleep*) systemctl suspend ;;
   *Restart*) systemctl reboot ;;
   *"Shut down"*) systemctl poweroff ;;
