@@ -66,37 +66,16 @@
 <section id="preview" class="page" role="tabpanel" hidden>
   <div class="page-head">
     <h1>Desktop preview</h1>
-    <p>A small HTML model of the btogsOS desktop. Click the dock, open the start menu, drag windows, and switch layouts. It's a sketch, not the real thing: apps are stand-ins and icons are simplified.</p>
+    <p>A small working version of the btogsOS desktop, right in your browser. Open apps from the dock or the menu, make folders and files, type commands in the terminal, and change the layout in BtOS Settings. Everything you do stays in this browser.</p>
   </div>
-  <div class="controls" aria-label="Preview options">
-    <label>Layout
-      <select id="pPreset">
-        <option value="btogsos">btogsOS</option>
-        <option value="windows">Windows-style</option>
-        <option value="macos">macOS-style</option>
-        <option value="ubuntu">Ubuntu-style</option>
-      </select></label>
-    <label>Start menu
-      <select id="pMenu">
-        <option value="compact">Compact</option>
-        <option value="grid">Fullscreen grid</option>
-        <option value="list">Classic list</option>
-      </select></label>
-    <label>Mode
-      <select id="pMode"><option value="dark">Dark</option><option value="light">Light</option></select></label>
-    <label>Buttons
-      <select id="pButtons"><option value="right">Right</option><option value="left">Left</option></select></label>
-    <label class="chk"><input type="checkbox" id="pEffects" checked> Blur &amp; translucency</label>
+  <div class="os-actions">
+    <a class="btn primary" href="os/" target="_blank" rel="noopener">Open in a new tab ↗</a>
+    <button class="btn" id="osFull" type="button">Full screen</button>
+    <span class="hint">Tip: right-click the desktop · Alt+F1 opens the menu · try <code>btosctl preset macos</code> in the terminal</span>
   </div>
   <div class="stage-wrap">
-    <div class="desk" id="desk" data-mode="dark" data-preset="btogsos" tabindex="-1" aria-label="btogsOS desktop preview">
-      <div class="windows" id="windows"></div>
-      <div class="menu" id="menu" hidden></div>
-      <div class="dock" id="dock"></div>
-      <div class="traywidget" id="trayWidget" hidden></div>
-    </div>
+    <iframe id="osFrame" class="os-frame" data-src="os/?embed" title="btogsOS web desktop" allow="fullscreen" loading="lazy"></iframe>
   </div>
-  <p class="hint">Tip: click empty desktop to close the menu. Double-click a title bar to maximise.</p>
 </section>
 
 <!-- ═══ DOWNLOAD ═══ -->

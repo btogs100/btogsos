@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>btogsOS — web desktop</title>
+<meta name="description" content="Try the btogsOS desktop in your browser: dock, start menu, files, terminal, settings and more.">
+<meta name="theme-color" content="#1E1F22">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="os.css">
+</head>
+<body data-mode="dark">
+<div id="desktop" aria-label="btogsOS desktop">
+  <div id="windows"></div>
+</div>
+<div id="menu" class="menu" hidden></div>
+<nav id="dock" class="dock" aria-label="Dock"></nav>
+<div id="trayWidget" class="traywidget" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<noscript><p style="color:#fff;padding:20px">The btogsOS web desktop needs JavaScript.</p></noscript>
+<script src="os.js"></script>
+</body>
+</html>
