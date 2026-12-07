@@ -69,5 +69,26 @@
     })
     .catch(() => { /* offline or rate-limited: keep the built-in text */ });
 
+  /* ── Arch edition (rolling "arch-latest" pre-release) ── */
+  fetch("https://api.github.com/repos/btogs100/btogsos/releases/tags/arch-latest", { headers: { Accept: "application/vnd.github+json" } })
+    .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then(rel => {
+      const iso = (rel.assets || []).find(a => a.name === "btogsos-arch-x86_64.iso");
+      const m = String(rel.name || "").match(/(\d+\.\d+\.\d+)/);
+      if (m) $$("[data-arch-version]").forEach(e => { e.textContent = m[1]; });
+      const info = $("[data-arch-info]");
+      if (info && iso) {
+        const gb = (iso.size / 1073741824).toFixed(1);
+        const day = new Date(iso.updated_at || rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        info.textContent = `64-bit PC (x86_64) · ${gb} GB · built ${day}`;
+      }
+    })
+    .catch(status => {
+      if (status !== 404) return;               // offline: keep the link as it is
+      const btn = $("[data-arch-iso]"), info = $("[data-arch-info]");
+      if (btn) { btn.setAttribute("aria-disabled", "true"); btn.textContent = "First build in progress"; }
+      if (info) info.textContent = "The first Arch ISO is still being built and tested. Check back soon.";
+    });
+
   show(location.hash.slice(1) || "home");
 })();

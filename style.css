@@ -98,6 +98,12 @@ h3 { font-size: 18px; margin: 0 0 6px; }
 .dl-src .btn.big { border-color: var(--focus); color: var(--strong); }
 .dl-src .btn.big:hover { background: color-mix(in srgb, var(--focus) 14%, transparent); }
 .muted-v { color: var(--muted); font-weight: 400; font-size: 16px; }
+.dl-arch { box-shadow: inset 4px 0 0 var(--focus); }
+.dl-arch p + p { margin-top: 6px; font-size: 14px; }
+.dl-arch .btn.big { border-color: var(--focus); color: var(--strong); }
+.dl-arch .btn.big:hover { background: color-mix(in srgb, var(--focus) 14%, transparent); }
+.dl-arch .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+.tag-new { font-size: 12px; font-weight: 600; vertical-align: middle; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--focus) 18%, transparent); color: var(--focus); }
 .dl-more { max-width: 860px; margin: -14px 0 28px; font-size: 14px; color: var(--muted); }
 .dl-more a { text-decoration: none; }
 .dl-more a:hover { text-decoration: underline; }
