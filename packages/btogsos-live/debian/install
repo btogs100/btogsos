@@ -10,3 +10,5 @@ files/installer/bootloader-secureboot.sh usr/lib/btogsos/installer
 files/bin/btogsos-live-graphics usr/lib/btogsos
 files/xdg/kscreenlockerrc etc/xdg
 files/xdg/powerdevilrc etc/xdg
+files/bin/btogsos-boot-check usr/lib/btogsos
+files/systemd/10-btogsos-live.conf etc/systemd/system.conf.d

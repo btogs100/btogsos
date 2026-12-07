@@ -1,0 +1,12 @@
+[Unit]
+Description=btogsOS live: report on screen if the desktop doesn't start
+After=display-manager.service
+ConditionKernelCommandLine=boot=live
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/btogsos/btogsos-boot-check
+StandardOutput=journal
+
+[Install]
+WantedBy=multi-user.target

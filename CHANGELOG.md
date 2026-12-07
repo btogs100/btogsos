@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.9
+
+- **Faster start on slow machines.** The live system is now compressed with zstd instead
+  of xz. zstd unpacks several times faster, which matters most on Celeron-class CPUs and
+  USB sticks: start-up, the first launch of every app and the installer's copy step all
+  read from it. The ISO is about 10% bigger.
+- **No more frozen loading screen.** If the desktop isn't up 3 minutes after start, the
+  live system closes the splash and shows a report on screen: failed services, what is
+  still starting, the slowest steps, errors, CPU and graphics (`btogsos-boot-check`).
+  It's kept in `/run/btogsos-boot-report.txt` too.
+- In the live session a stuck start-up step gives up after 30 s instead of 90 s.
+- **Releases include the source.** Each release now has `btogsos-source.zip` (the exact
+  source of that ISO) next to `btogsos-amd64.iso`; the website links both.
+
 ## 0.1.8
 
 - **Boots on more than Intel machines.** The image only had Intel firmware (it was cut

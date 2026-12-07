@@ -88,22 +88,25 @@ jobs:
           # Stable file names, so .../releases/latest/download/btogsos-amd64.iso always works.
           mkdir -p rel
           cp "$iso" rel/btogsos-amd64.iso
+          # The source that built this ISO, as a zip with a stable name too.
+          git -C "$GITHUB_WORKSPACE" archive --format=zip --prefix=btogsos/ -o "$PWD/rel/btogsos-source.zip" "$GITHUB_SHA"
           (cd rel && sha256sum btogsos-amd64.iso > btogsos-amd64.iso.sha256)
           # Notes: this version's section of CHANGELOG.md + how to verify and write it.
           awk -v v="## ${BTOS_VERSION}" '$0==v{p=1;next} /^## /{if(p)exit} p' CHANGELOG.md > rel/notes.md
           cat >> rel/notes.md <<NOTES
 
           ---
-          **Download:** \`btogsos-amd64.iso\` below ($((size / 1048576)) MB). Check it with
+          **Download:** \`btogsos-amd64.iso\` below ($((size / 1048576)) MB). \`btogsos-source.zip\` is the
+          source it was built from (unzip, then \`./build.sh\` on Debian 13 or \`./scripts/container-build.sh\`). Check it with
           \`sha256sum -c btogsos-amd64.iso.sha256\`, then write it to a USB stick (dd, Rufus in DD mode, or balenaEtcher).
           Built from ${GITHUB_SHA::7} by run ${GITHUB_RUN_ID}; passed the BIOS and UEFI + Secure Boot boot tests.
           NOTES
           sed -i 's/^          //' rel/notes.md
           if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$tag" rel/btogsos-amd64.iso rel/btogsos-amd64.iso.sha256 --clobber -R "$GITHUB_REPOSITORY"
+            gh release upload "$tag" rel/btogsos-amd64.iso rel/btogsos-amd64.iso.sha256 rel/btogsos-source.zip --clobber -R "$GITHUB_REPOSITORY"
             gh release edit "$tag" --notes-file rel/notes.md --target "$GITHUB_SHA" -R "$GITHUB_REPOSITORY"
           else
-            gh release create "$tag" rel/btogsos-amd64.iso rel/btogsos-amd64.iso.sha256 \
+            gh release create "$tag" rel/btogsos-amd64.iso rel/btogsos-amd64.iso.sha256 rel/btogsos-source.zip \
               --title "btogsOS ${BTOS_VERSION}" --notes-file rel/notes.md --target "$GITHUB_SHA" --latest -R "$GITHUB_REPOSITORY"
           fi
           echo "Published https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"

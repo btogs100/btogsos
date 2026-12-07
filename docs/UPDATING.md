@@ -32,7 +32,7 @@ btogsOS systems get two streams of updates:
 
 ```bash
 # edit what you need (e.g. palette.json, a preset, a package list)
-./build.sh packages repo          # versions are timestamped: 0.1.8+YYYYMMDDHHMMSS
+./build.sh packages repo          # versions are timestamped: 0.1.9+YYYYMMDDHHMMSS
 ./scripts/publish-repo.sh ~/src/btogsos-repo && git -C ~/src/btogsos-repo push
 ```
 On each btogsOS machine: Discover → Updates, or `sudo apt update && sudo apt full-upgrade`.

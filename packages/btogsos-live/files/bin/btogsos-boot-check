@@ -1,0 +1,65 @@
+#!/bin/sh
+# btogsOS live: if the desktop doesn't come up, say so instead of leaving a frozen
+# loading screen. Waits up to 3 minutes for Plasma; if it isn't running by then, closes
+# the boot splash and shows a report on screen (tty3) with what failed and what took long.
+# The report is also kept in /run/btogsos-boot-report.txt.
+set -u
+LIMIT=${BTOGSOS_BOOT_CHECK_SECONDS:-180}
+REPORT=/run/btogsos-boot-report.txt
+
+desktop_up() {
+  pgrep -x plasmashell >/dev/null 2>&1 && return 0
+  # the welcome/installer may run before plasmashell on slow machines
+  pgrep -x kwin_wayland >/dev/null 2>&1 || pgrep -x kwin_x11 >/dev/null 2>&1
+}
+
+t=0
+while [ "$t" -lt "$LIMIT" ]; do
+  desktop_up && exit 0
+  sleep 5; t=$((t + 5))
+done
+desktop_up && exit 0
+
+{
+  echo "================================================================"
+  echo " btogsOS didn't reach the desktop within $((LIMIT / 60)) minutes."
+  echo " Take a photo of this screen (scroll: Shift+PageUp) and send it."
+  echo "================================================================"
+  echo
+  echo "CPU:      $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2-)"
+  echo "Memory:   $(awk '/MemTotal/ {printf "%.1f GB", $2/1048576}' /proc/meminfo)"
+  for d in /sys/class/drm/card[0-9]; do
+    [ -e "$d/device" ] || continue
+    drv=$(basename "$(readlink -f "$d/device/driver" 2>/dev/null)" 2>/dev/null)
+    echo "Graphics: $(basename "$d") $(cat "$d/device/vendor" 2>/dev/null):$(cat "$d/device/device" 2>/dev/null) driver=${drv:-none}"
+  done
+  echo "Kernel:   $(uname -r)   cmdline: $(cat /proc/cmdline)"
+  echo "Login manager: $(systemctl is-active display-manager 2>&1)"
+  echo
+  echo "--- Failed services"
+  systemctl --failed --no-legend --no-pager 2>&1 | head -15
+  echo
+  echo "--- Still starting"
+  systemctl list-jobs --no-legend --no-pager 2>&1 | head -10
+  echo
+  echo "--- Slowest start-up steps"
+  systemd-analyze blame --no-pager 2>/dev/null | head -10
+  echo
+  echo "--- Errors"
+  journalctl -b -p err --no-pager -o short-monotonic 2>/dev/null | tail -n 25
+  echo
+  echo "--- Login manager / desktop"
+  journalctl -b -u display-manager -u sddm --no-pager -o cat 2>/dev/null | tail -n 12
+  echo
+  echo "Ctrl+Alt+F1 goes back to the graphical screen if it shows up later."
+} >"$REPORT" 2>&1
+
+plymouth quit 2>/dev/null || true
+# Show it on tty3 (the screen stays put; a login prompt appears below it).
+if [ -w /dev/tty3 ]; then
+  printf '\033c' >/dev/tty3
+  cat "$REPORT" >/dev/tty3
+  chvt 3 2>/dev/null || true
+fi
+cat "$REPORT" >/dev/console 2>/dev/null || true
+exit 0

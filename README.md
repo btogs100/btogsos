@@ -53,7 +53,7 @@ unzip btogsos.zip && cd btogsos
 ./build.sh            # deps → check → packages → repo → iso → verify (30–90 min)
 ```
 
-The ISO lands in `out/btogsos-0.1.8-amd64.iso` with a `.sha256` next to it.
+The ISO lands in `out/btogsos-0.1.9-amd64.iso` with a `.sha256` next to it.
 
 ### Windows (WSL2)
 
@@ -148,7 +148,7 @@ btogsos/
 
 ## The live USB
 
-1. Boot the stick: the boot menu says *btogsOS 0.1.8 (live)*, the splash shows the logo.
+1. Boot the stick: the boot menu says *btogsOS 0.1.9 (live)*, the splash shows the logo.
 2. No sign-in: SDDM logs the live user straight into Plasma, and the screen locker is off.
 3. **btogsOS Welcome** opens full screen: pick a keyboard layout, then
    - **Try btogsOS**: the window closes and you're in the normal live desktop. Nothing is
@@ -223,7 +223,7 @@ Automatic check (needs `sudo apt install qemu-system-x86 ovmf`):
 
 ```bash
 qemu-system-x86_64 -enable-kvm -m 4096 -smp 2 -bios /usr/share/ovmf/OVMF.fd \
-  -cdrom out/btogsos-0.1.8-amd64.iso -vga virtio -display gtk
+  -cdrom out/btogsos-0.1.9-amd64.iso -vga virtio -display gtk
 ```
 
 ## Things to verify on first build
