@@ -1,0 +1,13 @@
+#!/bin/sh
+# Budgie 10.10's default rc.xml has placeholder keybinds (<action name="">) and a titlebar
+# layout that newer labwc reports as config errors, shown as a red bar on every login.
+# Give the placeholders a valid no-op action, and send any remaining config errors to
+# ~/.cache/labwc-config-errors.log instead of the screen. New users get this file copied
+# to ~/.config/budgie-desktop/labwc/rc.xml on their first Budgie login.
+f=/usr/share/budgie-desktop/labwc/rc.xml
+[ -f "$f" ] || exit 0
+sed -i 's/<action name=""/<action name="None"/g' "$f"
+if ! grep -q '<errorCommand>' "$f"; then
+  sed -i '0,/<labwc_config[^>]*>/s//&\n\t<core>\n\t\t<errorCommand>sh -c '"'"'cat \&gt;"${XDG_CACHE_HOME:-$HOME\/.cache}\/labwc-config-errors.log"'"'"'<\/errorCommand>\n\t<\/core>/' "$f"
+fi
+exit 0

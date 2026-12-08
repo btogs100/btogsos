@@ -35,3 +35,12 @@ exec='ptyxis'
 [com.solus-project.budgie-panel]
 dark-theme=true
 builtin-theme=true
+
+# Budgie sets these per desktop ([schema:Budgie] wins over plain [schema]), so repeat them
+[org.gnome.desktop.background:Budgie]
+picture-uri='file:///usr/share/backgrounds/btogsos/ember-dark.png'
+picture-uri-dark='file:///usr/share/backgrounds/btogsos/ember-dark.png'
+picture-options='zoom'
+
+[org.gnome.desktop.screensaver:Budgie]
+picture-uri='file:///usr/share/backgrounds/btogsos/ember-dark.png'
