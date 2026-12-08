@@ -37,12 +37,6 @@ pacman-key --init >/dev/null 2>&1 && pacman-key --populate archlinux >/dev/null 
 grep -q '^Server' /etc/pacman.d/mirrorlist 2>/dev/null || \
   printf 'Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n' >>/etc/pacman.d/mirrorlist
 
-log "keyboard layout for Hyprland"
-k=/etc/X11/xorg.conf.d/00-keyboard.conf
-layout=$(sed -n 's/.*Option *"XkbLayout" *"\([^"]*\)".*/\1/p' "$k" 2>/dev/null | head -n1)
-variant=$(sed -n 's/.*Option *"XkbVariant" *"\([^"]*\)".*/\1/p' "$k" 2>/dev/null | head -n1)
-mkdir -p /etc/btogsos
-printf -- '-- written by the installer\nreturn { layout = "%s", variant = "%s" }\n' "${layout:-us}" "$variant" >/etc/btogsos/hypr-keyboard.lua
 
 log "removing the installer and live-only packages"
 for p in calamares mkinitcpio-archiso; do

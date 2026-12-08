@@ -17,10 +17,10 @@ Presentation {
 
     Repeater {
         model: [
-            { t: "Installing btogsOS", s: "A fast Arch system with the Hyprland desktop, in orange and cyan." },
-            { t: "Super + Space", s: "Opens apps. Super is the Search key on a Chromebook, the Windows key elsewhere." },
-            { t: "Tiling, without the fuss", s: "Windows arrange themselves. Super+V floats one, Super+F makes it full screen." },
-            { t: "Super + /", s: "Shows every shortcut, searchable. You don't have to remember any of them." },
+            { t: "Installing btogsOS", s: "A light, modern Arch system with the Budgie desktop, in orange and cyan." },
+            { t: "Tap Super", s: "Opens the app menu. Super is the Search key on a Chromebook, the Windows key elsewhere." },
+            { t: "Your dock", s: "Pinned apps, open windows, Wi-Fi, sound and the clock, all in one bar." },
+            { t: "Super + A", s: "Opens Raven: calendar, sound, media and notifications in one side panel." },
             { t: "Always current", s: "btogsOS Arch updates with Arch: sudo pacman -Syu." }
         ]
         Slide {

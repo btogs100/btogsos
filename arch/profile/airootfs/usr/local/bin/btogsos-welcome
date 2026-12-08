@@ -2,6 +2,6 @@
 # Live USB welcome: try or install.
 zenity --question --title="Welcome to btogsOS" --width=460 \
   --icon=btogsos \
-  --text="The Arch edition, with the Hyprland desktop.\n\n<b>Try btogsOS</b> to look around: nothing on this computer changes.\n<b>Install btogsOS</b> to start the graphical installer.\n\nTip: <b>Super+Space</b> opens apps, <b>Super+/</b> lists every shortcut.\n(Super is the Search key on a Chromebook, the Windows key elsewhere.)" \
+  --text="The Arch edition, with the Budgie desktop.\n\n<b>Try btogsOS</b> to look around: nothing on this computer changes.\n<b>Install btogsOS</b> to start the graphical installer.\n\nTip: tap the <b>Super</b> key (Search on a Chromebook, Windows key elsewhere) to open the app menu. The installer is also the first icon on the dock." \
   --ok-label="Install btogsOS" --cancel-label="Try btogsOS" && exec btogsos-install
 exit 0

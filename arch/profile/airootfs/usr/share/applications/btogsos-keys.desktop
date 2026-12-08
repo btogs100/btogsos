@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Keyboard shortcuts
-Comment=Every btogsOS shortcut
-Exec=btogsos-keys
-Icon=preferences-desktop-keyboard
-Categories=Utility;

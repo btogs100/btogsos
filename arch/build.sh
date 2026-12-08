@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# btogsOS Arch edition: build the live ISO (Hyprland desktop + Calamares installer).
+# btogsOS Arch edition: build the live ISO (Budgie desktop + Calamares installer).
 #
 #   sudo ./arch/build.sh [--out DIR]
 #

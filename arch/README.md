@@ -1,6 +1,6 @@
 # btogsOS Arch edition (preview)
 
-A second btogsOS built on **Arch Linux** with the **Hyprland** tiling desktop and the
+A second btogsOS built on **Arch Linux** with the **Budgie** desktop (10.10, on Wayland with the labwc window manager) and the
 **Calamares** graphical installer. It sits alongside the Debian edition (KDE Plasma) and
 shares its look: charcoal `#1E1F22`, orange `#FF7A1A` for the brand, cyan `#2EC4D6` for focus.
 
@@ -15,22 +15,22 @@ Download: <https://github.com/btogs100/btogsos/releases/tag/arch-latest>
 3. Boot the stick. It logs straight into the live desktop and asks *Try* or *Install*.
    The installer is also on the dock (download icon) and in the app launcher.
 
+Budgie is a normal desktop: windows you drag and resize, one floating dock at the bottom
+with the app menu, your pinned apps, Wi-Fi, sound and the clock.
+
 | Keys | |
 |---|---|
-| Super + Space | apps (Super is the Search key on a Chromebook) |
-| Super + Enter | terminal (foot) |
-| Super + E / B | files (Thunar) / Firefox |
-| Super + Q | close window |
-| Super + F / V | full screen / float |
-| Super + 1…9 | workspaces (Shift moves the window) |
-| Super + arrows | move focus (Shift moves the window) |
+| Super (tap) | app menu (Super is the Search key on a Chromebook) |
+| Super + A | Raven: calendar, sound, media, notifications |
+| Ctrl + Alt + T | terminal (Ptyxis) |
+| Super + D | show the desktop |
 | Super + L | lock |
-| Super + Shift + S | screenshot of an area |
-| Super + Esc | power menu |
-| Super + / | every shortcut |
+| Ctrl + Print | screenshot of an area |
+| Super + Shift + P | power menu |
 
-Settings live in `~/.config/hypr/hyprland.lua` (Hyprland 0.55+ uses Lua). Blur is off to
-keep a Celeron snappy; set `blur.enabled = true` there if you want it.
+Everything (shortcuts, panel, theme) is changeable in Budgie Desktop Settings and
+Budgie Control Center. btogsOS's defaults live in
+`/usr/share/glib-2.0/schemas/90_btogsos.gschema.override` and `/etc/budgie-desktop/panel.ini`.
 
 ## Building
 
@@ -44,6 +44,6 @@ dependencies) from the AUR into a local repo first.
 
 ## Status
 
-- Boots to the Hyprland desktop in CI (screenshots on the `ci-results-arch` branch).
+- Boots to the Budgie desktop in CI (screenshots on the `ci-results-arch` branch).
 - The install itself (Calamares writing to a disk) is not exercised by CI yet. Try it in a
   VM before trusting it with a real disk.

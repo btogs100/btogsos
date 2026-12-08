@@ -15,6 +15,6 @@ mkdir -p /etc/sddm.conf.d
 cat >/etc/sddm.conf.d/10-btogsos-live.conf <<CONF
 [Autologin]
 User=$U
-Session=hyprland.desktop
+Session=budgie-desktop.desktop
 Relogin=false
 CONF

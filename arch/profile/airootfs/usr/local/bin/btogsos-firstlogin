@@ -1,0 +1,26 @@
+#!/bin/sh
+# Runs at each Budgie login (XDG autostart). Once per user: pin the usual apps to the dock.
+# On the live USB it also opens the welcome window.
+stamp="$HOME/.config/btogsos/dock-pinned"
+log="$HOME/.cache/btogsos-firstlogin.log"; mkdir -p "$HOME/.cache" "$HOME/.config/btogsos"
+
+if [ ! -e "$stamp" ]; then
+  apps="'firefox.desktop', 'nemo.desktop', 'org.gnome.Ptyxis.desktop', 'org.gnome.TextEditor.desktop', 'budgie-control-center.desktop'"
+  [ -d /run/archiso ] && apps="'btogsos-install.desktop', $apps"
+  base=/com/solus-project/budgie-panel/instance/icon-tasklist/
+  # the panel creates its dock applets on first start; wait for them (up to 20 s)
+  i=0; while [ $i -lt 40 ] && [ -z "$(dconf list "$base" 2>/dev/null)" ]; do sleep 0.5; i=$((i+1)); done
+  inst=$(dconf list "$base" 2>/dev/null)
+  if [ -n "$inst" ]; then
+    for d in $inst; do dconf write "$base${d}pinned-launchers" "[$apps]"; done
+    : >"$stamp"
+    # the task list reads its pins at start-up: restart the panel once
+    sleep 1; budgie-panel --replace >>"$log" 2>&1 &
+  else
+    echo "no icon-tasklist instance found under $base" >>"$log"
+  fi
+fi
+
+if [ -d /run/archiso ]; then
+  sleep 3; exec btogsos-welcome
+fi

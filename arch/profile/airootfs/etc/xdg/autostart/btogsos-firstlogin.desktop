@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=btogsOS first login
+Exec=btogsos-firstlogin
+OnlyShowIn=Budgie;
+NoDisplay=true
+X-GNOME-Autostart-Phase=Application

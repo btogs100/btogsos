@@ -1,4 +1,4 @@
-# Build the btogsOS Arch edition (Hyprland + Calamares) and boot-test it.
+# Build the btogsOS Arch edition (Budgie + Calamares) and boot-test it.
 # Results: the "arch-latest" release (ISO + checksum), the run's artifacts, and the
 # ci-results-arch branch (test screenshots and logs).
 name: Build btogsOS Arch ISO
@@ -55,7 +55,7 @@ jobs:
           size=$(stat -c %s out-arch/btogsos-arch-x86_64.iso)
           if [ "$size" -ge 2147483648 ]; then echo "::warning::ISO over 2 GB, not publishing"; exit 0; fi
           git archive --format=zip --prefix=btogsos/ -o out-arch/btogsos-source.zip "$GITHUB_SHA"
-          printf 'btogsOS **Arch edition** %s: Hyprland desktop, Calamares graphical installer.\n\nBuilt from %s by run %s and boot-tested in a VM.\n\n**Download:** `btogsos-arch-x86_64.iso` (%s MB). Secure Boot must be **off** for this edition.\nWrite it to a USB stick with dd, Rufus (DD mode) or balenaEtcher.\n' \
+          printf 'btogsOS **Arch edition** %s: Budgie desktop, Calamares graphical installer.\n\nBuilt from %s by run %s and boot-tested in a VM.\n\n**Download:** `btogsos-arch-x86_64.iso` (%s MB). Secure Boot must be **off** for this edition.\nWrite it to a USB stick with dd, Rufus (DD mode) or balenaEtcher.\n' \
             "$v" "${GITHUB_SHA::7}" "$GITHUB_RUN_ID" "$((size / 1048576))" > notes.md
           R="$GITHUB_REPOSITORY"
           git config --global --add safe.directory "$PWD"

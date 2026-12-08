@@ -1,0 +1,37 @@
+# btogsOS defaults (Arch edition, Budgie). Users can change all of these in Budgie's settings.
+[org.gnome.desktop.interface]
+gtk-theme='adw-gtk3-dark'
+icon-theme='Papirus-Dark'
+color-scheme='prefer-dark'
+accent-color='teal'
+font-name='Inter 10'
+document-font-name='Inter 10'
+monospace-font-name='JetBrains Mono 10'
+cursor-theme='Adwaita'
+cursor-size=24
+enable-hot-corners=false
+
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/btogsos/ember-dark.png'
+picture-uri-dark='file:///usr/share/backgrounds/btogsos/ember-dark.png'
+picture-options='zoom'
+primary-color='#1e1f22'
+
+[org.gnome.desktop.screensaver]
+picture-uri='file:///usr/share/backgrounds/btogsos/ember-dark.png'
+
+[org.gnome.desktop.wm.preferences]
+button-layout='appmenu:minimize,maximize,close'
+titlebar-font='Inter Bold 10'
+
+[org.gnome.desktop.peripherals.touchpad]
+tap-to-click=true
+natural-scroll=true
+disable-while-typing=true
+
+[org.gnome.desktop.default-applications.terminal]
+exec='ptyxis'
+
+[com.solus-project.budgie-panel]
+dark-theme=true
+builtin-theme=true

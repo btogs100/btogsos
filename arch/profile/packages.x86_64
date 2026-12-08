@@ -2,20 +2,18 @@
 # Everything here is in the official repositories, except calamares (built from the
 # AUR into [btogsos-local] by arch/aur/aur-build.py).
 
-# ── Hyprland desktop ──
-hyprland
-xdg-desktop-portal-hyprland
-xdg-desktop-portal-gtk
+# ── Budgie desktop (10.10: Wayland, labwc window manager) ──
+budgie-desktop
+budgie-control-center
+budgie-desktop-view
+budgie-session
+budgie-desktop-services
+labwc
 swaybg
+xdg-desktop-portal-gtk
+xdg-desktop-portal-wlr
 dconf
 gsettings-desktop-schemas
-hypridle
-hyprlock
-hyprpolkitagent
-waybar
-fuzzel
-mako
-foot
 xorg-xwayland
 qt6-wayland
 qt5-wayland
@@ -35,15 +33,14 @@ polkit
 sudo
 
 # ── apps ──
-thunar
-thunar-volman
-thunar-archive-plugin
+nemo
+nemo-fileroller
 tumbler
 gvfs
 file-roller
 firefox
-mousepad
-ristretto
+gnome-text-editor
+loupe
 pavucontrol
 gnome-calculator
 htop
@@ -57,7 +54,9 @@ noto-fonts
 noto-fonts-emoji
 ttf-dejavu
 ttf-jetbrains-mono
-otf-font-awesome
+inter-font
+adw-gtk-theme
+ptyxis
 
 # ── hardware: graphics, sound, network, power ──
 mesa
@@ -78,7 +77,6 @@ networkmanager
 network-manager-applet
 bluez
 bluez-utils
-blueman
 power-profiles-daemon
 upower
 zram-generator

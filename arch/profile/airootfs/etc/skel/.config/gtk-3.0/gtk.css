@@ -1,0 +1,4 @@
+/* btogsOS accents for GTK 3 apps and the Budgie panel (adw-gtk3 named colours) */
+@define-color accent_color #2ec4d6;
+@define-color accent_bg_color #1fa3b3;
+@define-color accent_fg_color #ffffff;
