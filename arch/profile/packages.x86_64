@@ -6,7 +6,9 @@
 hyprland
 xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk
-hyprpaper
+swaybg
+dconf
+gsettings-desktop-schemas
 hypridle
 hyprlock
 hyprpolkitagent

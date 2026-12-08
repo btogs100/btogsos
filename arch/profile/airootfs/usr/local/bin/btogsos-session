@@ -1,8 +1,18 @@
 #!/bin/sh
-# Started once by Hyprland (exec-once): bar, wallpaper, notifications, tray apps.
+# Started once by Hyprland (hl.on "hyprland.start"): bar, wallpaper, notifications, tray.
 # On the live USB: the welcome window instead of idle/lock.
+# Output of everything started here: ~/.cache/btogsos-session.log
+mkdir -p "$HOME/.cache"; exec >"$HOME/.cache/btogsos-session.log" 2>&1
+
+# dark mode for GTK 4 / libadwaita apps (they ignore settings.ini) and the portal
+gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null
+gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark' 2>/dev/null
+gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark' 2>/dev/null
+
+wall="$HOME/.config/btogsos/wallpaper"
+[ -r "$wall" ] || wall=/usr/share/backgrounds/btogsos/ember-dark.png
+swaybg -m fill -c '#1e1f22' -i "$wall" &
 waybar &
-hyprpaper &
 mako &
 nm-applet --indicator &
 systemctl --user start hyprpolkitagent 2>/dev/null || /usr/lib/hyprpolkitagent/hyprpolkitagent &
@@ -12,3 +22,4 @@ if [ -d /run/archiso ]; then
 else
   hypridle &
 fi
+wait
