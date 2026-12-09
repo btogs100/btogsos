@@ -5,9 +5,12 @@
 # ~/.cache/labwc-config-errors.log instead of the screen. New users get this file copied
 # to ~/.config/budgie-desktop/labwc/rc.xml on their first Budgie login.
 f=/usr/share/budgie-desktop/labwc/rc.xml
-[ -f "$f" ] || exit 0
-sed -i 's/<action name=""/<action name="None"/g' "$f"
+[ -f "$f" ] || sed -i 's/<action name=""/<action name="None"/g' "$f"
 if ! grep -q '<errorCommand>' "$f"; then
   sed -i '0,/<labwc_config[^>]*>/s//&\n\t<core>\n\t\t<errorCommand>sh -c '"'"'cat \&gt;"${XDG_CACHE_HOME:-$HOME\/.cache}\/labwc-config-errors.log"'"'"'<\/errorCommand>\n\t<\/core>/' "$f"
+fi
+# open the welcome window and the installer in the middle of the screen
+if ! grep -q 'btogsos-center' "$f"; then
+  sed -i '0,/<windowRules>/s//&\n\t\t<!-- btogsos-center -->\n\t\t<windowRule identifier="*zenity*"><action name="AutoPlace" policy="center" \/><\/windowRule>\n\t\t<windowRule identifier="*calamares*"><action name="AutoPlace" policy="center" \/><\/windowRule>/' "$f"
 fi
 exit 0
