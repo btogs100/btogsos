@@ -30,3 +30,7 @@ files/polkit/org.btogsos.nvidia.policy usr/share/polkit-1/actions
 files/libexec/nvidia-helper usr/libexec/btogsos
 files/autostart/org.btogsos.drivers.desktop etc/xdg/autostart
 _src/btos/drivers.py usr/lib/btogsos/python/btos
+files/sysctl/91-btogsos-responsive.conf etc/sysctl.d
+files/udev/60-btogsos-ioscheduler.rules usr/lib/udev/rules.d
+files/journald/10-btogsos-journal.conf usr/lib/systemd/journald.conf.d
+files/earlyoom/10-btogsos-earlyoom.conf usr/lib/systemd/system/earlyoom.service.d

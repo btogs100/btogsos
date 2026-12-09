@@ -270,7 +270,8 @@ def appearance_page(win: "Window") -> Page:
     b.clicked.connect(lambda: subprocess.Popen(["systemsettings", "kcm_kwindecoration"]))
     p.form.addRow("", b)
     p.section("Effects")
-    p.combo("Effects:", "Appearance", "effects", [("on", "On — blur and translucency"),
+    p.combo("Effects:", "Appearance", "effects", [("auto", "Automatic — on for faster PCs, off for Chromebooks"),
+                                                  ("on", "On — blur and translucency"),
                                                   ("off", "Off — best for weak graphics")])
     p.slider("Blur strength:", "Appearance", "blur_strength", 1, 15, suffix="")
     p.end()

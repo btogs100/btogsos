@@ -7,7 +7,9 @@ ButtonsOnRight=IAX
 BorderSize=Normal
 
 [Plugins]
-blurEnabled=true
+# Blur is the costliest effect on low-end Intel graphics; Plasma switches to solid panels without it.
+# Turn it back on in System Settings > Desktop Effects if you like.
+blurEnabled=false
 contrastEnabled=false
 
 [Effect-blur]

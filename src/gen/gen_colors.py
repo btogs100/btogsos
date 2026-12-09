@@ -96,7 +96,8 @@ def kdeglobals_defaults() -> str:
                     "TerminalApplication": "konsole", "TerminalService": "org.kde.konsole.desktop"},
         "Icons": {"Theme": "btogsos-papirus-dark"},
         "KDE": {"LookAndFeelPackage": "org.btogsos.desktop", "widgetStyle": "Breeze",
-                "SingleClick": "false", "contrast": "4"},
+                "SingleClick": "false", "contrast": "4",
+                "AnimationDurationFactor": "0.5"},
     }
     return "# btogsOS system defaults (btogsos-settings). Users override in ~/.config/kdeglobals.\n" + \
         to_kconfig(scheme_groups("dark"), extra)
@@ -108,7 +109,7 @@ def konsole_scheme(variant: str) -> str:
     ansi = (["#1E1F22", "#E5534B", "#4FB878", "#E2A33A", "#6CA7E0", "#C58AE0", "#4FB8B8", "#C9CBCF"] if dark else
             ["#2B2D31", "#C8382F", "#2E8A55", "#A86A00", "#2F6DB0", "#8A4FB0", "#24807F", "#ECEAE7"])
     lines = ["[General]", f"Description=btogsOS {variant.title()}",
-             "Blur=true" if dark else "Blur=false", "Opacity=0.92" if dark else "Opacity=1",
+             "Blur=false", "Opacity=1",
              "Wallpaper=", "",
              "[Background]", f"Color={rgb_csv(p['base'])}", "",
              "[BackgroundIntense]", f"Color={rgb_csv(p['surface'])}", "",

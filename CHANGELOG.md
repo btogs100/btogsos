@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.10
+
+- **Snappier on low-end PCs.** Animations run in half the time (still smooth).
+- **Blur is now automatic.** It stays on for PCs with 4+ CPU threads and 6+ GB of RAM,
+  and is off on Chromebook-class machines, where it costs the most. Panels and the start
+  menu turn solid instead. Change it in btogsOS Settings → Appearance → Effects.
+- **No more total freezes when memory runs out.** earlyoom closes the biggest browser
+  tab process first, and never the desktop itself.
+- **Smoother under heavy disk use.** eMMC, SD cards and USB disks use the BFQ scheduler,
+  changed data is written back in smaller batches, and file-name caches are kept longer.
+- The system log is capped at 64 MB, and the boot menu waits 3 s instead of 5.
+
 ## 0.1.9
 
 - **Faster start on slow machines.** The live system is now compressed with zstd instead

@@ -5,7 +5,7 @@ import shutil
 from pathlib import Path
 
 from .. import kde
-from ..config import Settings
+from ..config import Settings, effects_enabled
 from . import panel, themegen
 
 DATA = Path.home() / ".local/share/plasma/desktoptheme"
@@ -22,7 +22,7 @@ WIDGET_PACKAGES = {
 
 
 def theme_params(s: Settings) -> dict:
-    effects_on = s.get("Appearance", "effects") == "on"
+    effects_on = effects_enabled(s)
     thickness = s.int("Dock", "thickness")
     padding = max(2, (thickness - s.int("Dock", "icon_size")) // 2)
     return {

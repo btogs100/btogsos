@@ -13,4 +13,8 @@ fi
 if ! grep -q 'btogsos-center' "$f"; then
   sed -i '0,/<windowRules>/s//&\n\t\t<!-- btogsos-center -->\n\t\t<windowRule identifier="*zenity*"><action name="AutoPlace" policy="center" \/><\/windowRule>\n\t\t<windowRule identifier="*calamares*"><action name="AutoPlace" policy="center" \/><\/windowRule>/' "$f"
 fi
+# window frames: 6 px corners to match the GTK apps (labwc's own default is 8)
+if ! grep -q '<cornerRadius>' "$f"; then
+  sed -i '0,/<dropShadows>[^<]*<\/dropShadows>/s//&\n\t\t<cornerRadius>6<\/cornerRadius>/' "$f"
+fi
 exit 0

@@ -80,6 +80,7 @@ bluez-utils
 power-profiles-daemon
 upower
 zram-generator
+earlyoom
 
 # ── disks (for the installer and Files) ──
 udisks2

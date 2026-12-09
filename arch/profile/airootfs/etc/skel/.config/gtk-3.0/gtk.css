@@ -1,4 +1,54 @@
-/* btogsOS accents for GTK 3 apps and the Budgie panel (adw-gtk3 named colours) */
+/* btogsOS (Arch edition): accents and crisper corners for GTK 3 apps and the Budgie panel.
+   adw-gtk3's defaults are 9 px controls and 15 px windows; btogsOS uses 4 px and 6 px.
+   Delete this file to get the stock look back. */
+
+/* accents (adw-gtk3 named colours) */
 @define-color accent_color #2ec4d6;
 @define-color accent_bg_color #1fa3b3;
 @define-color accent_fg_color #ffffff;
+
+/* windows */
+window.csd > decoration { border-radius: 6px 6px 0 0; }
+window.csd > .titlebar { border-top-left-radius: 6px; border-top-right-radius: 6px; }
+.csd.popup decoration, messagedialog.csd decoration { border-radius: 6px; }
+tooltip.csd decoration, tooltip { border-radius: 4px; }
+window.csd.maximized > decoration, window.csd.fullscreen > decoration, window.csd.tiled > decoration,
+window.csd.tiled-top > decoration, window.csd.tiled-bottom > decoration,
+window.csd.tiled-left > decoration, window.csd.tiled-right > decoration, window.solid-csd > decoration,
+window.csd.maximized > .titlebar, window.csd.fullscreen > .titlebar, window.csd.tiled > .titlebar,
+window.csd.tiled-top > .titlebar, window.csd.tiled-bottom > .titlebar,
+window.csd.tiled-left > .titlebar, window.csd.tiled-right > .titlebar, window.solid-csd > .titlebar {
+  border-radius: 0;
+}
+
+/* controls */
+button, entry, spinbutton, combobox button, .linked > button, menubutton { border-radius: 4px; }
+button.circular, button.titlebutton, .titlebutton { border-radius: 9999px; }
+spinbutton > button, treeview header button, header button, notebook header tab button { border-radius: 0; }
+spinbutton:not(.vertical) > button:last-child { border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
+
+/* joined button groups keep square inner edges */
+.linked:not(.vertical) > :not(:first-child),
+.linked:not(.vertical) > :not(:first-child) > button,
+.linked:not(.vertical) > :not(:first-child) > box > button {
+  border-top-left-radius: 0; border-bottom-left-radius: 0;
+}
+.linked:not(.vertical) > :not(:last-child),
+.linked:not(.vertical) > :not(:last-child) > button,
+.linked:not(.vertical) > :not(:last-child) > box > button {
+  border-top-right-radius: 0; border-bottom-right-radius: 0;
+}
+.linked.vertical > :not(:first-child), .linked.vertical > :not(:first-child) > button {
+  border-top-left-radius: 0; border-top-right-radius: 0;
+}
+.linked.vertical > :not(:last-child), .linked.vertical > :not(:last-child) > button {
+  border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+}
+
+/* menus and popovers */
+menu, .menu, .context-menu, popover, popover.background { border-radius: 6px; }
+menuitem, modelbutton { border-radius: 3px; }
+
+/* Budgie: square panel buttons, crisp popovers */
+.budgie-panel button, .budgie-panel button.image-button { border-radius: 0; }
+.budgie-popover, .budgie-popover.background { border-radius: 4px; }

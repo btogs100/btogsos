@@ -68,7 +68,7 @@ cp -a "$HERE/profile/airootfs/." "$A/"
 # services: SDDM as the display manager, NetworkManager, Bluetooth, the live setup
 mkdir -p "$A/etc/systemd/system/multi-user.target.wants"
 ln -sf /usr/lib/systemd/system/sddm.service "$A/etc/systemd/system/display-manager.service"
-for u in NetworkManager.service bluetooth.service power-profiles-daemon.service btogsos-live.service; do
+for u in NetworkManager.service bluetooth.service power-profiles-daemon.service earlyoom.service btogsos-live.service; do
   src=/usr/lib/systemd/system/$u
   [[ $u == btogsos-live.service ]] && src=/etc/systemd/system/$u
   ln -sf "$src" "$A/etc/systemd/system/multi-user.target.wants/$u"

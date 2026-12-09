@@ -1,0 +1,40 @@
+/* btogsOS (Arch edition): crisper corners for GTK 4 / libadwaita apps.
+   libadwaita's defaults are 9 px controls, 12 px cards and 15 px windows; btogsOS uses 4/6/6 px.
+   Delete this file to get the stock look back. */
+
+:root { --window-radius: 6px; }
+
+/* controls */
+button, entry, spinbutton, dropdown > button, menubutton > button, colorbutton > button,
+fontbutton > button, splitbutton, tabbutton > button { border-radius: 4px; }
+button.circular, windowcontrols > button, button.osd.circular { border-radius: 9999px; }
+splitbutton > button:dir(ltr), splitbutton > menubutton > button:dir(rtl) {
+  border-top-right-radius: 0; border-bottom-right-radius: 0;
+}
+splitbutton > button:dir(rtl), splitbutton > menubutton > button:dir(ltr) {
+  border-top-left-radius: 0; border-bottom-left-radius: 0;
+}
+
+/* joined button groups keep square inner edges */
+.linked:not(.vertical) > :not(:first-child),
+.linked:not(.vertical) > :not(:first-child) > button {
+  border-top-left-radius: 0; border-bottom-left-radius: 0;
+}
+.linked:not(.vertical) > :not(:last-child),
+.linked:not(.vertical) > :not(:last-child) > button {
+  border-top-right-radius: 0; border-bottom-right-radius: 0;
+}
+.linked.vertical > :not(:first-child), .linked.vertical > :not(:first-child) > button {
+  border-top-left-radius: 0; border-top-right-radius: 0;
+}
+.linked.vertical > :not(:last-child), .linked.vertical > :not(:last-child) > button {
+  border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+}
+
+/* menus, popovers, cards and lists */
+popover > contents, popover.menu > contents { border-radius: 6px; }
+popover.menu modelbutton, popover.menu menuitem { border-radius: 3px; }
+.card, .boxed-list, .boxed-list-separate > row { border-radius: 6px; }
+.boxed-list > row:first-child { border-top-left-radius: 6px; border-top-right-radius: 6px; }
+.boxed-list > row:last-child { border-bottom-left-radius: 6px; border-bottom-right-radius: 6px; }
+tooltip { border-radius: 4px; }

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from . import kde
-from .config import Settings
+from .config import Settings, effects_enabled
 
 LNF = {"dark": "org.btogsos.desktop", "light": "org.btogsos.desktop.light"}
 # KDecoration button letters: M menu, S on-all-desktops, H help, I minimize,
@@ -32,7 +32,7 @@ def apply_window_buttons(s: Settings) -> kde.Report:
 
 
 def apply_effects(s: Settings) -> kde.Report:
-    on = s.get("Appearance", "effects") == "on"
+    on = effects_enabled(s)
     kde.kwrite("kwinrc", ["Plugins"], "blurEnabled", on)
     kde.kwrite("kwinrc", ["Plugins"], "contrastEnabled", False)   # cheap win on Jasper Lake
     kde.kwrite("kwinrc", ["Effect-blur"], "BlurStrength", s.int("Appearance", "blur_strength"))

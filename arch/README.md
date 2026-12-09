@@ -32,6 +32,13 @@ Everything (shortcuts, panel, theme) is changeable in Budgie Desktop Settings an
 Budgie Control Center. btogsOS's defaults live in
 `/usr/share/glib-2.0/schemas/90_btogsos.gschema.override` and `/etc/budgie-desktop/panel.ini`.
 
+## Tuned for low-end PCs
+
+- Sharp look: 4 px controls and 6 px windows (`~/.config/gtk-3.0/gtk.css`,
+  `~/.config/gtk-4.0/gtk.css`; delete them for the stock rounder look).
+- earlyoom stops a runaway browser tab before memory runs out, compressed swap in RAM
+  (zram), BFQ on eMMC/SD/USB disks, smaller write-back batches, a 64 MB log cap.
+
 ## Building
 
 On Arch: `sudo ./arch/build.sh`. On anything else with podman or docker:

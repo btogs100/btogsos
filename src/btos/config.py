@@ -60,7 +60,7 @@ DEFAULTS: dict[str, dict[str, str]] = {
     "Appearance": {
         "mode": "dark",                # dark | light
         "window_buttons": "right",     # right | left
-        "effects": "on",               # on | off  (blur, translucency)
+        "effects": "auto",             # auto | on | off  (blur, translucency); auto = on for 4+ CPU threads and 6+ GB RAM
         "blur_strength": "6",          # KWin blur 1..15
     },
     "Software": {
@@ -203,6 +203,22 @@ class Settings:
         self.data.setdefault("State", {})["preset"] = name
 
 
+def strong_hardware() -> bool:
+    """Enough CPU and RAM for blur and translucency to stay smooth."""
+    try:
+        mem_kb = next(int(line.split()[1]) for line in open("/proc/meminfo", encoding="utf-8")
+                      if line.startswith("MemTotal:"))
+    except (OSError, StopIteration, ValueError):
+        return False
+    return (os.cpu_count() or 1) >= 4 and mem_kb >= 6 * 1024 * 1024
+
+
+def effects_enabled(s: Settings) -> bool:
+    """Resolve Appearance.effects (auto | on | off) for this machine."""
+    v = s.get("Appearance", "effects")
+    return v == "on" or (v == "auto" and strong_hardware())
+
+
 def validate(s: Settings) -> list[str]:
     """Human-readable problems; empty list = OK."""
     errs = []
@@ -224,7 +240,7 @@ def validate(s: Settings) -> list[str]:
         ("StartMenu", "apps_view"): {"grid", "list"},
         ("Appearance", "mode"): {"dark", "light"},
         ("Appearance", "window_buttons"): {"left", "right"},
-        ("Appearance", "effects"): {"on", "off"},
+        ("Appearance", "effects"): {"auto", "on", "off"},
     }
     for (sec, key), allowed in choices.items():
         if s.get(sec, key) not in allowed:
