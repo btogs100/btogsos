@@ -38,3 +38,12 @@ popover.menu modelbutton, popover.menu menuitem { border-radius: 3px; }
 .boxed-list > row:first-child { border-top-left-radius: 6px; border-top-right-radius: 6px; }
 .boxed-list > row:last-child { border-bottom-left-radius: 6px; border-bottom-right-radius: 6px; }
 tooltip { border-radius: 4px; }
+
+/* dialogs (libadwaita gives these their own 15–18 px radius) */
+window.dialog.message.csd:not(.solid-csd),
+window.dialog-window.alert.csd:not(.solid-csd),
+dialog-host > dialog.alert sheet,
+floating-sheet > sheet { border-radius: 6px; }
+window.dialog-window.alert .body-scrolled-window > viewport {
+  border-top-left-radius: 6px; border-top-right-radius: 6px;
+}
