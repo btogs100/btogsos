@@ -9,9 +9,9 @@ Rules-Requires-Root: no
 
 Package: btogsos-desktop
 Architecture: all
-Depends: ${misc:Depends}, btogsos-branding, btogsos-theme, btogsos-settings, btogsos-dock,
+Depends: ${misc:Depends}, btogsos-branding, btogsos-theme, btogsos-settings, btogsos-dock, btogsos-archive-keyring,
  ${btogsos:Depends}
-Recommends: btogsos-archive-keyring, btogsos-chromebook
+Recommends: btogsos-chromebook
 Description: btogsOS desktop (meta-package)
  Installs the complete btogsOS desktop: a trimmed KDE Plasma 6 (Wayland by
  default, X11 session available), the btogsOS look and dock, the system apps

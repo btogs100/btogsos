@@ -11,6 +11,7 @@ Everything opens the normal KDE/btogsOS tool, so you learn where things live.
 from __future__ import annotations
 
 import argparse
+import shutil
 import sys
 from pathlib import Path
 
@@ -96,6 +97,7 @@ class Tile(QtWidgets.QFrame):
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setAccessibleName(title)
+        self.setMinimumHeight(92)
         lay = QtWidgets.QHBoxLayout(self); lay.setContentsMargins(16, 14, 16, 14); lay.setSpacing(14)
         ic = QtWidgets.QLabel()
         ic.setPixmap(QtGui.QIcon.fromTheme(icon, QtGui.QIcon.fromTheme("applications-other")).pixmap(36, 36))
@@ -130,7 +132,7 @@ class Start(QtWidgets.QWidget):
         self.setObjectName("root")
         self.setWindowTitle("Getting started with btogsOS")
         self.setWindowIcon(QtGui.QIcon.fromTheme("btogsos-logo"))
-        self.resize(820, 620)
+        self.resize(840, 680)
         lay = QtWidgets.QVBoxLayout(self); lay.setContentsMargins(32, 26, 32, 22); lay.setSpacing(12)
 
         if WORDMARK.exists():
@@ -159,14 +161,21 @@ class Start(QtWidgets.QWidget):
             ("utilities-terminal", "The terminal", "apt, sudo and friends: the Linux way, if you want it.",
              lambda: self.show_text(TERMINAL)),
         ]
+        if shutil.which("btogs-cleaner"):
+            tiles.append(("btogs-cleaner", "Free up space", "Clear caches, the Trash and old package files with btogs Cleaner.",
+                          lambda: launch("btogs-cleaner")))
         for i, (icon, title, text, act) in enumerate(tiles):
             tile = Tile(icon, title, text); tile.clicked.connect(act)
             grid.addWidget(tile, i // 2, i % 2)
         papers = Tile("preferences-desktop-wallpaper", "Live wallpapers: btogs Papers",
                       "Real-weather skies, aurora, rain on glass and clock faces, made for btogsOS and light on a Chromebook.")
         papers.clicked.connect(lambda: QtGui.QDesktopServices.openUrl(QtCore.QUrl(PAPERS)))
-        grid.addWidget(papers, 3, 0, 1, 2)
-        grid.setRowStretch(4, 1)
+        n = len(tiles)
+        if n % 2:   # fill the empty slot next to the last tile
+            grid.addWidget(papers, n // 2, 1)
+        else:
+            grid.addWidget(papers, n // 2, 0, 1, 2)
+        grid.setRowStretch(n // 2 + 1, 1)
         self.stack.addWidget(grid_page)
 
         text_page = QtWidgets.QWidget(); tl = QtWidgets.QVBoxLayout(text_page); tl.setContentsMargins(0, 6, 0, 0)

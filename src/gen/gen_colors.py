@@ -93,7 +93,9 @@ def kdeglobals_defaults() -> str:
     with Papirus — before any theme was 'applied'."""
     extra = {
         "General": {"ColorScheme": "BtogsOSDark", "accentColorFromWallpaper": "false",
-                    "TerminalApplication": "konsole", "TerminalService": "org.kde.konsole.desktop"},
+                    "TerminalApplication": "konsole", "TerminalService": "org.kde.konsole.desktop",
+                    # crisp text on laptop screens (also /etc/fonts/local.conf for GTK apps)
+                    "XftAntialias": "true", "XftHintStyle": "hintslight", "XftSubPixel": "rgb"},
         "Icons": {"Theme": "btogsos-papirus-dark"},
         "KDE": {"LookAndFeelPackage": "org.btogsos.desktop", "widgetStyle": "Breeze",
                 "SingleClick": "false", "contrast": "4",

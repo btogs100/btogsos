@@ -6,7 +6,7 @@ name: Build btogsOS Arch ISO
 on:
   push:
     branches: [main]
-    paths: ["arch/**", "assets/**", "src/gen/**", ".github/workflows/build-arch.yml"]
+    paths: ["arch/**", "assets/**", "src/gen/**", "src/apps/**", "src/installer/**", "config/keys/**", ".github/workflows/build-arch.yml"]
   workflow_dispatch:
 
 permissions:
@@ -29,8 +29,10 @@ jobs:
           df -h /
 
       - name: Build the ISO (Arch container)
+        env:
+          BTOGSOS_SIGNING_KEY: ${{ secrets.BTOGSOS_SIGNING_KEY }}
         run: |
-          sudo docker run --rm --privileged -e BTOS_ARCH_WORK=/var/tmp/btogsos-arch \
+          sudo docker run --rm --privileged -e BTOS_ARCH_WORK=/var/tmp/btogsos-arch -e BTOGSOS_SIGNING_KEY \
             -v "$GITHUB_WORKSPACE:/src" -w /src docker.io/library/archlinux:latest \
             bash /src/arch/build.sh --out /src/out-arch
           sudo chown -R "$USER" out-arch
@@ -68,6 +70,26 @@ jobs:
               --title "btogsOS Arch $v" --notes-file notes.md --verify-tag --prerelease --latest=false -R "$R"
           fi
           echo "Published https://github.com/$R/releases/tag/arch-latest" >> "$GITHUB_STEP_SUMMARY"
+
+      # btogsOS updates: the signed pacman repository goes to GitHub Pages under arch/
+      - name: Publish the pacman repository (btogsOS updates)
+        if: success() && github.ref == 'refs/heads/main'
+        run: |
+          if [ ! -f out-arch/repo/x86_64/btogsos.db ]; then
+            echo "::warning::No signed pacman repository (add the BTOGSOS_SIGNING_KEY secret, see docs/UPDATING.md). Updates not published."
+            exit 0
+          fi
+          rm -rf /tmp/pages
+          git clone -q --depth 1 -b gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/pages
+          mkdir -p /tmp/pages/arch
+          rsync -a --delete out-arch/repo/x86_64/ /tmp/pages/arch/x86_64/
+          cd /tmp/pages
+          git config user.name "btogsOS CI"; git config user.email "ci@users.noreply.github.com"
+          git add -A arch
+          git diff --cached --quiet && { echo "repository unchanged"; exit 0; }
+          git commit -q -m "pacman repository: btogsOS Arch $(cat "$GITHUB_WORKSPACE/arch/VERSION") (run ${{ github.run_id }})"
+          for i in 1 2 3; do git push -q origin gh-pages && break; git pull -q --rebase origin gh-pages; done
+          echo "Published the pacman repository: https://btogs100.github.io/btogsos/arch" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish test results to the ci-results-arch branch
         if: always()

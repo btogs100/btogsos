@@ -13,3 +13,6 @@ files/xdg/powerdevilrc etc/xdg
 files/bin/btogsos-boot-check usr/lib/btogsos
 files/systemd/10-btogsos-live.conf etc/systemd/system.conf.d
 files/bin/btogsos-ci-report usr/lib/btogsos
+_src/installer/btogsapps usr/share/btogsos/calamares/modules
+_src/installer/netinstall.conf etc/calamares/modules
+_src/installer/btogsapps.conf etc/calamares/modules

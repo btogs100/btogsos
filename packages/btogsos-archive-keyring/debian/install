@@ -1,1 +1,3 @@
 _config/btogsos-archive-keyring.gpg usr/share/keyrings/
+gen/btogsos.sources usr/share/btogsos/apt/
+files/btogsos-repo-enable usr/lib/btogsos/

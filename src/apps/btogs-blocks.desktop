@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=btogs Blocks
+GenericName=Falling-blocks puzzle
+Comment=Clear the rows before the blocks reach the top
+Exec=btogs-blocks
+Icon=btogs-blocks
+Categories=Game;BlocksGame;
+Keywords=game;blocks;puzzle;
+StartupNotify=true

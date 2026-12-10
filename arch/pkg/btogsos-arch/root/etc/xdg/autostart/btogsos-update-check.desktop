@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=btogsOS update reminder
+Comment=Tells you when updates are ready
+Exec=/usr/lib/btogsos/update-check
+OnlyShowIn=Budgie;
+NoDisplay=true

@@ -1,0 +1,17 @@
+# The btogsOS signing key for pacman (like archlinux-keyring). Built by arch/build.sh from
+# config/keys/btogsos-archive-keyring.asc.
+pkgname=btogsos-keyring
+pkgver=${BTOS_PKGVER:-0.0.0}
+pkgrel=1
+pkgdesc="btogsOS package signing key for pacman"
+arch=(any)
+url="https://btogs100.github.io/btogsos/"
+license=(GPL-3.0-or-later)
+depends=(pacman)
+install=btogsos-keyring.install
+
+package() {
+  install -Dm644 "$startdir/btogsos.gpg" "$pkgdir/usr/share/pacman/keyrings/btogsos.gpg"
+  install -Dm644 "$startdir/btogsos-trusted" "$pkgdir/usr/share/pacman/keyrings/btogsos-trusted"
+  install -Dm644 /dev/null "$pkgdir/usr/share/pacman/keyrings/btogsos-revoked"
+}

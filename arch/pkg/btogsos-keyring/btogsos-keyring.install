@@ -1,0 +1,5 @@
+# trust the btogsOS key (only once pacman's keyring exists; a fresh install sets it up later
+# with "pacman-key --populate", which picks up every keyring including this one)
+_populate() { [ -f /etc/pacman.d/gnupg/pubring.gpg ] || [ -f /etc/pacman.d/gnupg/pubring.kbx ] && pacman-key --populate btogsos >/dev/null 2>&1 || true; }
+post_install() { _populate; }
+post_upgrade() { _populate; }

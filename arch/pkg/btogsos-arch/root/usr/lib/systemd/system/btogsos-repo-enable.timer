@@ -1,0 +1,11 @@
+[Unit]
+Description=Check daily whether btogsOS updates can be turned on
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=1d
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

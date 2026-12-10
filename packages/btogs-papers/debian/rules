@@ -1,0 +1,18 @@
+#!/usr/bin/make -f
+# btogs Papers (https://github.com/btogs100/btogs-Papers), fetched by the build into
+# _vendor_papers, installed system-wide as a Plasma 6 wallpaper plugin.
+P = debian/btogs-papers
+W = $(P)/usr/share/plasma/wallpapers/com.btogs.livewallpapers
+%:
+	dh $@
+
+override_dh_auto_install:
+	test -d _vendor_papers/kde/package || { echo "btogs Papers source missing (_vendor_papers)"; exit 1; }
+	mkdir -p $(W) $(P)/usr/share/applications $(P)/usr/share/icons/hicolor/scalable/apps $(P)/usr/share/icons/hicolor/256x256/apps
+	cp -r _vendor_papers/kde/package/. $(W)/
+	cp -r _vendor_papers/ui/core $(W)/contents/ui/core
+	cp -r _vendor_papers/shaders _vendor_papers/previews $(W)/contents/
+	cp _vendor_papers/kde/btogs-live-wallpapers.desktop $(P)/usr/share/applications/
+	cp _vendor_papers/ui/icons/btogs-papers.svg $(P)/usr/share/icons/hicolor/scalable/apps/
+	cp _vendor_papers/ui/icons/btogs-papers.png $(P)/usr/share/icons/hicolor/256x256/apps/
+	find $(P) -type f -exec chmod 644 {} +

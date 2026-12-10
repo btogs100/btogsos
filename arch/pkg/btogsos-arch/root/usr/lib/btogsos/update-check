@@ -1,0 +1,18 @@
+#!/bin/sh
+# Update reminder (Arch edition): 10 minutes after you log in, then once a day, checks for
+# updates (checkupdates, which never touches the system's package database) and shows a
+# notification with an "Update now" button. To turn it off:
+#   mkdir -p ~/.config/autostart && printf '[Desktop Entry]\nHidden=true\n' > ~/.config/autostart/btogsos-update-check.desktop
+[ -d /run/archiso ] && exit 0
+command -v checkupdates >/dev/null || exit 0
+sleep 600
+while :; do
+  n=$(checkupdates 2>/dev/null | wc -l)
+  if [ "$n" -gt 0 ]; then
+    word=updates; [ "$n" -eq 1 ] && word=update
+    act=$(notify-send -a btogsOS -i system-software-update -A update="Update now" \
+          "Updates available" "$n $word ready for btogsOS. Updating keeps your files and settings." 2>/dev/null)
+    [ "$act" = update ] && ptyxis --title "Update btogsOS" -- btogsos-update
+  fi
+  sleep 86400
+done

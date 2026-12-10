@@ -1,0 +1,11 @@
+# btogsOS: load /etc/btogsos/bashrc (colour prompt, command-not-found) from /etc/bash.bashrc.
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Target = etc/bash.bashrc
+
+[Action]
+Description = Adding btogsOS bash settings...
+When = PostTransaction
+Exec = /usr/lib/btogsos/bashrc-hook

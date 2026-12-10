@@ -41,6 +41,10 @@ jobs:
           fi
 
       - name: Build the ISO (Debian 13 container)
+        env:
+          # the private half of the repo signing key (Settings → Secrets → Actions); without it
+          # the ISO still builds, only the APT repository is not published
+          BTOGSOS_SIGNING_KEY: ${{ secrets.BTOGSOS_SIGNING_KEY }}
         run: |
           cd "$BTOS_DIR"
           ./scripts/container-build.sh
@@ -112,6 +116,30 @@ jobs:
           fi
           echo "Published https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
 
+      # btogsOS updates: the signed APT repository goes to GitHub Pages under apt/
+      # (https://btogs100.github.io/btogsos/apt), next to the website.
+      - name: Publish the APT repository (btogsOS updates)
+        if: success() && github.ref == 'refs/heads/main'
+        run: |
+          cd "$BTOS_DIR"
+          if ! ls repo/dists/*/InRelease >/dev/null 2>&1; then
+            echo "::warning::No signed APT repository (add the BTOGSOS_SIGNING_KEY secret, see docs/UPDATING.md). Updates not published."
+            exit 0
+          fi
+          rm -rf /tmp/pages
+          git clone -q --depth 1 -b gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/pages
+          sudo chown -R "$USER" repo
+          rsync -a --delete --exclude conf/ --exclude db/ repo/ /tmp/pages/apt/
+          cp "$(ls build/debs/btogsos-archive-keyring_*.deb | head -n1)" /tmp/pages/apt/btogsos-archive-keyring.deb
+          cp scripts/enable-updates.sh /tmp/pages/apt/enable-updates.sh
+          cd /tmp/pages
+          git config user.name "btogsOS CI"; git config user.email "ci@users.noreply.github.com"
+          git add -A apt
+          git diff --cached --quiet && { echo "repository unchanged"; exit 0; }
+          git commit -q -m "APT repository: btogsOS $(. "$BTOS_DIR/config/build.conf"; echo "$BTOS_VERSION") (run ${{ github.run_id }})"
+          for i in 1 2 3; do git push -q origin gh-pages && break; git pull -q --rebase origin gh-pages; done
+          echo "Published the APT repository: https://btogs100.github.io/btogsos/apt" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Collect test results and logs
         if: always()
         run: |
@@ -154,3 +182,30 @@ jobs:
           path: iso/
           compression-level: 0
           retention-days: 14
+
+  # Can an installed btogsOS update to this version? Installs the previous release's
+  # btogsos-* packages in a clean Debian 13 container, then upgrades to these with apt.
+  upgrade-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build the previous release's packages and this version's
+        run: |
+          . config/build.conf
+          prev=$(git tag -l 'v*' --sort=-v:refname | grep -vx "v${BTOS_VERSION}" | head -n1)
+          echo "Upgrading from $prev to ${BTOS_VERSION}" | tee -a "$GITHUB_STEP_SUMMARY"
+          git worktree add -q /tmp/old "$prev"
+          (cd /tmp/old && ./scripts/container-build.sh packages)
+          ./scripts/container-build.sh packages
+      - name: Upgrade test
+        run: |
+          ./scripts/ci-upgrade-test.sh /tmp/old/build/debs build/debs out/upgrade-test
+          { echo '```'; tail -n 40 out/upgrade-test/upgrade.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: btogsos-upgrade-test
+          path: out/upgrade-test

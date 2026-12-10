@@ -1,0 +1,42 @@
+#!/bin/sh
+# Runs at each Budgie login (XDG autostart). Once per user: pin the usual apps to the dock.
+# On the live USB it also opens the welcome window.
+# refresh btogsOS's files in your home folder (never ones you edited)
+/usr/lib/btogsos/user-sync >/dev/null 2>&1 || true
+
+stamp="$HOME/.config/btogsos/dock-pinned"
+log="$HOME/.cache/btogsos-firstlogin.log"; mkdir -p "$HOME/.cache" "$HOME/.config/btogsos"
+
+if [ ! -e "$stamp" ]; then
+  apps="'firefox.desktop', 'nemo.desktop', 'org.gnome.Ptyxis.desktop', 'org.gnome.Software.desktop', 'budgie-control-center.desktop'"
+  [ -d /run/archiso ] && apps="'btogsos-install.desktop', $apps"
+  # the panel records each dock applet under .../applets/{uuid}/ (name = 'Icon Task List');
+  # its pins live under .../instance/icon-tasklist/{uuid}/. Wait for the panel (up to 30 s).
+  applets=/com/solus-project/budgie-panel/applets/
+  found=""; i=0
+  while [ $i -lt 60 ] && [ -z "$found" ]; do
+    for d in $(dconf list "$applets" 2>/dev/null); do
+      [ "$(dconf read "$applets${d}name")" = "'Icon Task List'" ] && found="$found $d"
+    done
+    [ -n "$found" ] || { sleep 0.5; i=$((i+1)); }
+  done
+  if [ -n "$found" ]; then
+    for d in $found; do
+      dconf write "/com/solus-project/budgie-panel/instance/icon-tasklist/${d}pinned-launchers" "[$apps]"
+    done
+    : >"$stamp"
+    # the task list reads its pins at start-up: restart the panel once
+    sleep 1; setsid budgie-panel --replace >>"$log" 2>&1 &
+  else
+    echo "no Icon Task List applet found under $applets" >>"$log"
+  fi
+fi
+
+# Flathub for "Get apps" (Arch's flatpak normally adds it system-wide; this is the fallback)
+if command -v flatpak >/dev/null && ! flatpak remotes --columns=name 2>/dev/null | grep -qx flathub; then
+  (flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo >>"$log" 2>&1 &)
+fi
+
+if [ -d /run/archiso ]; then
+  sleep 3; exec btogsos-welcome
+fi

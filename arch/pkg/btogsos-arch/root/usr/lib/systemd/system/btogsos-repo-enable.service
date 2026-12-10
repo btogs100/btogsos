@@ -1,0 +1,9 @@
+[Unit]
+Description=Turn on btogsOS updates once the btogsOS repository is online
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/run/archiso
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/btogsos/repo-enable

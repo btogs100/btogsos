@@ -1,0 +1,6 @@
+# btogsOS: remove the optional btogs apps that weren't ticked on the "Extra apps" page.
+---
+type:       "job"
+name:       "btogsapps"
+interface:  "python"
+script:     "main.py"

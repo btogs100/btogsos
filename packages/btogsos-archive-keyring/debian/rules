@@ -1,3 +1,17 @@
 #!/usr/bin/make -f
 %:
 	dh $@
+
+# The APT source for btogsOS updates (from config/build.conf). Installed as a template;
+# btogsos-repo-enable copies it into /etc/apt once the repository is online.
+override_dh_auto_build:
+	mkdir -p gen
+	. _config/build.conf; \
+	if [ -n "$$REPO_URL" ]; then \
+	  printf 'Types: deb\nURIs: %s\nSuites: %s\nComponents: %s\nSigned-By: /usr/share/keyrings/btogsos-archive-keyring.gpg\n' \
+	    "$$REPO_URL" "$$REPO_SUITE" "$$REPO_COMPONENT" >gen/btogsos.sources; \
+	else : >gen/btogsos.sources; fi
+
+# installs and enables btogsos-repo-enable.service and .timer
+override_dh_installsystemd:
+	dh_installsystemd --name=btogsos-repo-enable

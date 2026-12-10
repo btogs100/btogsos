@@ -43,6 +43,8 @@ plasma-widgets-addons
 qml6-module-org-kde-draganddrop
 qml6-module-org-kde-kquickcontrolsaddons
 qml6-module-org-kde-kquickcontrols
+# btogs Papers (QtQuick.Effects for its shaders)
+qml6-module-qtquick-effects
 
 # portals, auth, hardware integration
 xdg-desktop-portal-kde

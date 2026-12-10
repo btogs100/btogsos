@@ -1,0 +1,21 @@
+#!/bin/sh
+# Turn on the btogsOS APT repository once it is online, so "apt update" never fails on a
+# repository that isn't published yet. Runs at boot and daily (btogsos-repo-enable.timer),
+# and right after this package is installed. Does nothing once the source exists.
+# To turn btogsOS updates off for good: sudo systemctl mask btogsos-repo-enable.timer
+#   and delete /etc/apt/sources.list.d/btogsos.sources.
+set -u
+SRC=/etc/apt/sources.list.d/btogsos.sources
+TEMPLATE=/usr/share/btogsos/apt/btogsos.sources
+[ -e "$SRC" ] && exit 0
+[ -r "$TEMPLATE" ] || exit 0
+url=$(sed -n 's/^URIs: *//p' "$TEMPLATE" | head -n1)
+suite=$(sed -n 's/^Suites: *//p' "$TEMPLATE" | head -n1)
+[ -n "$url" ] && [ -n "$suite" ] || exit 0
+if curl -fsS -o /dev/null --max-time 20 "$url/dists/$suite/InRelease" 2>/dev/null; then
+  install -m 644 "$TEMPLATE" "$SRC"
+  echo "btogsOS updates turned on: $url"
+else
+  echo "btogsOS repository not reachable yet ($url); will check again later."
+fi
+exit 0

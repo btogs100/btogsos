@@ -6,11 +6,7 @@ airootfs_image_tool_options=('-comp' 'zstd' '-Xcompression-level' '19' '-b' '1M'
 file_permissions+=(
   ["/usr/local/bin/btogsos-welcome"]="0:0:755"
   ["/usr/local/bin/btogsos-install"]="0:0:755"
-  ["/usr/local/bin/btogsos-firstlogin"]="0:0:755"
-  ["/usr/local/bin/btogsos-start"]="0:0:755"
-  ["/usr/local/bin/btogsos-update"]="0:0:755"
   ["/usr/local/lib/btogsos/live-setup"]="0:0:755"
   ["/usr/local/lib/btogsos/installed-cleanup"]="0:0:755"
-  ["/usr/local/lib/btogsos/budgie-labwc-defaults"]="0:0:755"
   ["/usr/local/lib/btogsos/ci-report"]="0:0:755"
 )

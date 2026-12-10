@@ -7,7 +7,7 @@ engine=$(command -v podman || command -v docker || true)
 [[ -n $engine ]] || { echo "Install podman or docker first." >&2; exit 1; }
 SUDO=(); ((EUID == 0)) || SUDO=(sudo)
 "${SUDO[@]}" "$engine" run --rm --privileged \
-  -e SUDO_UID="$(id -u)" -e SUDO_GID="$(id -g)" \
+  -e SUDO_UID="$(id -u)" -e SUDO_GID="$(id -g)" -e BTOGSOS_SIGNING_KEY \
   -v "$ROOT:/src" -w /src docker.io/library/archlinux:latest \
   bash /src/arch/build.sh --out /src/out-arch
 echo "ISO: $ROOT/out-arch/btogsos-arch-x86_64.iso"

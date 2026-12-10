@@ -1,0 +1,21 @@
+#!/bin/bash
+# Update everything: Arch packages, AUR packages (yay) and Flatpak apps.
+# Runs in a terminal so you can see what happens. Used by "Update btogsOS" in the menu.
+set -u
+c=$'\e[38;2;46;196;214m'; o=$'\e[38;2;255;122;26m'; r=$'\e[0m'
+step() { printf '\n%s==>%s %s\n' "$o" "$r" "$1"; }
+echo "${c}btogsOS update${r}  (Arch packages, AUR, Flatpak)"
+step "btogsOS repository"
+sudo /usr/lib/btogsos/repo-enable
+step "Arch and btogsOS packages  (sudo pacman -Syu)"
+sudo pacman -Syu || echo "${o}pacman stopped. Read the message above, fix it, then run this again.${r}"
+if command -v yay >/dev/null; then
+  step "AUR packages  (yay -Sua)"
+  yay -Sua --noconfirm --answerdiff None --answerclean None || true
+fi
+if command -v flatpak >/dev/null; then
+  step "Flatpak apps  (flatpak update)"
+  flatpak update -y || true
+fi
+step "Done. ${c}Restart if the kernel or desktop was updated.${r}"
+read -rp "Press Enter to close. " _

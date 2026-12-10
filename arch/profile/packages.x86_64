@@ -81,6 +81,21 @@ power-profiles-daemon
 upower
 zram-generator
 earlyoom
+# realtime priority for PipeWire (no crackling audio when the CPU is busy)
+rtkit
+# passwords (Wi-Fi, apps), phone/camera files over USB, video thumbnails
+gnome-keyring
+gvfs-mtp
+ffmpegthumbnailer
+# ── btogsOS itself (built by arch/build.sh, updated from the btogsOS repository) ──
+btogsos-arch
+btogsos-keyring
+# optional btogs apps (the installer removes the ones you untick)
+btogs-papers
+btogs-cleaner
+btogs-blocks
+python-pyqt6
+pacman-contrib
 # ── easier to use, still Arch ──
 python-gobject
 gnome-software

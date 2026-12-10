@@ -1,0 +1,5 @@
+_src/apps/btogs_cleaner.py usr/lib/btogs-cleaner
+_src/apps/btogs-cleaner-helper usr/lib/btogs-cleaner
+_src/apps/org.btogs.cleaner.policy usr/share/polkit-1/actions
+_src/apps/btogs-cleaner.desktop usr/share/applications
+_src/apps/btogs-cleaner.svg usr/share/icons/hicolor/scalable/apps

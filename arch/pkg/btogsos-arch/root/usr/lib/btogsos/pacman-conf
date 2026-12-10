@@ -1,0 +1,7 @@
+#!/bin/sh
+# pacman niceties: colour, the progress-bar candy, verbose lists, 5 parallel downloads.
+f=/etc/pacman.conf
+[ -f "$f" ] || exit 0
+sed -i 's/^#Color$/Color/; s/^#VerbosePkgLists$/VerbosePkgLists/; s/^#\?ParallelDownloads.*/ParallelDownloads = 5/' "$f"
+grep -q '^ILoveCandy' "$f" || sed -i '/^Color$/a ILoveCandy' "$f"
+exit 0

@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.1.12
+
+- **Updates without reinstalling.** btogsOS's own packages now come from a signed btogsOS
+  repository (https://btogs100.github.io/btogsos/apt), so new versions arrive in Discover or
+  `sudo apt full-upgrade` with Debian's updates. Your files, apps and settings stay. Systems
+  installed from 0.1.11 or older turn it on once with
+  `curl -fsSL https://btogs100.github.io/btogsos/apt/enable-updates.sh | sudo sh`.
+  Every build now also tests upgrading from the previous release.
+- **Optional btogs apps in the installer.** A new "Extra apps" page with tick boxes:
+  **btogs Papers** (live wallpapers), **btogs Cleaner** (new: frees disk space and shows
+  what's using it) and **btogs Blocks** (new: a falling-blocks puzzle). Untick to leave out.
+- **Fixed:** the live system's "desktop didn't start" report (0.1.9) and the safe-graphics
+  session switch were never installed; both work now.
+- **Fixed:** the btogsOS key package was left off the ISO.
+- **Fixed:** no realtime priority for audio (rtkit missing), which could make sound crackle
+  when the computer was busy.
+- Crisper text (light hinting, subpixel smoothing) in KDE and GTK apps.
+- Getting started links to btogs Cleaner when it's installed.
+
 ## 0.1.11
 
 - **Getting started.** On your first login after installing, a window shows the things most

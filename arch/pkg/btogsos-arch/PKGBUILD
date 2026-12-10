@@ -1,0 +1,31 @@
+# btogsOS Arch edition: the desktop setup, as an updatable package.
+# Built by arch/build.sh, which fills root/ (with the rendered branding) and sets
+# BTOS_PKGVER; not meant to be built by hand.
+pkgname=btogsos-arch
+pkgver=${BTOS_PKGVER:-0.0.0}
+pkgrel=1
+pkgdesc="btogsOS Arch edition: Budgie setup, theme, Getting started, updates and defaults"
+arch=(any)
+url="https://btogs100.github.io/btogsos/"
+license=(GPL-3.0-or-later)
+# the desktop btogsOS needs; apps are optional so you can remove any of them
+depends=(budgie-desktop budgie-control-center budgie-desktop-view budgie-session labwc swaybg
+         sddm dconf gsettings-desktop-schemas glib2 adw-gtk-theme papirus-icon-theme inter-font
+         python python-gobject zenity curl earlyoom zram-generator pkgfile bash-completion
+         networkmanager network-manager-applet libnotify pacman-contrib btogsos-keyring)
+optdepends=('firefox: web browser' 'nemo: file manager' 'ptyxis: terminal'
+            'gnome-software: Get apps (Flathub)' 'flatpak: Flathub apps'
+            'gnome-text-editor: text editor' 'loupe: image viewer' 'gnome-calculator: calculator'
+            'yay: AUR helper' 'btogs-papers: live wallpapers' 'btogs-cleaner: free up disk space'
+            'btogs-blocks: a falling-blocks game')
+backup=(etc/budgie-desktop/panel.ini etc/btogsos/bashrc etc/systemd/zram-generator.conf etc/fonts/local.conf)
+install=btogsos-arch.install
+
+package() {
+  cp -a "$startdir/root/." "$pkgdir/"
+  # the same home-folder defaults as /etc/skel, for user-sync to refresh existing users
+  install -d "$pkgdir/usr/share/btogsos/skel"
+  cp -a "$startdir/root/etc/skel/." "$pkgdir/usr/share/btogsos/skel/"
+  printf 'NAME="btogsOS Arch"\nVERSION="%s"\nHOME_URL="%s"\n' "${pkgver%.*}" "$url" >"$pkgdir/etc/btogsos-release"
+  chmod 755 "$pkgdir"/usr/bin/* "$pkgdir"/usr/lib/btogsos/*
+}

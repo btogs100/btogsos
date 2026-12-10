@@ -35,23 +35,15 @@ stage_iso() {
     echo "btogsos-desktop"
     echo "btogsos-chromebook"
     echo "btogsos-live"          # welcome wizard + installer; removed by the installer
+    echo "btogs-papers"          # optional btogs apps: the installer removes unticked ones
+    echo "btogs-cleaner"
+    echo "btogs-blocks"
     read_list "$BTOS_ROOT/config/packages/live.list"
   } >"$live/config/package-lists/btogsos.list.chroot"
 
-  # Optional: point installed systems at the published btogsOS repo.
-  if [[ -n $REPO_URL ]]; then
-    mkdir -p "$live/config/includes.chroot/etc/apt/sources.list.d"
-    cat >"$live/config/includes.chroot/etc/apt/sources.list.d/btogsos.sources" <<EOF
-Types: deb
-URIs: $REPO_URL
-Suites: $REPO_SUITE
-Components: $REPO_COMPONENT
-Signed-By: /usr/share/keyrings/btogsos-archive-keyring.gpg
-EOF
-    log "Installed systems will use the btogsOS repo at $REPO_URL"
-  else
-    warn "REPO_URL is empty: installed systems get Debian updates but not btogsos-* updates (see docs/UPDATING.md)."
-  fi
+  # btogsOS updates: btogsos-archive-keyring ships the APT source as a template and turns it
+  # on (btogsos-repo-enable) once the repository at REPO_URL is online.
+  [[ -n $REPO_URL ]] || warn "REPO_URL is empty: installed systems won't get btogsos-* updates (docs/UPDATING.md)."
 
   log "Running lb config…"
   (cd "$live" && as_root lb config) >"$BTOS_BUILD/logs/lb-config.log" 2>&1 \

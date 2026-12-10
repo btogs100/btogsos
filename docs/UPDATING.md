@@ -1,54 +1,80 @@
-# The btogsOS APT repository and updates
+# Updating btogsOS
 
-btogsOS systems get two streams of updates:
+Installed btogsOS systems update in place: no reinstall, and your files, apps and settings stay.
 
-1. **Debian** packages from deb.debian.org (security + point releases), as on any Debian 13.
-2. **btogsos-\*** packages from your own signed repository, hosted for free on GitHub Pages.
+## Debian edition (KDE)
 
-## One-time setup
+Two streams of updates arrive together:
 
-1. Build once: `./build.sh packages repo`. This creates the signing key in `keys/`
-   and a reprepro repository in `repo/`.
-2. **Back up `keys/`** (offline, e.g. an encrypted USB stick). It is the only copy of
-   the private key. Never commit `keys/gnupg/`.
-3. On GitHub create a public repository, e.g. `<you>/btogsos-repo`, then:
-   ```bash
-   git clone https://github.com/<you>/btogsos-repo ~/src/btogsos-repo
-   ./scripts/publish-repo.sh ~/src/btogsos-repo
-   git -C ~/src/btogsos-repo push
-   ```
-   In the repo's **Settings → Pages**: Source "Deploy from a branch", branch `main`, folder `/`.
-4. Put the URL in `config/build.conf`:
-   ```bash
-   REPO_URL="https://<you>.github.io/btogsos-repo"
-   ```
-   From the next ISO on, installed systems have `/etc/apt/sources.list.d/btogsos.sources`
-   and update btogsos-* packages with everything else.
+1. **Debian** packages from deb.debian.org (security fixes and point releases).
+2. **btogsOS** packages (`btogsos-*`: theme, dock, BtOS Settings, Getting started, defaults,
+   the version number) from the signed btogsOS repository at
+   <https://btogs100.github.io/btogsos/apt>, published automatically by every build.
 
-   For a system installed *before* that, add the source by hand (the page at
-   `REPO_URL` shows the commands), or `sudo apt install ./btogsos-*.deb` from `build/debs/`.
-
-## Shipping an update
+Update with **Discover → Updates**, or:
 
 ```bash
-# edit what you need (e.g. palette.json, a preset, a package list)
-./build.sh packages repo          # versions are timestamped: 0.1.9+YYYYMMDDHHMMSS
-./scripts/publish-repo.sh ~/src/btogsos-repo && git -C ~/src/btogsos-repo push
+sudo apt update && sudo apt full-upgrade
 ```
-On each btogsOS machine: Discover → Updates, or `sudo apt update && sudo apt full-upgrade`.
 
-Bump `BTOS_VERSION` in `config/build.conf` for a release (new ISO, new os-release
-version). Package-only fixes don't need a bump: the timestamp already orders them.
+An update goes straight to the newest btogsOS, however old the system is. Defaults that
+you changed yourself stay yours (KDE keeps your settings in `~/.config`; btogsOS's defaults
+live in `/etc/xdg`). If you edited a system file in `/etc` that an update also changes,
+apt asks which version to keep.
 
-## Adding or removing a package for all machines
+### Systems installed from 0.1.11 or older
 
-Edit `config/packages/*.list`, run `./build.sh check` (validates the names), then
-`./build.sh packages repo` and publish. Because `btogsos-desktop` depends on the lists,
-`apt full-upgrade` installs new entries. Removed entries stay installed (APT doesn't
-remove them on its own); remove them by hand, or add a `Conflicts:` to btogsos-desktop
-if they must go.
+They don't know about the btogsOS repository yet. Run this once:
 
-## Key expiry
+```bash
+curl -fsSL https://btogs100.github.io/btogsos/apt/enable-updates.sh | sudo sh
+sudo apt full-upgrade
+```
 
-The key is valid for 5 years. To extend it: `GNUPGHOME=keys/gnupg gpg --quick-set-expire <fingerprint> 5y`,
-then `./build.sh packages repo` (the keyring package ships the refreshed public key) and publish.
+From 0.1.12 on, the ISO ships the key package (`btogsos-archive-keyring`), which turns the
+btogsOS repository on by itself as soon as it is online (`btogsos-repo-enable`, at boot and
+daily). To turn btogsOS updates off: `sudo systemctl mask btogsos-repo-enable.timer` and delete
+`/etc/apt/sources.list.d/btogsos.sources`.
+
+## Arch edition (Budgie)
+
+Arch is rolling: **Update btogsOS** in the app menu (or `sudo pacman -Syu`) updates Arch
+itself, the btogsOS packages (`btogsos-arch`, `btogsos-keyring`) from the signed btogsOS
+pacman repository at <https://btogs100.github.io/btogsos/arch>, AUR packages (yay) and
+Flatpak apps. Systems installed from Arch 0.4.0 on turn the btogsOS repository on by
+themselves once it is online. Installs of 0.3.1 and older weren't packaged: reinstall once.
+
+btogsOS files in your home folder (`~/.config/gtk-3.0/gtk.css`, `gtk-4.0/gtk.css`,
+`budgie-desktop/labwc/themerc-override`) are refreshed at login **only if you haven't edited
+them**. Edited ones are left alone.
+
+## For the maintainer: the signing key
+
+Both repositories are signed with one key. Its public half is committed
+(`config/keys/btogsos-archive-keyring.asc`), so every ISO trusts it. The private half is the
+GitHub Actions secret **`BTOGSOS_SIGNING_KEY`** (Settings → Secrets and variables → Actions).
+Without the secret, builds still work and simply don't publish updates. **Keep an offline
+backup of the private key**: losing it means every installed system has to trust a new key.
+
+Local builds use the private key from `$BTOGSOS_SIGNING_KEY` or `keys/gnupg/`.
+
+### Shipping an update
+
+Push to `main`. CI builds the packages (versions are timestamped, e.g. `0.1.12+20261210…`,
+so newer always wins), the ISO, runs the boot tests and an **upgrade test** (the previous
+release's packages upgraded to the new ones in a clean Debian system), then publishes the
+release and the repository. Bump `BTOS_VERSION` in `config/build.conf` (and `arch/VERSION`) for
+a new version number.
+
+### Adding or removing a package for all machines
+
+Edit `config/packages/*.list` (Debian) or `arch/profile/packages.x86_64` (Arch). The
+`btogsos-desktop` / `btogsos-arch` meta-packages depend on those lists, so an update installs
+new entries. Removed entries stay installed (package managers don't remove things on their
+own); remove them by hand, or add a `Conflicts:` / `conflicts=()` if they must go.
+
+### Key expiry
+
+The key is valid until December 2031. To extend it:
+`gpg --quick-set-expire <fingerprint> 5y`, commit the new public key to
+`config/keys/btogsos-archive-keyring.asc`, update the secret, and push.

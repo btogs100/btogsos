@@ -1,0 +1,18 @@
+#!/bin/sh
+# Turn on the btogsOS pacman repository once it is online, so "pacman -Syu" never fails on a
+# repository that isn't published yet. Runs at boot and daily (btogsos-repo-enable.timer)
+# and from "Update btogsOS". Does nothing once [btogsos] is in /etc/pacman.conf.
+# To turn btogsOS updates off: sudo systemctl mask btogsos-repo-enable.timer and remove
+# the [btogsos] section from /etc/pacman.conf.
+set -u
+CONF=/etc/pacman.conf
+URL="https://btogs100.github.io/btogsos/arch"
+grep -q '^\[btogsos\]' "$CONF" && exit 0
+[ -d /run/archiso ] && exit 0
+if curl -fsS -o /dev/null --max-time 20 "$URL/x86_64/btogsos.db"; then
+  printf '\n# btogsOS updates (btogsos-arch, btogsos-keyring), signed with the btogsOS key\n[btogsos]\nSigLevel = Required\nServer = %s/$arch\n' "$URL" >>"$CONF"
+  echo "btogsOS updates turned on: $URL"
+else
+  echo "btogsOS repository not reachable yet ($URL); will check again later."
+fi
+exit 0

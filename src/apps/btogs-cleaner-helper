@@ -1,0 +1,23 @@
+#!/bin/sh
+# btogs Cleaner's root helper, run through pkexec. It only knows these fixed actions:
+#   pkgcache  downloaded package files   orphans  packages nothing needs
+#   logs      system log over 50 MB      flatpak  unused system Flatpak runtimes
+set -u
+arch=0; [ -f /etc/arch-release ] && arch=1
+rc=0
+for a in "$@"; do
+  case "$a" in
+    pkgcache)
+      if [ $arch = 1 ]; then
+        if command -v paccache >/dev/null; then paccache -rk1 -q; paccache -ruk0 -q; else pacman -Sc --noconfirm >/dev/null; fi
+      else apt-get clean; fi ;;
+    orphans)
+      if [ $arch = 1 ]; then
+        o=$(pacman -Qtdq 2>/dev/null); [ -z "$o" ] || pacman -Rns --noconfirm $o >/dev/null
+      else apt-get autoremove --purge -y >/dev/null; fi ;;
+    logs) journalctl --vacuum-size=50M >/dev/null 2>&1 ;;
+    flatpak) command -v flatpak >/dev/null && flatpak uninstall --unused --system -y --noninteractive >/dev/null ;;
+    *) echo "unknown action: $a" >&2; rc=2 ;;
+  esac || { echo "$a failed" >&2; rc=1; }
+done
+exit $rc

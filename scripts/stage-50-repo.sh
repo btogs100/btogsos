@@ -5,21 +5,35 @@
 # your personal ~/.gnupg, and is git-ignored. Back it up: losing it means
 # every installed btogsOS must re-trust a new key.
 btos_ensure_signing_key() {
+  # The public key is committed (config/keys/btogsos-archive-keyring.asc), so every
+  # build ships the same trusted key. The private key comes from, in order:
+  #   1. $BTOGSOS_SIGNING_KEY (armored; the GitHub Actions secret of the same name)
+  #   2. keys/gnupg (a local build that already has it)
+  # Without it, packages and the ISO still build; only the APT repo can't be signed.
   need_cmd gpg "Run: ./build.sh deps"
   export GNUPGHOME="$BTOS_ROOT/keys/gnupg"
   mkdir -p "$GNUPGHOME"; chmod 700 "$BTOS_ROOT/keys" "$GNUPGHOME"
-  if ! gpg --batch --list-secret-keys "$GPG_KEY_EMAIL" >/dev/null 2>&1; then
-    log "Creating the btogsOS repo signing key (ed25519, valid 5 years)…"
-    gpg --batch --pinentry-mode loopback --passphrase '' \
-      --quick-gen-key "$GPG_KEY_NAME <$GPG_KEY_EMAIL>" ed25519 sign 5y \
-      || die "GPG key generation failed."
-    warn "New signing key in keys/. BACK IT UP (it is the only copy) and never commit keys/gnupg."
+  local pub="$BTOS_ROOT/config/keys/btogsos-archive-keyring.asc"
+  if [[ -n ${BTOGSOS_SIGNING_KEY:-} ]]; then
+    printf '%s\n' "$BTOGSOS_SIGNING_KEY" | gpg --batch --import 2>/dev/null || warn "Could not import BTOGSOS_SIGNING_KEY."
   fi
-  BTOS_KEY_FPR=$(gpg --batch --with-colons --list-secret-keys "$GPG_KEY_EMAIL" | awk -F: '/^fpr/ {print $10; exit}')
+  if [[ -f $pub ]]; then
+    gpg --batch --import "$pub" 2>/dev/null || die "Could not read $pub."
+    BTOS_KEY_FPR=$(gpg --batch --with-colons --import-options show-only --import "$pub" | awk -F: '/^fpr/ {print $10; exit}')
+  else
+    if ! gpg --batch --list-secret-keys "$GPG_KEY_EMAIL" >/dev/null 2>&1; then
+      log "Creating a repo signing key (ed25519, valid 5 years)…"
+      gpg --batch --pinentry-mode loopback --passphrase '' \
+        --quick-gen-key "$GPG_KEY_NAME <$GPG_KEY_EMAIL>" ed25519 sign 5y || die "GPG key generation failed."
+      warn "New signing key in keys/. Back it up, and commit its public half as $pub."
+    fi
+    BTOS_KEY_FPR=$(gpg --batch --with-colons --list-secret-keys "$GPG_KEY_EMAIL" | awk -F: '/^fpr/ {print $10; exit}')
+  fi
   [[ -n $BTOS_KEY_FPR ]] || die "Could not read the signing key fingerprint."
   gpg --batch --yes --export "$BTOS_KEY_FPR" >"$BTOS_ROOT/keys/btogsos-archive-keyring.gpg"
   gpg --batch --yes --armor --export "$BTOS_KEY_FPR" >"$BTOS_ROOT/keys/btogsos-archive-keyring.asc"
-  export BTOS_KEY_FPR
+  if gpg --batch --list-secret-keys "$BTOS_KEY_FPR" >/dev/null 2>&1; then BTOS_CAN_SIGN=1; else BTOS_CAN_SIGN=0; fi
+  export BTOS_KEY_FPR BTOS_CAN_SIGN
 }
 
 stage_repo() {
@@ -27,6 +41,10 @@ stage_repo() {
   need_cmd reprepro
   compgen -G "$BTOS_BUILD/debs/*.deb" >/dev/null || die "No .deb files in build/debs." "Run: ./build.sh packages"
   btos_ensure_signing_key
+  if [[ $BTOS_CAN_SIGN != 1 ]]; then
+    warn "No private signing key (set BTOGSOS_SIGNING_KEY, see docs/UPDATING.md): skipping the APT repo."
+    return 0
+  fi
 
   local base="$BTOS_ROOT/repo"
   mkdir -p "$base/conf"

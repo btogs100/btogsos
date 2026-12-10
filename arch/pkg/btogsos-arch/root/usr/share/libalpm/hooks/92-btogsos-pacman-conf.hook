@@ -1,0 +1,11 @@
+# btogsOS: colour, a progress bar and parallel downloads in pacman.
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Target = etc/pacman.conf
+
+[Action]
+Description = Turning on pacman colour and parallel downloads...
+When = PostTransaction
+Exec = /usr/lib/btogsos/pacman-conf

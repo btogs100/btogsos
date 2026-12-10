@@ -1,0 +1,25 @@
+#!/bin/sh
+# Keep btogsOS's files in your home folder up to date, without ever overwriting your edits.
+# The current versions live in /usr/share/btogsos/skel. For each file: copy it if you don't
+# have it; replace it if your copy is still exactly the one btogsOS put there last time;
+# otherwise (you edited it) leave it alone. Runs at every login (btogsos-firstlogin).
+set -u
+SKEL=/usr/share/btogsos/skel
+STATE="$HOME/.local/state/btogsos/managed"
+[ -d "$SKEL" ] || exit 0
+mkdir -p "$STATE"
+cd "$SKEL" || exit 0
+find . -type f | while read -r rel; do
+  rel=${rel#./}; dest="$HOME/$rel"; mark="$STATE/$(printf %s "$rel" | tr / _).sha256"
+  new=$(sha256sum "$SKEL/$rel" | cut -d' ' -f1)
+  if [ ! -e "$dest" ]; then
+    mkdir -p "$(dirname "$dest")" && cp "$SKEL/$rel" "$dest" && echo "$new" >"$mark"
+    continue
+  fi
+  have=$(sha256sum "$dest" | cut -d' ' -f1)
+  if [ "$have" = "$new" ]; then echo "$new" >"$mark"; continue; fi
+  if [ -f "$mark" ] && [ "$have" = "$(cat "$mark")" ]; then
+    cp "$SKEL/$rel" "$dest" && echo "$new" >"$mark" && echo "updated $rel"
+  fi
+done
+exit 0

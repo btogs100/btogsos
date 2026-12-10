@@ -1,0 +1,20 @@
+Source: btogs-papers
+Section: kde
+Priority: optional
+Maintainer: @BTOS_MAINTAINER@
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://btogs100.github.io/btogs-Papers/
+Rules-Requires-Root: no
+
+Package: btogs-papers
+Architecture: all
+Depends: ${misc:Depends}, plasma-workspace, qml6-module-qtmultimedia
+Description: btogs Papers: live wallpapers for btogsOS
+ A Lively-style live wallpaper gallery built into Plasma: Live Weather (the real
+ sky, rain, snow, storms and stars where you are), Aurora, Fluid, Rainy Window,
+ your own videos, GIFs and pictures, weather effects on any wallpaper, and clock
+ faces. Pauses under full-screen windows and slows down on battery.
+ .
+ Pick it in Desktop and Wallpaper → Wallpaper type → btogs Papers, or open
+ "btogs Papers" from the start menu.

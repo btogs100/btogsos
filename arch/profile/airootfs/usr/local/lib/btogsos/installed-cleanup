@@ -33,7 +33,7 @@ passwd -l root >/dev/null 2>&1 || true
 
 log "package keys and mirrors"
 rm -rf /etc/pacman.d/gnupg
-pacman-key --init >/dev/null 2>&1 && pacman-key --populate archlinux >/dev/null 2>&1 || log "pacman-key failed; run: sudo pacman-key --init && sudo pacman-key --populate"
+pacman-key --init >/dev/null 2>&1 && pacman-key --populate >/dev/null 2>&1 || log "pacman-key failed; run: sudo pacman-key --init && sudo pacman-key --populate"   # archlinux + btogsos keys
 grep -q '^Server' /etc/pacman.d/mirrorlist 2>/dev/null || \
   printf 'Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n' >>/etc/pacman.d/mirrorlist
 

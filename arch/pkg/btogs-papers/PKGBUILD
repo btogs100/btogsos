@@ -1,0 +1,49 @@
+# btogs Papers (https://github.com/btogs100/btogs-Papers), the Budgie version, system-wide.
+# Built by arch/build.sh, which puts the source in papers-src.
+pkgname=btogs-papers
+pkgver=${BTOS_PKGVER:-0.0.0}
+pkgrel=1
+pkgdesc="btogs Papers: live wallpapers (weather, aurora, rainy window, clocks) for Budgie"
+arch=(any)
+url="https://btogs100.github.io/btogs-Papers/"
+license=(custom)
+depends=(qt6-declarative qt6-wayland layer-shell-qt python)
+optdepends=('qt6-multimedia: your own video wallpapers' 'qt6-multimedia-ffmpeg: video decoding')
+
+package() {
+  local s="$startdir/papers-src" d="$pkgdir/usr/share/btogs-papers"
+  install -d "$d/ui" "$pkgdir/usr/bin" "$pkgdir/usr/share/applications" "$pkgdir/etc/xdg/autostart"
+  cp -r "$s/ui/core" "$s/ui/icons" "$d/ui/"
+  cp "$s/budgie/Renderer.qml" "$s/budgie/BackgroundWindow.qml" "$s/budgie/GalleryApp.qml" "$d/ui/"
+  cp -r "$s/shaders" "$s/previews" "$d/"
+  install -m644 "$s/budgie/covered-helper.py" "$d/covered-helper.py"
+  # use the system-wide copy unless you installed your own with install.sh
+  sed 's|^APPDIR=.*|APPDIR="${XDG_DATA_HOME:-$HOME/.local/share}/btogs-livewallpapers"; [ -d "$APPDIR/ui" ] \|\| APPDIR=/usr/share/btogs-papers|' \
+    "$s/budgie/livewall" >"$pkgdir/usr/bin/livewall"
+  chmod 755 "$pkgdir/usr/bin/livewall"
+  grep -q '^APPDIR=.*usr/share/btogs-papers' "$pkgdir/usr/bin/livewall" || { echo "livewall APPDIR patch failed"; return 1; }
+  cat >"$pkgdir/usr/share/applications/btogs-papers.desktop" <<DESK
+[Desktop Entry]
+Type=Application
+Name=btogs Papers
+GenericName=Wallpaper gallery
+Comment=Live weather, aurora, fluid, rainy window, your own videos and GIFs
+Exec=livewall app
+Icon=btogs-papers
+Categories=Settings;DesktopSettings;
+Keywords=wallpaper;live;lively;animated;weather;video;gif;
+DESK
+  # the engine starts at login only once you've used btogs Papers (picked a wallpaper)
+  cat >"$pkgdir/etc/xdg/autostart/btogs-papers-engine.desktop" <<DESK
+[Desktop Entry]
+Type=Application
+Name=btogs Papers engine
+Exec=sh -c 'test -s "\${XDG_CONFIG_HOME:-\$HOME/.config}/btogs-livewallpapers/config.json" && exec livewall start'
+NoDisplay=true
+OnlyShowIn=Budgie;
+DESK
+  install -Dm644 "$s/ui/icons/btogs-papers.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/btogs-papers.svg"
+  install -Dm644 "$s/ui/icons/btogs-papers.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/btogs-papers.png"
+  [ -f "$s/LICENSE" ] && install -Dm644 "$s/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  find "$d" -type f -exec chmod 644 {} +
+}

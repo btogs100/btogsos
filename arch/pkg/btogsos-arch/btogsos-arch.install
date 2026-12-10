@@ -1,0 +1,11 @@
+# btogsOS: apply the settings that live in other packages' files. Package hooks
+# (/usr/share/libalpm/hooks) keep them applied when those packages update.
+_btogsos_apply() {
+  /usr/lib/btogsos/budgie-labwc-defaults
+  /usr/lib/btogsos/bashrc-hook
+  /usr/lib/btogsos/pacman-conf
+  systemctl enable --quiet btogsos-repo-enable.timer 2>/dev/null || true
+}
+post_install() { _btogsos_apply; }
+post_upgrade() { _btogsos_apply; }
+pre_remove() { systemctl disable --quiet btogsos-repo-enable.timer 2>/dev/null || true; }

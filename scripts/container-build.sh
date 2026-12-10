@@ -59,7 +59,7 @@ echo "› Using $ENGINE with $IMAGE (privileged). Project: $ROOT"
 # Run as root inside; hand file ownership back to you at the end.
 exec "${SUDO[@]}" "$ENGINE" run --rm "${TTY[@]}" --privileged \
   -v "$ROOT":/btogsos -w /btogsos \
-  -e HOST_UID="$OWNER_UID" -e HOST_GID="$OWNER_GID" \
+  -e HOST_UID="$OWNER_UID" -e HOST_GID="$OWNER_GID" -e BTOGSOS_SIGNING_KEY \
   "$IMAGE" bash -c '
     set -e
     apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates sudo >/dev/null

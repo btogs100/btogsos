@@ -11,6 +11,9 @@ BTOS_PACKAGES=(
   btogsos-chromebook
   btogsos-desktop
   btogsos-live
+  btogs-cleaner      # optional apps: on the ISO, removable in the installer
+  btogs-blocks
+  btogs-papers
 )
 
 stage_packages() {
@@ -31,6 +34,7 @@ stage_packages() {
 
   btos_ensure_signing_key        # the keyring package ships the public key
   btos_fetch_ucm                 # vendor files for btogsos-chromebook
+  btos_fetch_papers              # btogs Papers source for btogs-papers
 
   local p
   for p in "${BTOS_PACKAGES[@]}"; do
@@ -54,6 +58,7 @@ btos_build_one() {
   cp -a "$BTOS_ROOT/docs" "$d/_docs"
   cp -a "$BTOS_ROOT/keys/btogsos-archive-keyring.gpg" "$d/_config/"
   [[ $p == btogsos-chromebook && -d $BTOS_BUILD/vendor/ucm ]] && cp -a "$BTOS_BUILD/vendor/ucm" "$d/_vendor_ucm"
+  [[ $p == btogs-papers ]] && cp -a "$BTOS_BUILD/vendor/btogs-papers" "$d/_vendor_papers"
 
   cat >"$d/debian/changelog" <<EOF
 $p ($BTOS_PKG_VERSION) $DEBIAN_SUITE; urgency=medium
@@ -86,6 +91,19 @@ EOF
 }
 
 # WeirdTreeThing's ChromeOS UCM overlay (alsa-ucm-conf-cros), cloned at UCM_REF.
+btos_fetch_papers() {
+  local dst="$BTOS_BUILD/vendor/btogs-papers"
+  need_cmd git
+  if [[ -d $dst/.git ]]; then
+    git -C "$dst" fetch --quiet --depth 1 origin "${PAPERS_REF:-main}" && git -C "$dst" reset --quiet --hard FETCH_HEAD \
+      || warn "Could not update btogs Papers; using the cached copy."
+  else
+    git clone --quiet --depth 1 --branch "${PAPERS_REF:-main}" "$PAPERS_REPO" "$dst" \
+      || die "Could not clone $PAPERS_REPO." "Check the network (btogs-papers needs it)."
+  fi
+  log "btogs Papers at commit $(git -C "$dst" rev-parse --short HEAD)"
+}
+
 btos_fetch_ucm() {
   local dst="$BTOS_BUILD/vendor/alsa-ucm-conf-cros" out="$BTOS_BUILD/vendor/ucm"
   safe_rm "$out"

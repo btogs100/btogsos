@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+# Turn updates on right away if the repository is already online (skip in the live system
+# and in chroots, e.g. while the ISO is built).
+if [ "$1" = configure ] && [ -d /run/systemd/system ] && ! grep -qw 'boot=live' /proc/cmdline 2>/dev/null; then
+  /usr/lib/btogsos/btogsos-repo-enable || true
+fi
+#DEBHELPER#
+exit 0

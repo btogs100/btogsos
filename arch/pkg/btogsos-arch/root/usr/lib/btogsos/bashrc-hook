@@ -1,0 +1,6 @@
+#!/bin/sh
+# Load /etc/btogsos/bashrc (colour prompt, command-not-found) from /etc/bash.bashrc.
+f=/etc/bash.bashrc
+[ -f "$f" ] || exit 0
+grep -q /etc/btogsos/bashrc "$f" || printf '\n# btogsOS\n[ -r /etc/btogsos/bashrc ] && . /etc/btogsos/bashrc\n' >>"$f"
+exit 0

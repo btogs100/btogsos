@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=btogs Cleaner
+GenericName=Disk cleaner
+Comment=Free up disk space and see what's using it
+Exec=btogs-cleaner
+Icon=btogs-cleaner
+Categories=Utility;System;
+Keywords=clean;disk;space;cache;trash;storage;free;
+StartupNotify=true
