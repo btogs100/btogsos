@@ -101,9 +101,11 @@ fi
 ours=()
 for f in "$W"/repo/btogsos-*.pkg.tar.* "$W"/repo/btogs-*.pkg.tar.*; do [[ $f == *.sig ]] || ours+=("$f"); done
 ((${#ours[@]})) || die "The btogsOS packages weren't built."
+# sign only the published copies: the local repo the ISO is built from stays unsigned, since
+# the build's pacman doesn't know the btogsOS key yet
 for f in "${ours[@]}"; do
-  ((SIGN)) && gpg --batch --yes --detach-sign --no-armor -u "$FPR" "$f"
-  cp "$f" "$OUT/repo/x86_64/"; ((SIGN)) && cp "$f.sig" "$OUT/repo/x86_64/"
+  cp "$f" "$OUT/repo/x86_64/"
+  if ((SIGN)); then gpg --batch --yes --detach-sign --no-armor -u "$FPR" "$OUT/repo/x86_64/${f##*/}"; fi
 done
 if ((SIGN)); then
   repo-add -q --sign --key "$FPR" "$OUT/repo/x86_64/btogsos.db.tar.gz" "$OUT"/repo/x86_64/*.pkg.tar.zst
