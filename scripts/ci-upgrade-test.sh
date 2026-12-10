@@ -11,6 +11,9 @@ ENGINE=$(command -v podman || command -v docker)
   set -Eeuo pipefail
   export DEBIAN_FRONTEND=noninteractive
   exec > >(tee /out/upgrade.log) 2>&1
+  # the same archive sections as the ISO (firmware and microcode live in non-free-firmware)
+  sed -i "s/^Components: main$/Components: main contrib non-free non-free-firmware/" /etc/apt/sources.list.d/debian.sources
+  grep -q non-free-firmware /etc/apt/sources.list.d/debian.sources || { echo "could not enable non-free-firmware"; exit 1; }
   apt-get update -qq
   # no live/ISO-only packages: an installed system never has btogsos-live
   old=$(ls /old/*.deb | grep -v btogsos-live_); new=$(ls /new/*.deb | grep -v btogsos-live_)
