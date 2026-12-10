@@ -6,6 +6,7 @@ live-config-systemd
 # creates the live user; live-config only Recommends it and we build without Recommends
 user-setup
 calamares
+python3-yaml
 qml6-module-qtquick
 qml6-module-qtquick-window
 qml6-module-qtquick-layouts

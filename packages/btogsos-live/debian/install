@@ -16,3 +16,5 @@ files/bin/btogsos-ci-report usr/lib/btogsos
 _src/installer/btogsapps usr/share/btogsos/calamares/modules
 _src/installer/netinstall.conf etc/calamares/modules
 _src/installer/btogsapps.conf etc/calamares/modules
+_src/installer/btogsos-ci-install usr/lib/btogsos
+_src/installer/btogsos-ci-install.desktop etc/xdg/autostart

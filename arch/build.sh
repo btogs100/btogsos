@@ -147,6 +147,9 @@ cp -a "$HERE/profile/airootfs/." "$A/"
 mkdir -p "$A/usr/share/btogsos/calamares/modules"
 cp -a "$ROOT/src/installer/btogsapps" "$A/usr/share/btogsos/calamares/modules/"
 cp "$ROOT/src/installer/netinstall.conf" "$ROOT/src/installer/btogsapps.conf" "$A/etc/calamares/modules/"
+# automated install test (only acts with btogsos.ci-install on the kernel command line)
+install -Dm755 "$ROOT/src/installer/btogsos-ci-install" "$A/usr/lib/btogsos/btogsos-ci-install"
+install -Dm644 "$ROOT/src/installer/btogsos-ci-install.desktop" "$A/etc/xdg/autostart/btogsos-ci-install.desktop"
 
 # services: SDDM as the display manager, NetworkManager, Bluetooth, the live setup
 mkdir -p "$A/etc/systemd/system/multi-user.target.wants"

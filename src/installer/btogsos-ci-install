@@ -1,0 +1,43 @@
+#!/bin/sh
+# Automated install test only (kernel option btogsos.ci-install; never on a normal boot).
+# Starts the real installer with the real configuration plus four test-only changes:
+# a preset user (empty password allowed, autologin), "erase disk" preselected, and a
+# serial console on the installed system. Progress and the installer's log go to the
+# serial console, then the machine powers off. scripts/ci-install-test.sh presses the keys.
+grep -qw btogsos.ci-install /proc/cmdline || exit 0
+say() { echo "BTOGSOS-CI-INSTALL: $*" | sudo tee /dev/ttyS0 >/dev/null; }
+src=/etc/calamares dst=/run/btogsos-ci-calamares
+sudo rm -rf "$dst"; sudo cp -a "$src" "$dst"
+m="$dst/modules"
+sudo python3 - "$m" <<'PY'
+import sys, yaml, pathlib
+m = pathlib.Path(sys.argv[1])
+def edit(name, fn):
+    p = m / f"{name}.conf"
+    d = yaml.safe_load(p.read_text()) or {}
+    fn(d)
+    p.write_text("---\n" + yaml.safe_dump(d, sort_keys=False))
+def users(d):
+    d["presets"] = {"fullName": {"value": "CI Tester", "editable": True},
+                    "loginName": {"value": "citest", "editable": True}}
+    d["passwordRequirements"] = {}
+    d["allowWeakPasswords"] = True
+    d["allowWeakPasswordsDefault"] = True
+    d["doAutologin"] = True
+edit("users", users)
+edit("partition", lambda d: d.update(initialPartitioningChoice="erase"))
+def grub(d):
+    d.setdefault("defaults", {})
+    d["defaults"]["GRUB_CMDLINE_LINUX"] = "console=tty0 console=ttyS0,115200 systemd.show_status=1"
+    d["defaults"]["GRUB_TERMINAL_OUTPUT"] = "console"
+edit("grubcfg", grub)
+PY
+say "config ready ($(ls "$m" | wc -l) module configs)"
+say "calamares starting"
+sudo -E sh -c "calamares -d -c '$dst' >/run/btogsos-ci-calamares.out 2>&1"
+rc=$?
+say "calamares exited rc=$rc"
+log=$(sudo sh -c 'ls -1t /root/.cache/calamares/session.log /root/.cache/Calamares/session.log /root/.cache/calamares*/session.log 2>/dev/null | head -n1')
+{ echo "=== CALAMARES SESSION LOG BEGIN"; [ -n "$log" ] && sudo cat "$log" | tail -n 400; echo "=== CALAMARES STDOUT"; sudo tail -n 80 /run/btogsos-ci-calamares.out; echo "=== CALAMARES SESSION LOG END"; } | sudo tee /dev/ttyS0 >/dev/null
+say "done"
+sleep 5; sudo systemctl poweroff

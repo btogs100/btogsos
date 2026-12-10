@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=btogsOS automated install test
+Exec=/usr/lib/btogsos/btogsos-ci-install
+NoDisplay=true
+X-KDE-autostart-phase=2
+X-GNOME-Autostart-Delay=8

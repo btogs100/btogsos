@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.13
+
+- **Installer fixes and a real install test.** Every build now installs btogsOS on a
+  Chromebook-sized virtual machine (2 CPU cores, 4 GB RAM, 32 GB disk, UEFI firmware),
+  then boots the installed disk on its own, for both editions.
+- The installer now also writes the standard fallback boot file (EFI/BOOT/BOOTX64.EFI), so
+  firmware that forgets or ignores boot entries (MrChromebox on some Chromebooks, some
+  laptops) still starts btogsOS after installing.
+
 ## 0.1.12
 
 - **Updates without reinstalling.** btogsOS's own packages now come from a signed btogsOS

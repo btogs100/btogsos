@@ -6,7 +6,7 @@ name: Build btogsOS Arch ISO
 on:
   push:
     branches: [main]
-    paths: ["arch/**", "assets/**", "src/gen/**", "src/apps/**", "src/installer/**", "config/keys/**", ".github/workflows/build-arch.yml"]
+    paths: ["arch/**", "assets/**", "src/gen/**", "src/apps/**", "src/installer/**", "scripts/ci-install-test.sh", "config/keys/**", ".github/workflows/build-arch.yml"]
   workflow_dispatch:
 
 permissions:
@@ -47,6 +47,18 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 python3-pil xorriso >/dev/null
           ./arch/ci-live-test.sh out-arch/btogsos-arch-x86_64.iso results/live-test 300
           { echo '## Arch live boot test'; echo '```'; head -n 100 results/live-test/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      # Install on a Chromebook-sized VM (2 cores, 4 GB, 32 GB, UEFI) and boot the result.
+      - name: Install test (2 CPUs, 4 GB RAM, 32 GB disk, UEFI)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 75
+        run: |
+          [ -f out-arch/btogsos-arch-x86_64.iso ] || { echo "no ISO"; exit 0; }
+          sudo apt-get install -y -qq --no-install-recommends ovmf >/dev/null
+          rc=0; ./scripts/ci-install-test.sh out-arch/btogsos-arch-x86_64.iso results/install-test arch || rc=$?
+          { echo '## Arch install test'; echo '```'; head -n 100 results/install-test/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
 
       - name: Publish as the arch-latest release
         if: success() && github.ref == 'refs/heads/main'

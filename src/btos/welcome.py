@@ -443,6 +443,11 @@ def main(argv: list[str] | None = None) -> None:
     a, rest = ap.parse_known_args(argv)
     if not a.force and not is_live():
         sys.exit(0)
+    try:   # the automated install test drives the installer itself; stay out of its way
+        if "btogsos.ci-install" in open("/proc/cmdline", encoding="utf-8").read().split():
+            sys.exit(0)
+    except OSError:
+        pass
     QtWidgets.QApplication.setDesktopFileName("org.btogsos.welcome")
     app = QtWidgets.QApplication([sys.argv[0], *rest])
     app.setApplicationName("btogsOS Welcome")

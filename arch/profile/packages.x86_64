@@ -118,5 +118,6 @@ grub
 
 # ── installer ──
 calamares
+python-yaml
 kpmcore
 python
