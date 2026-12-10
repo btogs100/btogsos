@@ -1,0 +1,6 @@
+Archive: trixie
+Component: main
+Origin: btogsOS
+Label: btogsOS
+Architecture: amd64
+Description: btogsOS packages for Debian trixie

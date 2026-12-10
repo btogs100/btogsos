@@ -1,0 +1,30 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: btogsOS
+Label: btogsOS
+Suite: trixie
+Codename: trixie
+Date: Thu, 10 Dec 2026 16:32:51 UTC
+Architectures: amd64
+Components: main
+Description: btogsOS packages for Debian trixie
+MD5Sum:
+ b9d91505dc14f737d2aaa778ff006900 13823 main/binary-amd64/Packages
+ 3dc4ee60c41e339e0b7f04f8e518974a 5479 main/binary-amd64/Packages.gz
+ b317e6e7c7b6196422471c7f3ef0e3b0 131 main/binary-amd64/Release
+SHA1:
+ 04e79a9ee8d56d604f0b27297fda799d4d6c7192 13823 main/binary-amd64/Packages
+ b364a5c39668670ab64d41920fa3bf239d0f3bc4 5479 main/binary-amd64/Packages.gz
+ 58f836c4f7113213f324ba52d6760469f2d3ab4b 131 main/binary-amd64/Release
+SHA256:
+ fef2d64f32a56c392c8e791ab90daf79ec2d37715b0784d4e48a77e586832bfd 13823 main/binary-amd64/Packages
+ 3c84b5b050611f5317d9e63ea1cf9cda64bb8c9c21a867b25a5955506eb77ca5 5479 main/binary-amd64/Packages.gz
+ b65500a5fcda117f77661a7812c929c2d3545ea2201d5f24eb1d7a22ec214b9c 131 main/binary-amd64/Release
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQTg/NicsUiDdDTSNzC4WSCEwpTHawUCaxrUMwAKCRC4WSCEwpTH
+a7dBAP0VrhKZ4uBwwtUa8nVg396B5Y2/m/+HzazN/eps5tdkcQEAn/AsNNGN7bn0
+l9xHDWqysm+YJbvo/c5IWZY3eyqApAU=
+=kkR5
+-----END PGP SIGNATURE-----
