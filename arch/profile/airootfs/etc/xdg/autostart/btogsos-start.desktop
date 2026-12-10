@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=btogsOS Getting started
+Exec=btogsos-start --autostart
+OnlyShowIn=Budgie;
+NoDisplay=true
+X-GNOME-Autostart-Delay=3

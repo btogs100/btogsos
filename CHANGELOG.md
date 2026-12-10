@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.11
+
+- **Getting started.** On your first login after installing, a window shows the things most
+  people do first: Wi-Fi, getting apps, updates, making it yours (BtOS Settings), the keyboard
+  shortcuts worth knowing, and a short terminal guide (apt, sudo). Each opens the normal KDE
+  tool, so you learn where things live. It's in the start menu as "Getting started"; tick
+  "Show at every login" to keep it.
+- **Friendlier terminal.** Type a command that isn't installed and it tells you which package
+  has it (command-not-found).
+- Live wallpapers: a link to btogs Papers in Getting started.
+
 ## 0.1.10
 
 - **Snappier on low-end PCs.** Animations run in half the time (still smooth).

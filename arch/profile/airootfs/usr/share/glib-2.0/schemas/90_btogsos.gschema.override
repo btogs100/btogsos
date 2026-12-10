@@ -44,3 +44,9 @@ picture-options='zoom'
 
 [org.gnome.desktop.screensaver:Budgie]
 picture-uri='file:///usr/share/backgrounds/btogsos/ember-dark.png'
+
+# shortcuts people expect (the defaults stay too)
+[org.buddiesofbudgie.settings-daemon.plugins.media-keys]
+home=['<Super>e']
+terminal=['<Primary><Alt>t', '<Super>t']
+www=['<Super>b']

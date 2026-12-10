@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Getting started
+GenericName=First steps with btogsOS
+Comment=Wi-Fi, apps, updates, shortcuts and the terminal
+Exec=btogsos-start
+Icon=btogsos
+Categories=GTK;System;
+Keywords=welcome;help;tour;first steps;shortcuts;btogsos;

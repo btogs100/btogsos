@@ -6,10 +6,14 @@ _src/btos/appearance.py usr/lib/btogsos/python/btos
 _src/btos/software.py usr/lib/btogsos/python/btos
 _src/btos/cli.py usr/lib/btogsos/python/btos
 _src/btos/gui.py usr/lib/btogsos/python/btos
+_src/btos/start.py usr/lib/btogsos/python/btos
 files/bin/btosctl usr/bin
 files/bin/btos-settings usr/bin
+files/bin/btos-start usr/bin
 files/applications/org.btogsos.settings.desktop usr/share/applications
+files/applications/org.btogsos.start.desktop usr/share/applications
 files/autostart/org.btogsos.session.desktop etc/xdg/autostart
+files/autostart/org.btogsos.start.desktop etc/xdg/autostart
 debian/gen/etc/xdg/kdeglobals etc/xdg
 files/xdg/kwinrc etc/xdg
 files/xdg/plasmarc etc/xdg

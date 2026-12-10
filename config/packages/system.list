@@ -69,6 +69,7 @@ plymouth-label
 # memory: compressed swap in RAM, important with 4 GB
 systemd-zram-generator
 earlyoom
+command-not-found
 
 # kernel (live-build also installs it; listed so the meta-package keeps it)
 linux-image-amd64

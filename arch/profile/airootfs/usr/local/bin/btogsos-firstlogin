@@ -5,7 +5,7 @@ stamp="$HOME/.config/btogsos/dock-pinned"
 log="$HOME/.cache/btogsos-firstlogin.log"; mkdir -p "$HOME/.cache" "$HOME/.config/btogsos"
 
 if [ ! -e "$stamp" ]; then
-  apps="'firefox.desktop', 'nemo.desktop', 'org.gnome.Ptyxis.desktop', 'org.gnome.TextEditor.desktop', 'budgie-control-center.desktop'"
+  apps="'firefox.desktop', 'nemo.desktop', 'org.gnome.Ptyxis.desktop', 'org.gnome.Software.desktop', 'budgie-control-center.desktop'"
   [ -d /run/archiso ] && apps="'btogsos-install.desktop', $apps"
   # the panel records each dock applet under .../applets/{uuid}/ (name = 'Icon Task List');
   # its pins live under .../instance/icon-tasklist/{uuid}/. Wait for the panel (up to 30 s).
@@ -27,6 +27,11 @@ if [ ! -e "$stamp" ]; then
   else
     echo "no Icon Task List applet found under $applets" >>"$log"
   fi
+fi
+
+# Flathub for "Get apps" (Arch's flatpak normally adds it system-wide; this is the fallback)
+if command -v flatpak >/dev/null && ! flatpak remotes --columns=name 2>/dev/null | grep -qx flathub; then
+  (flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo >>"$log" 2>&1 &)
 fi
 
 if [ -d /run/archiso ]; then

@@ -22,7 +22,9 @@ with the app menu, your pinned apps, Wi-Fi, sound and the clock.
 |---|---|
 | Super (tap) | app menu (Super is the Search key on a Chromebook) |
 | Super + A | Raven: calendar, sound, media, notifications |
-| Ctrl + Alt + T | terminal (Ptyxis) |
+| Super + T or Ctrl + Alt + T | terminal (Ptyxis) |
+| Super + E | files (Nemo) |
+| Super + B | Firefox |
 | Super + D | show the desktop |
 | Super + L | lock |
 | Ctrl + Print | screenshot of an area |
@@ -32,10 +34,21 @@ Everything (shortcuts, panel, theme) is changeable in Budgie Desktop Settings an
 Budgie Control Center. btogsOS's defaults live in
 `/usr/share/glib-2.0/schemas/90_btogsos.gschema.override` and `/etc/budgie-desktop/panel.ini`.
 
+## Easy, and still Arch
+
+- **Getting started** opens on the first login after installing: Wi-Fi, apps, updates,
+  Budgie settings, keyboard shortcuts and a pacman/yay cheat sheet.
+- **Get apps** with GNOME Software and Flathub; **Update btogsOS** updates pacman, AUR (yay)
+  and Flatpak apps in one terminal window.
+- **yay** is preinstalled for the AUR. pacman has colour, a progress bar and 5 parallel downloads.
+- The terminal tells you which package has a missing command (pkgfile), with tab completion
+  and a cyan/orange prompt.
+- Super+E files, Super+T terminal, Super+B browser, as well as Budgie's own shortcuts.
+
 ## Tuned for low-end PCs
 
-- Sharp look: 4 px controls and 6 px windows (`~/.config/gtk-3.0/gtk.css`,
-  `~/.config/gtk-4.0/gtk.css`; delete them for the stock rounder look).
+- The same corners as the KDE edition: 5 px controls, 8 px windows, popups and dock
+  (`~/.config/gtk-3.0/gtk.css`, `~/.config/gtk-4.0/gtk.css`; delete them for the stock look).
 - earlyoom stops a runaway browser tab before memory runs out, compressed swap in RAM
   (zram), BFQ on eMMC/SD/USB disks, smaller write-back batches, a 64 MB log cap.
 

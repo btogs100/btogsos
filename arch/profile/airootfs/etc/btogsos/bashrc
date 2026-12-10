@@ -1,0 +1,7 @@
+# btogsOS additions for interactive bash (sourced from /etc/bash.bashrc).
+[[ $- != *i* ]] && return
+# colour prompt: user@host in cyan, folder in orange
+PS1='\[\e[38;2;46;196;214m\]\u@\h\[\e[0m\] \[\e[38;2;255;122;26m\]\w\[\e[0m\] \$ '
+alias ls='ls --color=auto' grep='grep --color=auto' ip='ip -color=auto' diff='diff --color=auto'
+# "command not found" tells you which package has it (pkgfile)
+[[ -r /usr/share/doc/pkgfile/command-not-found.bash ]] && . /usr/share/doc/pkgfile/command-not-found.bash

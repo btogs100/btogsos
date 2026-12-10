@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Update btogsOS
+Comment=Install updates for the system, AUR packages and Flatpak apps
+Exec=ptyxis --title "Update btogsOS" -- btogsos-update
+Icon=system-software-update
+Terminal=false
+Categories=System;Settings;PackageManager;
+Keywords=update;upgrade;pacman;yay;flatpak;

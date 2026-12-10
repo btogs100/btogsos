@@ -81,6 +81,15 @@ power-profiles-daemon
 upower
 zram-generator
 earlyoom
+# ── easier to use, still Arch ──
+python-gobject
+gnome-software
+flatpak
+pkgfile
+bash-completion
+man-db
+man-pages
+yay-bin
 
 # ── disks (for the installer and Files) ──
 udisks2

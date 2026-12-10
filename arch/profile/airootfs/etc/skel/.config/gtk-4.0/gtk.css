@@ -1,12 +1,13 @@
-/* btogsOS (Arch edition): crisper corners for GTK 4 / libadwaita apps.
-   libadwaita's defaults are 9 px controls, 12 px cards and 15 px windows; btogsOS uses 4/6/6 px.
+/* btogsOS (Arch edition): corners for GTK 4 / libadwaita apps, matching the KDE edition:
+   5 px controls (Breeze), 8 px windows, popups, cards and dialogs.
+   (libadwaita's own defaults are 9 px controls, 12 px cards, 15-18 px windows and dialogs.)
    Delete this file to get the stock look back. */
 
-:root { --window-radius: 6px; }
+:root { --window-radius: 8px; }
 
 /* controls */
 button, entry, spinbutton, dropdown > button, menubutton > button, colorbutton > button,
-fontbutton > button, splitbutton, tabbutton > button { border-radius: 4px; }
+fontbutton > button, splitbutton, tabbutton > button { border-radius: 5px; }
 button.circular, windowcontrols > button, button.osd.circular { border-radius: 9999px; }
 splitbutton > button:dir(ltr), splitbutton > menubutton > button:dir(rtl) {
   border-top-right-radius: 0; border-bottom-right-radius: 0;
@@ -32,20 +33,20 @@ splitbutton > button:dir(rtl), splitbutton > menubutton > button:dir(ltr) {
 }
 
 /* menus, popovers, cards and lists */
-popover > contents, popover.menu > contents { border-radius: 6px; }
+popover > contents, popover.menu > contents { border-radius: 8px; }
 popover.menu modelbutton, popover.menu menuitem { border-radius: 3px; }
-.card, .boxed-list, .boxed-list-separate > row { border-radius: 6px; }
-.boxed-list > row:first-child { border-top-left-radius: 6px; border-top-right-radius: 6px; }
-.boxed-list > row:last-child { border-bottom-left-radius: 6px; border-bottom-right-radius: 6px; }
-tooltip { border-radius: 4px; }
+.card, .boxed-list, .boxed-list-separate > row { border-radius: 8px; }
+.boxed-list > row:first-child { border-top-left-radius: 8px; border-top-right-radius: 8px; }
+.boxed-list > row:last-child { border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; }
+tooltip { border-radius: 5px; }
 
 /* dialogs (libadwaita gives these their own 15–18 px radius) */
 window.dialog.message.csd:not(.solid-csd),
 window.messagedialog.csd:not(.solid-csd),
 window.dialog-window.alert.csd:not(.solid-csd),
 dialog-host > dialog.alert sheet,
-floating-sheet > sheet { border-radius: 6px; }
+floating-sheet > sheet { border-radius: 8px; }
 window.messagedialog .body-scrolled-window > viewport,
 window.dialog-window.alert .body-scrolled-window > viewport {
-  border-top-left-radius: 6px; border-top-right-radius: 6px;
+  border-top-left-radius: 8px; border-top-right-radius: 8px;
 }
