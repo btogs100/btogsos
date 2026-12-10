@@ -12,4 +12,5 @@ file_permissions+=(
   ["/usr/local/lib/btogsos/live-setup"]="0:0:755"
   ["/usr/local/lib/btogsos/installed-cleanup"]="0:0:755"
   ["/usr/local/lib/btogsos/budgie-labwc-defaults"]="0:0:755"
+  ["/usr/local/lib/btogsos/ci-report"]="0:0:755"
 )

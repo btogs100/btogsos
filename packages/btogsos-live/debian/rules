@@ -9,3 +9,9 @@ override_dh_auto_build:
 
 override_dh_compress:
 	dh_compress -X.md
+
+# each extra unit needs its own call, or it is never installed or enabled
+override_dh_installsystemd:
+	dh_installsystemd --name=btogsos-live-graphics
+	dh_installsystemd --name=btogsos-boot-check
+	dh_installsystemd --name=btogsos-ci-report

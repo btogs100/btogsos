@@ -1,0 +1,18 @@
+#!/bin/sh
+# Automated tests only (kernel option btogsos.ci): after the desktop has had time to start,
+# print failed services and logged errors (system and user sessions) to the serial console.
+sleep "${1:-150}"
+{
+  echo "=== BTOGSOS-CI-REPORT BEGIN ==="
+  echo "--- failed system units"
+  systemctl --failed --no-legend --plain 2>&1
+  for u in $(loginctl list-users --no-legend 2>/dev/null | awk '{print $2}'); do
+    echo "--- failed user units ($u)"
+    runuser -u "$u" -- env XDG_RUNTIME_DIR="/run/user/$(id -u "$u")" systemctl --user --failed --no-legend --plain 2>&1
+  done
+  echo "--- errors logged this boot (priority err and worse, all sessions)"
+  journalctl -b -p err --no-pager -o short-monotonic 2>&1 | tail -n 150
+  echo "--- warnings from the desktop session (last 80)"
+  journalctl -b -p warning --no-pager -o cat _UID=1000 2>&1 | sort | uniq -c | sort -rn | head -n 80
+  echo "=== BTOGSOS-CI-REPORT END ==="
+} >/dev/ttyS0 2>&1

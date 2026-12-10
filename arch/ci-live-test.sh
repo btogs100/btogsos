@@ -8,7 +8,7 @@ mkdir -p "$OUT"; work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 label=$(xorriso -indev "$ISO" -pvd_info 2>/dev/null | sed -n 's/^Volume Id *: *//p' | head -n1)
 xorriso -osirrox on -indev "$ISO" -extract /arch/boot/x86_64/vmlinuz-linux "$work/vmlinuz" \
   -extract /arch/boot/x86_64/initramfs-linux.img "$work/initrd" >/dev/null 2>&1
-append="archisobasedir=arch archisolabel=$label console=tty0 console=ttyS0,115200 systemd.show_status=1"
+append="archisobasedir=arch archisolabel=$label console=tty0 console=ttyS0,115200 systemd.show_status=1 btogsos.ci"
 accel=(); [[ -w /dev/kvm ]] && accel=(-enable-kvm -cpu host)
 echo "Booting (label $label, KVM: $([[ -w /dev/kvm ]] && echo yes || echo no)) for ${SECS}s"
 qemu-system-x86_64 "${accel[@]}" -m 4096 -smp 2 -vga virtio -display none \
@@ -37,6 +37,8 @@ log=$OUT/serial.log
   done
   echo; echo "== Failures"
   sed 's/\x1b\[[0-9;]*m//g' "$log" | grep -a -E "FAILED|Failed to start|failed with result|Kernel panic|emergency|Dependency failed|segfault|core dumped" | sort -u | head -60 || true
+  echo; echo "== In-system report (failed units, errors)"
+  sed -n '/=== BTOGSOS-CI-REPORT BEGIN ===/,/=== BTOGSOS-CI-REPORT END ===/p' "$log" | sed 's/\x1b\[[0-9;]*m//g' || true
   echo; echo "== Last 50 lines"
   sed 's/\x1b\[[0-9;]*m//g' "$log" | tail -n 50
 } >"$OUT/summary.txt"

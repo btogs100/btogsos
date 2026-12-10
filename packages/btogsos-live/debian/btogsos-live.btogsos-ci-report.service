@@ -1,0 +1,11 @@
+[Unit]
+Description=btogsOS automated-test report (only with btogsos.ci on the kernel command line)
+ConditionKernelCommandLine=btogsos.ci
+After=graphical.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/btogsos/btogsos-ci-report 150
+
+[Install]
+WantedBy=graphical.target

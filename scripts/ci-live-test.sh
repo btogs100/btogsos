@@ -29,7 +29,7 @@ xorriso -osirrox on -indev "$ISO" -extract "$kernel" "$work/vmlinuz" -extract "$
 
 append="boot=live components username=${LIVE_USER} hostname=${LIVE_HOSTNAME} locales=${LIVE_LOCALE}"
 append+=" keyboard-layouts=${LIVE_KEYBOARD} timezone=${LIVE_TIMEZONE}"
-append+=" console=tty0 console=ttyS0,115200 systemd.show_status=1 systemd.log_target=console"
+append+=" console=tty0 console=ttyS0,115200 systemd.show_status=1 systemd.log_target=console btogsos.ci"
 
 accel=(); [[ -w /dev/kvm ]] && accel=(-enable-kvm -cpu host)
 echo "Booting $kernel (KVM: $([[ -w /dev/kvm ]] && echo yes || echo no)) for ${SECS}s…"
@@ -71,6 +71,9 @@ log=$OUT/serial.log
   echo "== Failures"
   grep -a -E "FAILED|Failed to start|failed with result|Kernel panic|Unable to find a medium|\(initramfs\)|Emergency|Dependency failed|segfault|core dumped" "$log" \
     | sed 's/\x1b\[[0-9;]*m//g' | sort -u | head -80 || true
+  echo
+  echo "== In-system report (failed units, errors)"
+  sed -n '/=== BTOGSOS-CI-REPORT BEGIN ===/,/=== BTOGSOS-CI-REPORT END ===/p' "$log" | sed 's/\x1b\[[0-9;]*m//g' || true
   echo
   echo "== Last 60 lines"
   sed 's/\x1b\[[0-9;]*m//g' "$log" | tail -n 60
