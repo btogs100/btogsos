@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>btogsOS — A Debian system, cut to fit.</title>
-<meta name="description" content="btogsOS is a personal Linux distribution built on Debian 13 with a trimmed, dark-first KDE Plasma 6 desktop and one very configurable dock.">
+<title>btogsOS — Linux, cut to fit.</title>
+<meta name="description" content="btogsOS is a personal Linux distribution in two editions: Debian 13 with a trimmed KDE Plasma 6, and Arch with Budgie. Dark-first, light on resources, easy to use.">
 <meta name="theme-color" content="#1E1F22">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <meta property="og:title" content="btogsOS">
-<meta property="og:description" content="A Debian system, cut to fit.">
+<meta property="og:description" content="Linux, cut to fit. Debian + KDE or Arch + Budgie.">
 <meta property="og:image" content="assets/preview-dark.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,7 +17,9 @@
   <a class="brand" href="#home" data-tab="home"><img src="assets/logo.svg" alt=""><span>btogs<b>OS</b></span></a>
   <nav class="tabs" role="tablist" aria-label="Sections">
     <a href="#home" role="tab" data-tab="home">Home</a>
+    <a href="#editions" role="tab" data-tab="editions">Editions</a>
     <a href="#preview" role="tab" data-tab="preview">Desktop preview</a>
+    <a href="#papers" role="tab" data-tab="papers">btogs Papers</a>
     <a href="#download" role="tab" data-tab="download">Download</a>
     <a href="#docs" role="tab" data-tab="docs">Docs</a>
   </nav>
@@ -29,12 +31,13 @@
 <section id="home" class="page" role="tabpanel">
   <div class="hero">
     <div class="hero-text">
-      <p class="eyebrow">Debian 13 · KDE Plasma 6 · v<span data-version>0.1.10</span></p>
-      <h1>A Debian system,<br><span class="cut">cut to fit.</span></h1>
-      <p class="lede">btogsOS is a small personal distribution: Debian underneath, a trimmed and quiet Plasma desktop on top, and one dock you can shape into whatever you're used to.</p>
+      <p class="eyebrow">Debian + KDE · Arch + Budgie · v<span data-version>0.1.11</span></p>
+      <h1>Linux,<br><span class="cut">cut to fit.</span></h1>
+      <p class="lede">btogsOS is a small personal distribution in two editions: Debian with a trimmed, quiet KDE Plasma, or Arch with the light Budgie desktop. Same dark orange-and-cyan look, easy from the first boot, and still proper Linux underneath.</p>
       <div class="cta">
-        <a class="btn primary" href="#preview" data-tab="preview">Try the desktop preview</a>
-        <a class="btn" href="https://github.com/btogs100/btogsos/releases/latest/download/btogsos-amd64.iso">Download ISO</a>
+        <a class="btn primary" href="#download" data-tab="download">Download</a>
+        <a class="btn" href="#preview" data-tab="preview">Try the desktop preview</a>
+        <a class="link cta-link" href="#editions" data-tab="editions">Which edition? →</a>
       </div>
     </div>
     <a class="hero-shot" href="#preview" data-tab="preview" aria-label="Open the desktop preview">
@@ -47,10 +50,34 @@
     <article class="card"><div class="ico">▭</div><h3>No top bar</h3><p>One floating dock holds your apps, the tray and the clock. Nothing else competes for the screen.</p></article>
     <article class="card"><div class="ico">⇄</div><h3>Four layouts, one click</h3><p>btogsOS, Windows-style, macOS-style or Ubuntu-style. Layout and behaviour only; your apps stay pinned.</p></article>
     <article class="card"><div class="ico">◐</div><h3>Dark first, light too</h3><p>Charcoal with orange for the brand and cyan for whatever you're interacting with. Effects switch off for weak graphics.</p></article>
-    <article class="card"><div class="ico">⌁</div><h3>Light on resources</h3><p>No file indexing, no mail or calendar services, compressed swap in RAM. Made for a 4&nbsp;GB Chromebook.</p></article>
-    <article class="card"><div class="ico">⌨</div><h3>Chromebook-aware</h3><p>Top row as media keys, Search+top row for F1–F10, SOF audio profiles, all switched on only on Chromebooks.</p></article>
-    <article class="card"><div class="ico">⛨</div><h3>Secure Boot ready</h3><p>Boots through Debian's signed shim and GRUB, with Secure Boot on or off. Opt-in NVIDIA driver for PCs.</p></article>
+    <article class="card"><div class="ico">⌁</div><h3>Snappy on 4&nbsp;GB</h3><p>No file indexing, compressed swap in RAM, short animations, and a guard that stops one runaway browser tab from freezing the whole machine.</p></article>
+    <article class="card"><div class="ico">➜</div><h3>Easy from the first login</h3><p>“Getting started” walks you to Wi-Fi, apps, updates and the shortcuts worth knowing. Every step opens the normal tool, so you learn where things live.</p></article>
+    <article class="card"><div class="ico">$_</div><h3>Still proper Linux</h3><p>apt or pacman and yay, a terminal that tells you which package has a missing command, and nothing locked away. Use the mouse or the shell.</p></article>
   </div>
+
+  <h2 class="band-title">Two editions, one look</h2>
+  <div class="editions-mini">
+    <a class="ed" href="#editions" data-tab="editions">
+      <img src="assets/preview-dark.jpg" alt="btogsOS Debian edition with KDE Plasma" loading="lazy">
+      <div><h3>Debian · KDE Plasma <span class="muted-v">v<span data-rel-version>0.1.11</span></span></h3>
+      <p>Stable and polished. One dock with four layouts, BtOS Settings, Secure Boot works.</p></div>
+    </a>
+    <a class="ed" href="#editions" data-tab="editions">
+      <img src="assets/arch-budgie.jpg" alt="btogsOS Arch edition with the Budgie desktop" loading="lazy">
+      <div><h3>Arch · Budgie <span class="muted-v">v<span data-arch-version>0.3.1</span></span></h3>
+      <p>Lighter and always current. Flathub app store, yay for the AUR, one-click updates.</p></div>
+    </a>
+  </div>
+
+  <a class="papers-band" href="#papers" data-tab="papers">
+    <div>
+      <p class="eyebrow">New · btogs Papers</p>
+      <h2>Live wallpapers for btogsOS</h2>
+      <p>The real sky outside, aurora, rain on glass and clock faces, made to barely touch a 4&nbsp;GB Chromebook. For both editions, and Ubuntu.</p>
+      <span class="link">See btogs Papers →</span>
+    </div>
+    <img src="assets/papers-weather-effects.jpg" alt="Four btogs Papers live wallpapers: aurora with rain, snow over a blue gradient, rain on a city window, and a snowy clock" loading="lazy">
+  </a>
 
   <div class="split">
     <div>
@@ -60,6 +87,83 @@
     </div>
     <img src="assets/welcome.jpg" alt="The btogsOS welcome screen with Try btogsOS and Install btogsOS choices" loading="lazy">
   </div>
+</section>
+
+<!-- ═══ EDITIONS ═══ -->
+<section id="editions" class="page" role="tabpanel" hidden>
+  <div class="page-head">
+    <h1>Editions</h1>
+    <p>Both editions look and feel like btogsOS: charcoal with orange for the brand and cyan for whatever you're touching, a floating dock, 8&nbsp;px corners, and a “Getting started” window after installing. Underneath they're different Linux systems.</p>
+  </div>
+  <div class="ed-grid">
+    <article class="ed-card">
+      <img src="assets/preview-dark.jpg" alt="btogsOS Debian edition: KDE Plasma with a floating dock" loading="lazy">
+      <h2>Debian · KDE Plasma</h2>
+      <p class="muted-v">Stable, polished, the most features.</p>
+      <ul>
+        <li>Debian 13 with a trimmed KDE Plasma 6 (Wayland)</li>
+        <li>One dock, four layouts: btogsOS, Windows, macOS, Ubuntu style</li>
+        <li>BtOS Settings for the dock, start menu, corners, dark/light</li>
+        <li>Apps and updates in Discover; <code>apt</code> in the terminal</li>
+        <li>Secure Boot on or off; opt-in NVIDIA driver</li>
+        <li>Chromebook keys and audio set up automatically</li>
+      </ul>
+      <a class="btn primary" href="https://github.com/btogs100/btogsos/releases/latest/download/btogsos-amd64.iso">⭳ Download Debian edition</a>
+    </article>
+    <article class="ed-card">
+      <img src="assets/arch-budgie.jpg" alt="btogsOS Arch edition: Budgie desktop with a dock and the welcome window" loading="lazy">
+      <h2>Arch · Budgie</h2>
+      <p class="muted-v">Lighter, always up to date, more hands-on.</p>
+      <ul>
+        <li>Arch Linux (rolling) with Budgie 10.10 on Wayland</li>
+        <li>A dock with your apps, Wi-Fi, sound and clock; Raven side panel</li>
+        <li>Get apps from Flathub in GNOME Software; <code>yay</code> for the AUR</li>
+        <li>“Update btogsOS” updates pacman, AUR and Flatpak in one go</li>
+        <li>pacman with colour and parallel downloads; missing-command hints</li>
+        <li>Secure Boot must be <strong>off</strong></li>
+      </ul>
+      <a class="btn" href="https://github.com/btogs100/btogsos/releases/download/arch-latest/btogsos-arch-x86_64.iso">⭳ Download Arch edition</a>
+    </article>
+  </div>
+  <div class="specs">
+    <h2>Side by side</h2>
+    <table class="cmp">
+      <tr><th></th><td><b>Debian · KDE</b></td><td><b>Arch · Budgie</b></td></tr>
+      <tr><th>Updates</th><td>Tested releases, every few months</td><td>Rolling: new versions within days</td></tr>
+      <tr><th>Memory at idle</th><td>Moderate</td><td>Lower</td></tr>
+      <tr><th>Get apps</th><td>Discover (Debian + optional Flathub)</td><td>GNOME Software (Flathub), pacman, yay</td></tr>
+      <tr><th>Customising</th><td>BtOS Settings: dock layouts, menus, corners</td><td>Budgie Desktop Settings</td></tr>
+      <tr><th>Secure Boot</th><td>Works on or off</td><td>Turn it off</td></tr>
+      <tr><th>Good for</th><td>Set it up once and just use it</td><td>Tinkering and the newest software</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ BTOGS PAPERS ═══ -->
+<section id="papers" class="page" role="tabpanel" hidden>
+  <div class="page-head">
+    <p class="eyebrow">New app</p>
+    <h1>btogs Papers</h1>
+    <p>A live wallpaper app for btogsOS, in the spirit of Lively. Real-weather skies, aurora, flowing colour and rain on glass, with clock faces on top, built to barely touch performance on a 4&nbsp;GB, 1.1&nbsp;GHz Chromebook. Works on the KDE and Budgie editions, and on Ubuntu (GNOME).</p>
+    <div class="cta">
+      <a class="btn primary" href="https://btogs100.github.io/btogs-Papers/">Visit the btogs Papers site ↗</a>
+      <a class="btn" href="https://github.com/btogs100/btogs-Papers/releases">Download from GitHub</a>
+    </div>
+  </div>
+  <div class="papers-shots">
+    <img src="assets/papers-weather-effects.jpg" alt="Weather effects layered over different wallpapers" loading="lazy">
+    <img src="assets/papers-clocks.jpg" alt="The clock faces: lock screen, Mond, analog, stacked, minimal and ring" loading="lazy">
+  </div>
+  <div class="grid features">
+    <article class="card"><div class="ico">☁</div><h3>Live Weather</h3><p>The real sky outside, synced to your area's weather and the real sun and moon: clouds, rain on the glass, snow, fog, storms, stars.</p></article>
+    <article class="card"><div class="ico">◠</div><h3>Aurora, Fluid, Rainy Window</h3><p>Northern lights over a still lake, soft flowing gradients (including btogsOS orange and cyan), city lights through fogged glass.</p></article>
+    <article class="card"><div class="ico">▶</div><h3>Your own</h3><p>Videos, GIFs, animated WebP and pictures, with weather effects on top if you like.</p></article>
+    <article class="card"><div class="ico">❄</div><h3>Snow that settles</h3><p>Snow piles up on the clock and your desktop icons, then melts; rain splashes off them.</p></article>
+    <article class="card"><div class="ico">◷</div><h3>Clock faces</h3><p>Lock screen, Mond, analog, stacked, minimal and ring, each with its own fonts, colours and position.</p></article>
+    <article class="card"><div class="ico">⌁</div><h3>Light by design</h3><p>2 fps for a clear sky, up to 24 only for rain or snow; pauses behind full-screen windows and slows on battery. No browser engine.</p></article>
+  </div>
+  <p class="papers-foot">btogs Papers has its own site with screenshots, install steps for each system and the source:
+    <a href="https://btogs100.github.io/btogs-Papers/">btogs100.github.io/btogs-Papers</a></p>
 </section>
 
 <!-- ═══ PREVIEW ═══ -->
@@ -86,7 +190,7 @@
   </div>
   <div class="dl">
     <div>
-      <h2>btogsOS <span data-rel-version>0.1.10</span></h2>
+      <h2>btogsOS <span class="muted-v">Debian · KDE</span> <span data-rel-version>0.1.11</span></h2>
       <p data-rel-info>64-bit PC (amd64) · live USB with installer</p>
     </div>
     <a class="btn primary big" href="https://github.com/btogs100/btogsos/releases/latest/download/btogsos-amd64.iso">⭳ Download ISO</a>
@@ -105,8 +209,8 @@
   </p>
   <div class="dl dl-arch" data-arch>
     <div>
-      <h2>btogsOS Arch <span data-arch-version>0.2.3</span> <span class="tag-new">new · preview</span></h2>
-      <p>A second edition on Arch Linux with the Budgie desktop: light, modern and quick on a 2-core Chromebook, same orange-and-cyan look, and a graphical installer (Calamares). Secure Boot must be <strong>off</strong>.</p>
+      <h2>btogsOS Arch <span data-arch-version>0.3.1</span> <span class="tag-new">new</span></h2>
+      <p>The Arch Linux edition with the Budgie desktop: lighter and always up to date, with Flathub apps, yay for the AUR and a graphical installer. Secure Boot must be <strong>off</strong>. <a href="#editions" data-tab="editions">Compare editions</a></p>
       <p class="muted-v" data-arch-info>64-bit PC (x86_64) · live USB with installer</p>
     </div>
     <a class="btn big" data-arch-iso href="https://github.com/btogs100/btogsos/releases/download/arch-latest/btogsos-arch-x86_64.iso">⭳ Download Arch ISO</a>
@@ -149,6 +253,10 @@
       <p>Not on the ISO. If the installer finds an NVIDIA card it offers to download the driver on first start (or later in BtOS Settings → Drivers). RTX 20–50 series get NVIDIA's open-module driver; GTX 9xx/10xx get Debian's. With Secure Boot on, a blue "MOK management" screen asks once to enroll the driver's key: Enroll MOK → Continue → Yes → password <code>btogsos12</code>.</p></details>
     <details><summary>Chromebook keys</summary>
       <p>The top row works as back, refresh, full screen, overview, brightness and volume. Hold Search for F1–F10. Search+Backspace is Delete, Search+arrows are Home/End/Page Up/Page Down, Alt+Search is Caps Lock. If a key does the wrong thing, run <code>sudo keyd monitor</code> and adjust <code>/etc/default/btogsos-chromebook</code>.</p></details>
+    <details><summary>Getting started</summary>
+      <p>After installing, the first login opens “Getting started”: Wi-Fi, getting apps, updates, making it yours, the keyboard shortcuts worth knowing and a short terminal guide. It's in the menu any time, and “Show at every login” keeps it coming back.</p></details>
+    <details><summary>The Arch edition</summary>
+      <p>Arch Linux with Budgie 10.10 (Wayland, labwc). Turn Secure Boot off before starting the stick. Apps come from Flathub in GNOME Software, or <code>pacman</code> and <code>yay</code> in the terminal; “Update btogsOS” in the menu updates all three. Super+E opens files, Super+T a terminal, Super+B Firefox, a tap on Super the app menu. Its look lives in <code>~/.config/gtk-3.0/gtk.css</code> and <code>gtk-4.0/gtk.css</code>.</p></details>
     <details><summary>Updates</summary>
       <p>Debian packages update as on any Debian 13. btogsOS's own packages come from a signed APT repository you can host for free (for example on GitHub Pages or Codeberg Pages). Updates arrive through Discover or <code>sudo apt full-upgrade</code>.</p></details>
   </div>
@@ -157,8 +265,10 @@
 
 <footer class="foot">
   <img src="assets/logo.svg" alt="">
-  <span>btogsOS — A Debian system, cut to fit.</span>
-  <span class="muted">Built on Debian and KDE Plasma. Not affiliated with Debian, KDE, Microsoft, Apple or Canonical.</span>
+  <span>btogsOS — Linux, cut to fit.</span>
+  <a href="https://btogs100.github.io/btogs-Papers/">btogs Papers</a>
+  <a href="https://github.com/btogs100/btogsos">GitHub</a>
+  <span class="muted">Built on Debian, Arch, KDE Plasma and Budgie. Not affiliated with Debian, Arch Linux, KDE, Buddies of Budgie, Microsoft, Apple or Canonical.</span>
 </footer>
 <script src="app.js"></script>
 </body>

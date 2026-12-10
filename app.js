@@ -9,12 +9,12 @@
   };
 
   /* ── tabs (hash routing, works on any static host) ─────────────── */
-  const pages = ["home", "preview", "download", "docs"];
+  const pages = ["home", "editions", "preview", "papers", "download", "docs"];
   function show(tab) {
     if (!pages.includes(tab)) tab = "home";
     pages.forEach(p => { $("#" + p).hidden = p !== tab; });
     $$(".tabs a").forEach(a => a.setAttribute("aria-selected", String(a.dataset.tab === tab)));
-    document.title = (tab === "home" ? "" : $(".tabs a[data-tab=" + tab + "]").textContent + " · ") + "btogsOS — A Debian system, cut to fit.";
+    document.title = (tab === "home" ? "" : $(".tabs a[data-tab=" + tab + "]").textContent + " · ") + "btogsOS — Linux, cut to fit.";
     if (tab === "preview") desktop.start();
   }
   document.addEventListener("click", e => {
