@@ -2,6 +2,7 @@ _src/btos/dock/__init__.py usr/lib/btogsos/python/btos/dock
 _src/btos/dock/panel.py usr/lib/btogsos/python/btos/dock
 _src/btos/dock/apply.py usr/lib/btogsos/python/btos/dock
 _src/btos/dock/themegen.py usr/lib/btogsos/python/btos/dock
+_src/btos/statusicons.py usr/lib/btogsos/python/btos
 files/plasmoid/metadata.json usr/share/plasma/plasmoids/org.btogsos.divider
 files/plasmoid/contents/ui/main.qml usr/share/plasma/plasmoids/org.btogsos.divider/contents/ui
 files/applications/org.btogsos.dock.desktop usr/share/applications

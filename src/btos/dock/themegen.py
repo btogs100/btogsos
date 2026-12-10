@@ -396,6 +396,19 @@ def build(out: Path, theme_id: str, name: str, radius: str | float, opacity: flo
     emit_tasks(c, task_prefixes, tile, indicator, indicator_color)
     write(out / "widgets/tasks.svg", c.svg())
 
+    # btogsOS tray icons (Wi-Fi, sound, battery, Bluetooth). Plasma themes may carry icons/*.svg
+    # whose elements override the icon theme for tray icons; ship ours so the default Breeze
+    # theme's sheets never win over the icon theme's btogsOS drawings.
+    try:
+        import sys as _sys
+        _sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        _sys.path.insert(0, "/usr/lib/btogsos/python/btos")
+        import statusicons
+        for prefix, text in statusicons.plasma_sheets().items():
+            write(out / f"icons/{prefix}.svg", text)
+    except ImportError:
+        pass
+
     meta = {
         "KPackageStructure": "Plasma/Theme",
         "KPlugin": {

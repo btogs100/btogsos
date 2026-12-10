@@ -28,6 +28,12 @@ from pathlib import Path
 
 from common import hex_to_rgb, log, out_dir, palette, write
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "btos"))
+import statusicons  # noqa: E402
+
+STATUS_DIR = "scalable/btogsos-status"
+STATUS_SECTION = ["Size=16", "MinSize=8", "MaxSize=512", "Context=Status", "Type=Scalable"]
+
 PAPIRUS = Path(os.environ.get("PAPIRUS_DIR", "/usr/share/icons/Papirus"))
 AVOID = {"yaru", "deeporange"}  # yaru and deeporange (#E95420) are Ubuntu's orange: stay clear
 
@@ -125,15 +131,22 @@ def build(root: Path, colour: str) -> None:
                 linked += 1
             if (base / d).exists():
                 used.append(d)
+        # btogsOS tray icons: Wi-Fi, sound, battery, Bluetooth (they win over Papirus's,
+        # because a theme's own directories are searched before the themes it inherits)
+        nstatus = statusicons.write_icons(base / STATUS_DIR)
+        if variant == "light":
+            for f in (base / STATUS_DIR).glob("*.svg"):
+                f.write_text(f.read_text(encoding="utf-8").replace("color:#e2e3e5", "color:#232428"), encoding="utf-8")
         lines = ["[Icon Theme]", f"Name=btogsOS Papirus {variant.title()}",
                  f"Comment=Papirus with {colour} folders (btogsOS)", f"Inherits={inherits}",
-                 "Hidden=false", f"Directories={','.join(used)}", ""]
+                 "Hidden=false", f"Directories={','.join([STATUS_DIR] + used)}", ""]
+        lines += [f"[{STATUS_DIR}]"] + STATUS_SECTION + [""]
         for d in used:
             lines.append(f"[{d}]")
             lines += [f"{k}={v}" for k, v in idx[d].items()]
             lines.append("")
         write(base / "index.theme", "\n".join(lines))
-    log(f"icon themes with '{colour}' folders: {linked} links")
+    log(f"icon themes with '{colour}' folders: {linked} links, {nstatus} status icons each")
     write(root / "usr/share/doc/btogsos-theme/folder-colour.txt", f"{colour}\n")
 
 

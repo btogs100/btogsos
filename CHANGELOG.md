@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.14 (Arch edition 0.4.2)
+
+- **New tray icons.** Custom btogsOS icons for Wi-Fi (signal, secured, off), wired network,
+  sound (low/medium/high, muted, over 100 %), battery (every 10 %, charging, low battery in
+  red) and Bluetooth (on, connected, off), in both editions. They follow the light/dark
+  colour scheme. The Arch edition uses the new "btogsOS Dark" icon theme (Papirus Dark with
+  these icons); the KDE edition adds them to its btogsOS Papirus themes.
+- Install test fix: the test script stopped before starting the virtual machine.
+
 ## 0.1.13
 
 - **Installer fixes and a real install test.** Every build now installs btogsOS on a

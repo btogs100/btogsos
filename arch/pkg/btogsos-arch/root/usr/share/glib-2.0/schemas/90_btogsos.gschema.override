@@ -1,7 +1,7 @@
 # btogsOS defaults (Arch edition, Budgie). Users can change all of these in Budgie's settings.
 [org.gnome.desktop.interface]
 gtk-theme='adw-gtk3-dark'
-icon-theme='Papirus-Dark'
+icon-theme='btogsos-dark'
 color-scheme='prefer-dark'
 accent-color='teal'
 font-name='Inter 10'

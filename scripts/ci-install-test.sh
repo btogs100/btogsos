@@ -15,10 +15,10 @@
 set -Eeuo pipefail
 ISO=${1:?usage: $0 ISO OUTDIR debian|arch}; OUT=${2:?OUTDIR}; ED=${3:?debian|arch}
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-mkdir -p "$OUT"; work=$(mktemp -d); trap 'kill $(jobs -p) 2>/dev/null; rm -rf "$work"' EXIT
+mkdir -p "$OUT"; echo "FAIL setup (the test stopped before it started)" >"$OUT/summary.txt"; work=$(mktemp -d); trap 'kill $(jobs -p) 2>/dev/null; rm -rf "$work"' EXIT
 
-code=$(ls /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd /usr/share/edk2/x64/OVMF_CODE.4m.fd 2>/dev/null | head -n1)
-vars=$(ls /usr/share/OVMF/OVMF_VARS_4M.fd /usr/share/OVMF/OVMF_VARS.fd /usr/share/edk2/x64/OVMF_VARS.4m.fd 2>/dev/null | head -n1)
+code=$(ls /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd /usr/share/edk2/x64/OVMF_CODE.4m.fd 2>/dev/null | head -n1 || true)
+vars=$(ls /usr/share/OVMF/OVMF_VARS_4M.fd /usr/share/OVMF/OVMF_VARS.fd /usr/share/edk2/x64/OVMF_VARS.4m.fd 2>/dev/null | head -n1 || true)
 [[ -n $code && -n $vars ]] || { echo "OVMF (UEFI firmware for QEMU) not found: apt install ovmf" >&2; exit 1; }
 cp "$vars" "$work/vars.fd"
 truncate -s 32G "$work/disk.img"   # sparse: takes no real space until written
@@ -27,13 +27,13 @@ case $ED in
   debian)
     # shellcheck source=../config/build.conf
     source "$ROOT/config/build.conf"
-    k=$(xorriso -indev "$ISO" -find /live -type f -name 'vmlinuz*' 2>/dev/null | sed -n "s/^'\(.*\)'$/\1/p" | sort | head -n1)
-    i=$(xorriso -indev "$ISO" -find /live -type f -name 'initrd.img*' 2>/dev/null | sed -n "s/^'\(.*\)'$/\1/p" | sort | head -n1)
+    k=$(xorriso -indev "$ISO" -find /live -type f -name 'vmlinuz*' 2>/dev/null | sed -n "s/^'\(.*\)'$/\1/p" | sort | head -n1 || true)
+    i=$(xorriso -indev "$ISO" -find /live -type f -name 'initrd.img*' 2>/dev/null | sed -n "s/^'\(.*\)'$/\1/p" | sort | head -n1 || true)
     append="boot=live components username=${LIVE_USER} hostname=${LIVE_HOSTNAME} locales=${LIVE_LOCALE}"
     append+=" keyboard-layouts=${LIVE_KEYBOARD} timezone=${LIVE_TIMEZONE}" ;;
   arch)
     k=/arch/boot/x86_64/vmlinuz-linux; i=/arch/boot/x86_64/initramfs-linux.img
-    label=$(xorriso -indev "$ISO" -pvd_info 2>/dev/null | sed -n 's/^Volume Id *: *//p' | head -n1)
+    label=$(xorriso -indev "$ISO" -pvd_info 2>/dev/null | sed -n 's/^Volume Id *: *//p' | head -n1 || true)
     append="archisobasedir=arch archisolabel=$label" ;;
   *) echo "edition must be debian or arch" >&2; exit 2 ;;
 esac

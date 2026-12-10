@@ -69,6 +69,24 @@ rsvg-convert -w 128 -h 128 -o "$B/logo-128.png" "$ROOT/assets/logo/btos-mark.svg
 rsvg-convert -w 256 -h 256 -o "$B/logo-256.png" "$ROOT/assets/logo/btos-mark.svg"
 rsvg-convert -w 48 -h 48 -o "$B/launcher.png" "$HERE/branding/launcher.svg"
 cp "$ROOT/assets/logo/btos-mark.svg" "$RT/usr/share/icons/hicolor/scalable/apps/btogsos.svg"
+# btogsOS icon theme: Papirus-Dark plus our own tray icons (Wi-Fi, sound, battery, Bluetooth)
+IT="$RT/usr/share/icons/btogsos-dark"
+python3 "$ROOT/src/gen/gen_status_icons.py" "$IT/scalable/status"
+cat >"$IT/index.theme" <<'THEME'
+[Icon Theme]
+Name=btogsOS Dark
+Comment=Papirus Dark with btogsOS tray icons
+Inherits=Papirus-Dark,Adwaita,hicolor
+Hidden=false
+Directories=scalable/status
+
+[scalable/status]
+Size=16
+MinSize=8
+MaxSize=512
+Context=Status
+Type=Scalable
+THEME
 
 # the keyring package: the committed public key, fully trusted
 KEYASC="$ROOT/config/keys/btogsos-archive-keyring.asc"
