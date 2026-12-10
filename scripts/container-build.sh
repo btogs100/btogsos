@@ -45,9 +45,9 @@ OWNER_GID=${SUDO_GID:-$(id -g)}
 SUDO=()
 if ((EUID != 0)); then
   if [[ $ENGINE == podman ]]; then
-    SUDO=(sudo)          # rootful podman: debootstrap needs real device nodes
+    SUDO=(sudo --preserve-env=BTOGSOS_SIGNING_KEY)   # rootful podman: debootstrap needs real device nodes
   elif ! docker info >/dev/null 2>&1; then
-    SUDO=(sudo)
+    SUDO=(sudo --preserve-env=BTOGSOS_SIGNING_KEY)
   fi
 fi
 TTY=(-i)
