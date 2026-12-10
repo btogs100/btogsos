@@ -1,5 +1,5 @@
 Package: btogs-blocks
-Version: 0.1.13+20261210225305
+Version: 0.1.14+20261210231421
 Architecture: all
 Maintainer: btogsOS Builder <builder@btogsos.invalid>
 Installed-Size: 31
@@ -7,17 +7,17 @@ Depends: python3, python3-pyqt6
 Homepage: https://github.com/CHANGE-ME/btogsos
 Priority: optional
 Section: games
-Filename: pool/main/b/btogs-blocks/btogs-blocks_0.1.13+20261210225305_all.deb
-Size: 5976
-SHA256: bc2e47edc54124ac3eae27665f1d3f78466b9e8cc74a0d8c9f9fc320f9c747b5
-SHA1: f6bd2e8d5ca84f489d86f6dcb4a80f91b36661d9
-MD5sum: 674032c98ce3810c389d13225af4f12c
+Filename: pool/main/b/btogs-blocks/btogs-blocks_0.1.14+20261210231421_all.deb
+Size: 5968
+SHA256: 184288081a1630794b0fd1ceaacca3a98a3e9f9b838078e623dee150cfd2cf1c
+SHA1: ef06a090f600e5ca5c1dbd96bc1e25441e063635
+MD5sum: a5efbe7f4e1a336f089362654bd1d22b
 Description: btogs Blocks: a falling-blocks puzzle
  Clear full rows before the blocks reach the top. Ghost piece, next-piece
  preview, levels that speed up, and your best score kept. In btogsOS colours.
 
 Package: btogs-cleaner
-Version: 0.1.13+20261210225305
+Version: 0.1.14+20261210231421
 Architecture: all
 Maintainer: btogsOS Builder <builder@btogsos.invalid>
 Installed-Size: 39
@@ -25,11 +25,11 @@ Depends: python3, python3-pyqt6, pkexec
 Homepage: https://github.com/CHANGE-ME/btogsos
 Priority: optional
 Section: utils
-Filename: pool/main/b/btogs-cleaner/btogs-cleaner_0.1.13+20261210225305_all.deb
+Filename: pool/main/b/btogs-cleaner/btogs-cleaner_0.1.14+20261210231421_all.deb
 Size: 8308
-SHA256: aced267cb105cf9330060d765e4f209c8be43009ffdbd50b3f053bc2efb2e539
-SHA1: a985ea9dba11a2591a420d7696422abf32dd92ef
-MD5sum: 7e685a8beedc10d657a6ae16b879c889
+SHA256: 783722a50fb21a3ab0b1fc558fc2c2b0a7c244f5da6b314521cab7996f1afba0
+SHA1: 38be051cab15d912e49fbe7e34fb7a85afc37544
+MD5sum: c14ba8e7b2149c65185983143f88f865
 Description: btogs Cleaner: free up disk space
  Shows how much space app caches, thumbnails, the Trash, downloaded package
  files, unused packages, old logs and unused Flatpak runtimes take, and
@@ -37,19 +37,19 @@ Description: btogs Cleaner: free up disk space
  lists the biggest folders in your home folder.
 
 Package: btogs-papers
-Version: 0.1.13+20261210225305
+Version: 0.1.14+20261210231421
 Architecture: all
 Maintainer: btogsOS Builder <builder@btogsos.invalid>
-Installed-Size: 1162
+Installed-Size: 1163
 Depends: plasma-workspace, qml6-module-qtmultimedia
 Homepage: https://btogs100.github.io/btogs-Papers/
 Priority: optional
 Section: kde
-Filename: pool/main/b/btogs-papers/btogs-papers_0.1.13+20261210225305_all.deb
-Size: 1066096
-SHA256: 4f1e8b2f3ec3949c62d4f2c055516ec6c88fa49592853c465099f698b1d6e29c
-SHA1: f1e2c0a063ac3d9227a31c3bf6f84dfb1b17889a
-MD5sum: ea5253686e8892577babb9ac14fa69ac
+Filename: pool/main/b/btogs-papers/btogs-papers_0.1.14+20261210231421_all.deb
+Size: 1066276
+SHA256: 8fefc8d821b2a8a0ecadd7360532214851e65c4c8b0c7ff667c386c4d0842f84
+SHA1: 0d2f9a57b0deb5e28771d3e51a70bbec219b265b
+MD5sum: f1f7dbdad47ee629b4b224e2ae4cadc6
 Description: btogs Papers: live wallpapers for btogsOS
  A Lively-style live wallpaper gallery built into Plasma: Live Weather (the real
  sky, rain, snow, storms and stars where you are), Aurora, Fluid, Rainy Window,
@@ -60,7 +60,7 @@ Description: btogs Papers: live wallpapers for btogsOS
  "btogs Papers" from the start menu.
 
 Package: btogsos-archive-keyring
-Version: 0.1.13+20261210225305
+Version: 0.1.14+20261210231421
 Architecture: all
 Maintainer: btogsOS Builder <builder@btogsos.invalid>
 Installed-Size: 24
@@ -69,17 +69,17 @@ Multi-Arch: foreign
 Homepage: https://github.com/CHANGE-ME/btogsos
 Priority: optional
 Section: misc
-Filename: pool/main/b/btogsos-archive-keyring/btogsos-archive-keyring_0.1.13+20261210225305_all.deb
+Filename: pool/main/b/btogsos-archive-keyring/btogsos-archive-keyring_0.1.14+20261210231421_all.deb
 Size: 3804
-SHA256: 3dba4a0fea5a0397b0bc2b01c57b24cd4fa136916fb39a1a0818f1f46e7f783e
-SHA1: a74ee7381dd4a53d7f20de2d4b03b695005a23fe
-MD5sum: b520bc8d23074ea79c542ef3a93391f8
+SHA256: f9ba2347168b0c7d0c2d31b29068e730c4d27f2434ab607605b3ce62fcc82c5d
+SHA1: 9e8c7b8a49de342a67cea0baa855961c777000ae
+MD5sum: e2b9fa5fdf2d0137ed3cbaa3d8ded823
 Description: OpenPGP key of the btogsOS package repository
  The public key that signs the btogsOS APT repository. Referenced by
  /etc/apt/sources.list.d/btogsos.sources through Signed-By.
 
 Package: btogsos-branding
-Version: 0.1.13+20261210225305
+Version: 0.1.14+20261210231421
 Architecture: all
 Maintainer: btogsOS Builder <builder@btogsos.invalid>
 Installed-Size: 12202
@@ -88,11 +88,11 @@ Recommends: plymouth-label
 Homepage: https://github.com/CHANGE-ME/btogsos
 Priority: optional
 Section: misc
-Filename: pool/main/b/btogsos-branding/btogsos-branding_0.1.13+20261210225305_all.deb
-Size: 11502948
-SHA256: 6db753a4d82fcbb5a64c68740a2e8c953e7eb7cee5512558d97cd61e74e06f45
-SHA1: e4159b394d887a6c057d353a1d61c0e0d5a4a7d9
-MD5sum: a75374960ec8c6a9ca470b65551d322e
+Filename: pool/main/b/btogsos-branding/btogsos-branding_0.1.14+20261210231421_all.deb
+Size: 11502900
+SHA256: 79f63c1def7d0bfa34547845181a5fc22ec915765d1aa2fd149f711f6b89276a
+SHA1: dd1a530ef51086d9ae6c95603b120b6efa66c174
+MD5sum: e3f8751fb620fbe275902a0434ed875a
 Description: btogsOS identity: name, logo, wallpapers, boot splash
  Makes a Debian 13 system identify as btogsOS:
   * /usr/lib/os-release (NAME="btogsOS", ID=btogsos, ID_LIKE=debian);
@@ -104,7 +104,7 @@ Description: btogsOS identity: name, logo, wallpapers, boot splash
  working.
 
 Package: btogsos-chromebook
-Version: 0.1.13+20261210225305
+Version: 0.1.14+20261210231421
 Architecture: all
 Maintainer: btogsOS Builder <builder@btogsos.invalid>
 Installed-Size: 196
@@ -112,11 +112,11 @@ Depends: keyd, alsa-ucm-conf, firmware-sof-signed, pipewire, wireplumber
 Homepage: https://github.com/CHANGE-ME/btogsos
 Priority: optional
 Section: admin
-Filename: pool/main/b/btogsos-chromebook/btogsos-chromebook_0.1.13+20261210225305_all.deb
-Size: 18092
-SHA256: de90fe0a284d094584f065e0b06fb9c9d019dd6d0b82db5d43695903cd2fa23f
-SHA1: b6a98a683d08d28a48cf7f7958fff6321cce5cb8
-MD5sum: 54ba413460cdef3a7cc9610d9fac0c8c
+Filename: pool/main/b/btogsos-chromebook/btogsos-chromebook_0.1.14+20261210231421_all.deb
+Size: 18132
+SHA256: 127573660e1b3ce36a44a4b97c45cf093fc9adb2b188ea09b6591d33a66eeefb
+SHA1: 107d182efac2adaeeaccbb3651d8c19a6bd68b27
+MD5sum: 4ba232495c451b9b4c82ee140e6dd710
 Description: btogsOS support for Intel Chromebooks on MrChromebox firmware
  Hardware glue for Chromebooks such as the Dell Chromebook 3110 (Jasper Lake):
   * audio: SOF firmware plus the ChromeOS UCM overlay from WeirdTreeThing's
@@ -131,7 +131,7 @@ Description: btogsOS support for Intel Chromebooks on MrChromebox firmware
  /etc/default/btogsos-chromebook.
 
 Package: btogsos-desktop
-Version: 0.1.13+20261210225305
+Version: 0.1.14+20261210231421
 Architecture: all
 Maintainer: btogsOS Builder <builder@btogsos.invalid>
 Installed-Size: 8
@@ -140,11 +140,11 @@ Recommends: btogsos-chromebook
 Homepage: https://github.com/CHANGE-ME/btogsos
 Priority: optional
 Section: metapackages
-Filename: pool/main/b/btogsos-desktop/btogsos-desktop_0.1.13+20261210225305_all.deb
-Size: 2860
-SHA256: ec98f47b8d3968c51497863fec88943d887c2c98c6400dca95eae9f10f7c4afd
-SHA1: 653f9f8416942b24c11ee29fe361a77ce6b5dbaa
-MD5sum: b83594c15d1819ce7a8afd86be344917
+Filename: pool/main/b/btogsos-desktop/btogsos-desktop_0.1.14+20261210231421_all.deb
+Size: 2852
+SHA256: 4b8693ddced542a3d63ada5630bd8f7f71837b7d64354092c134376e541c5ca6
+SHA1: 3ca8045745c200eb4eb8b576585149a70cf5fbfb
+MD5sum: c4f7a84982d1ba1720d29bcd34f6e4b0
 Description: btogsOS desktop (meta-package)
  Installs the complete btogsOS desktop: a trimmed KDE Plasma 6 (Wayland by
  default, X11 session available), the btogsOS look and dock, the system apps
@@ -158,19 +158,19 @@ Description: btogsOS desktop (meta-package)
  The dependency list is generated from config/packages/*.list at build time.
 
 Package: btogsos-dock
-Version: 0.1.13+20261210225305
+Version: 0.1.14+20261210231421
 Architecture: all
 Maintainer: btogsOS Builder <builder@btogsos.invalid>
-Installed-Size: 61
+Installed-Size: 73
 Depends: btogsos-settings, btogsos-theme, plasma-workspace, plasma-desktop
 Homepage: https://github.com/CHANGE-ME/btogsos
 Priority: optional
 Section: kde
-Filename: pool/main/b/btogsos-dock/btogsos-dock_0.1.13+20261210225305_all.deb
-Size: 14104
-SHA256: 0f7b601af52874f5732823dd057abccd8c0710c4b57feab113330c88a9034dd7
-SHA1: f8286a598d8f45aaf9e29298913571a994109f5a
-MD5sum: ea93644019b266f6e30eb975eda740e6
+Filename: pool/main/b/btogsos-dock/btogsos-dock_0.1.14+20261210231421_all.deb
+Size: 17832
+SHA256: ab3ad32859dc2def5cc54e7ef663c25248840b68311df51a7747ca3ef910dd11
+SHA1: a9f90f031013ff6df139804aa4a1e9e746e2d3e5
+MD5sum: e1cc0be89949991a5be71f83a4a3321e
 Description: BtOS Dock: a very configurable Plasma 6 dock
  The btogsOS dock is Plasma's own floating panel with the Icons-only Task
  Manager, with the system tray and clock at its end (btogsOS has no top bar).
@@ -184,7 +184,7 @@ Description: BtOS Dock: a very configurable Plasma 6 dock
  It does not use Latte Dock.
 
 Package: btogsos-live
-Version: 0.1.13+20261210225305
+Version: 0.1.14+20261210231421
 Architecture: all
 Maintainer: btogsOS Builder <builder@btogsos.invalid>
 Installed-Size: 126
@@ -192,11 +192,11 @@ Depends: btogsos-settings, python3, python3-pyqt6, calamares, sudo, os-prober, l
 Homepage: https://github.com/CHANGE-ME/btogsos
 Priority: optional
 Section: admin
-Filename: pool/main/b/btogsos-live/btogsos-live_0.1.13+20261210225305_all.deb
-Size: 23020
-SHA256: 9ad5de27c848f9224c1489c2ff0cf8341341b66e89ed92fd2b077ef28fbeaaee
-SHA1: 96bb9bf3540564b924fd3fbf64bbc908243ad1c7
-MD5sum: d962eb1f68121e7124a42d4ff90c404a
+Filename: pool/main/b/btogsos-live/btogsos-live_0.1.14+20261210231421_all.deb
+Size: 23012
+SHA256: c6737df123430fd13835942afed5a59c63269cea8c61a544d0b32d7c57d7ce06
+SHA1: 4c20f872e48d96dabe0d452431941298b90e55f1
+MD5sum: f35b02f97cb2df35d96212517e4d0611
 Description: btogsOS live session: welcome wizard and installer
  Only for the btogsOS live USB. Logs in automatically, then shows the
  btogsOS Welcome window: "Try btogsOS" keeps the live session, "Install
@@ -206,7 +206,7 @@ Description: btogsOS live session: welcome wizard and installer
  The installer removes this package from the installed system.
 
 Package: btogsos-settings
-Version: 0.1.13+20261210225305
+Version: 0.1.14+20261210231421
 Architecture: all
 Maintainer: btogsOS Builder <builder@btogsos.invalid>
 Installed-Size: 160
@@ -215,11 +215,11 @@ Recommends: btogsos-dock, systemd-zram-generator
 Homepage: https://github.com/CHANGE-ME/btogsos
 Priority: optional
 Section: kde
-Filename: pool/main/b/btogsos-settings/btogsos-settings_0.1.13+20261210225305_all.deb
-Size: 32352
-SHA256: f86d5b2d9ae47d22650adbdc92154e3e28a7f613349b3402f3bd713553ef6ec4
-SHA1: 8de0664209c238e295860aaad2dbc97d6c934d09
-MD5sum: da0706953ad62444ccf24b4a73750c68
+Filename: pool/main/b/btogsos-settings/btogsos-settings_0.1.14+20261210231421_all.deb
+Size: 32348
+SHA256: 666408599c8025302ef5a2969976126942e57beb1971378d2b09f3376daa30ee
+SHA1: 1030f1dc73a2b945129d77b370b545d9fefd4bc9
+MD5sum: 4689eb9d04fd6d03435ec4630101fbe6
 Description: btogsOS defaults and the BtOS Settings app
  System-wide defaults for new btogsOS users (in /etc/xdg, so users can
  override everything): btogsOS Dark colours, Papirus icons with orange
@@ -232,20 +232,20 @@ Description: btogsOS defaults and the BtOS Settings app
  (never included in the image; downloaded only when you ask for it).
 
 Package: btogsos-theme
-Version: 0.1.13+20261210225305
+Version: 0.1.14+20261210231421
 Architecture: all
 Maintainer: btogsOS Builder <builder@btogsos.invalid>
-Installed-Size: 4937
+Installed-Size: 6233
 Depends: papirus-icon-theme, breeze-cursor-theme
 Recommends: btogsos-branding
 Homepage: https://github.com/CHANGE-ME/btogsos
 Priority: optional
 Section: kde
-Filename: pool/main/b/btogsos-theme/btogsos-theme_0.1.13+20261210225305_all.deb
-Size: 179356
-SHA256: cd977dd394df296a018d8cf89d472d66dfb12b4e16c67b10ad461e411039f1fa
-SHA1: b9bfff660d3f694fa8130f3df66c90a31df87db4
-MD5sum: 9abbab9dd0536559d6f4dcdf51946710
+Filename: pool/main/b/btogsos-theme/btogsos-theme_0.1.14+20261210231421_all.deb
+Size: 194108
+SHA256: 35820405292fbc8bf71df0b2971f136ed42e9d6434315d763ef260d77339a2a4
+SHA1: f229b66b7865ecc447e71bb24ad555b98de72b95
+MD5sum: d938bd58113195cdfc7780adafaaa506
 Description: btogsOS look: colours, dock themes, window decoration, icons
  The visual identity of the btogsOS Plasma 6 desktop:
   * colour schemes btogsOS Dark (default) and btogsOS Light
