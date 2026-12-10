@@ -174,8 +174,19 @@ details p { margin: 0 0 16px; }
 .papers-foot { color: var(--muted); }
 .foot a { text-decoration: none; }
 
+.apps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 64px; }
+.app-card { display: flex; gap: 16px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+.app-card img { flex: none; border-radius: 12px; }
+.app-card h3 { margin: 2px 0 4px; }
+.app-card p { margin: 0; color: var(--muted); font-size: 15px; }
+.updates-band { margin-bottom: 64px; }
+.term { margin: 0; background: #16171a; color: #c9cbcf; border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px;
+  font: 14px/1.7 "JetBrains Mono", ui-monospace, monospace; overflow-x: auto; white-space: pre; }
+.term .p { color: #2EC4D6; } .term .m { color: #8a8d93; } .term .ok { color: #FF7A1A; }
+.step > span { font-size: 16px; }
+
 @media (max-width: 900px) {
-  .hero, .split, .editions-mini, .papers-band, .ed-grid, .papers-shots { grid-template-columns: 1fr; }
+  .hero, .split, .editions-mini, .papers-band, .ed-grid, .papers-shots, .apps-row { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr 1fr; }
   .muted { margin-left: 0; }
 }

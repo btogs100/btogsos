@@ -31,7 +31,7 @@
 <section id="home" class="page" role="tabpanel">
   <div class="hero">
     <div class="hero-text">
-      <p class="eyebrow">Debian + KDE · Arch + Budgie · v<span data-version>0.1.11</span></p>
+      <p class="eyebrow">Debian + KDE · Arch + Budgie · v<span data-version>0.1.12</span></p>
       <h1>Linux,<br><span class="cut">cut to fit.</span></h1>
       <p class="lede">btogsOS is a small personal distribution in two editions: Debian with a trimmed, quiet KDE Plasma, or Arch with the light Budgie desktop. Same dark orange-and-cyan look, easy from the first boot, and still proper Linux underneath.</p>
       <div class="cta">
@@ -59,12 +59,12 @@
   <div class="editions-mini">
     <a class="ed" href="#editions" data-tab="editions">
       <img src="assets/preview-dark.jpg" alt="btogsOS Debian edition with KDE Plasma" loading="lazy">
-      <div><h3>Debian · KDE Plasma <span class="muted-v">v<span data-rel-version>0.1.11</span></span></h3>
+      <div><h3>Debian · KDE Plasma <span class="muted-v">v<span data-rel-version>0.1.12</span></span></h3>
       <p>Stable and polished. One dock with four layouts, BtOS Settings, Secure Boot works.</p></div>
     </a>
     <a class="ed" href="#editions" data-tab="editions">
       <img src="assets/arch-budgie.jpg" alt="btogsOS Arch edition with the Budgie desktop" loading="lazy">
-      <div><h3>Arch · Budgie <span class="muted-v">v<span data-arch-version>0.3.1</span></span></h3>
+      <div><h3>Arch · Budgie <span class="muted-v">v<span data-arch-version>0.4.0</span></span></h3>
       <p>Lighter and always current. Flathub app store, yay for the AUR, one-click updates.</p></div>
     </a>
   </div>
@@ -78,6 +78,28 @@
     </div>
     <img src="assets/papers-weather-effects.jpg" alt="Four btogs Papers live wallpapers: aurora with rain, snow over a blue gradient, rain on a city window, and a snowy clock" loading="lazy">
   </a>
+
+  <h2 class="band-title">More btogs apps</h2>
+  <div class="apps-row">
+    <article class="app-card"><img src="assets/app-cleaner.png" alt="" width="56" height="56">
+      <div><h3>btogs Cleaner</h3><p>Frees disk space (caches, the Trash, old package files and logs) and shows what's using it.</p></div></article>
+    <article class="app-card"><img src="assets/app-blocks.png" alt="" width="56" height="56">
+      <div><h3>btogs Blocks</h3><p>A falling-blocks puzzle in btogsOS colours, for a quick break.</p></div></article>
+    <article class="app-card"><img src="assets/logo.svg" alt="" width="56" height="56">
+      <div><h3>Your choice</h3><p>btogs Papers, Cleaner and Blocks are tick boxes in the installer, on both editions.</p></div></article>
+  </div>
+
+  <div class="split updates-band">
+    <div>
+      <h2>Updates, not reinstalls</h2>
+      <p>New btogsOS versions arrive like any other update, in Discover or “Update btogsOS”, and go straight to the newest version however old your install is. Your files, apps and settings stay. Every build is tested upgrading from the release before it.</p>
+      <a class="link" href="#docs" data-tab="docs">How updating works →</a>
+    </div>
+    <pre class="term"><span class="p">$</span> sudo apt update &amp;&amp; sudo apt full-upgrade
+<span class="m">…</span>
+<span class="m">Setting up btogsos-desktop (0.1.12+…) …</span>
+<span class="ok">btogsOS is up to date.</span></pre>
+  </div>
 
   <div class="split">
     <div>
@@ -190,7 +212,7 @@
   </div>
   <div class="dl">
     <div>
-      <h2>btogsOS <span class="muted-v">Debian · KDE</span> <span data-rel-version>0.1.11</span></h2>
+      <h2>btogsOS <span class="muted-v">Debian · KDE</span> <span data-rel-version>0.1.12</span></h2>
       <p data-rel-info>64-bit PC (amd64) · live USB with installer</p>
     </div>
     <a class="btn primary big" href="https://github.com/btogs100/btogsos/releases/latest/download/btogsos-amd64.iso">⭳ Download ISO</a>
@@ -209,7 +231,7 @@
   </p>
   <div class="dl dl-arch" data-arch>
     <div>
-      <h2>btogsOS Arch <span data-arch-version>0.3.1</span> <span class="tag-new">new</span></h2>
+      <h2>btogsOS Arch <span data-arch-version>0.4.0</span> <span class="tag-new">new</span></h2>
       <p>The Arch Linux edition with the Budgie desktop: lighter and always up to date, with Flathub apps, yay for the AUR and a graphical installer. Secure Boot must be <strong>off</strong>. <a href="#editions" data-tab="editions">Compare editions</a></p>
       <p class="muted-v" data-arch-info>64-bit PC (x86_64) · live USB with installer</p>
     </div>
@@ -222,6 +244,8 @@
       <p>Linux: <code>sudo dd if=btogsos-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code> (check <code>/dev/sdX</code> with <code>lsblk</code> first; everything on the stick is erased). Windows: Rufus (pick <em>DD mode</em> when it asks) or balenaEtcher.</p></div></div>
     <div class="step"><span>3</span><div><h3>Start from the stick</h3>
       <p>Pick the stick in your computer's boot menu (often F12, F11, F8 or Esc right after power-on). Secure Boot can stay on. Choose <em>Try btogsOS</em> to look around without changing anything. If it doesn't start, pick <em>show boot messages</em> in the btogsOS menu to see why.</p></div></div>
+    <div class="step"><span>↻</span><div><h3>Already on btogsOS? Update instead</h3>
+      <p>No need to reinstall. Debian edition: Discover → Updates, or <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>. Installed from 0.1.11 or older? Turn updates on once first: <code>curl -fsSL https://btogs100.github.io/btogsos/apt/enable-updates.sh | sudo sh</code>. Arch edition: “Update btogsOS” in the menu (Arch 0.3.1 and older: reinstall once).</p></div></div>
     <div class="step"><span>4</span><div><h3>Or build it yourself</h3>
       <p>Download the source, then <code>./build.sh</code> on Debian 13, or <code>./scripts/container-build.sh</code> on any other Linux (podman or docker). It needs about 25&nbsp;GB free and takes 30–45 minutes on a normal PC.</p></div></div>
   </div>
@@ -258,7 +282,9 @@
     <details><summary>The Arch edition</summary>
       <p>Arch Linux with Budgie 10.10 (Wayland, labwc). Turn Secure Boot off before starting the stick. Apps come from Flathub in GNOME Software, or <code>pacman</code> and <code>yay</code> in the terminal; “Update btogsOS” in the menu updates all three. Super+E opens files, Super+T a terminal, Super+B Firefox, a tap on Super the app menu. Its look lives in <code>~/.config/gtk-3.0/gtk.css</code> and <code>gtk-4.0/gtk.css</code>.</p></details>
     <details><summary>Updates</summary>
-      <p>Debian packages update as on any Debian 13. btogsOS's own packages come from a signed APT repository you can host for free (for example on GitHub Pages or Codeberg Pages). Updates arrive through Discover or <code>sudo apt full-upgrade</code>.</p></details>
+      <p>btogsOS updates in place. The Debian edition gets btogsOS's own packages from a signed repository (<code>btogs100.github.io/btogsos/apt</code>) together with Debian's updates: Discover → Updates, or <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>. It goes straight to the newest version; your files, apps and settings (anything you changed yourself) stay. Systems installed from 0.1.11 or older need one command first: <code>curl -fsSL https://btogs100.github.io/btogsos/apt/enable-updates.sh | sudo sh</code>. The Arch edition updates with “Update btogsOS” (pacman, the btogsOS repository, AUR and Flatpak) and reminds you once a day when updates are ready.</p></details>
+    <details><summary>btogs apps</summary>
+      <p>The installer's “Extra apps” page has tick boxes for btogs Papers (live wallpapers), btogs Cleaner (free up disk space) and btogs Blocks (a puzzle game). All three are ticked; untick what you don't want. They're normal packages: install or remove them later with <code>apt</code>/<code>pacman</code> (<code>btogs-papers</code>, <code>btogs-cleaner</code>, <code>btogs-blocks</code>).</p></details>
   </div>
 </section>
 </main>
