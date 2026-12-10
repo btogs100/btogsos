@@ -52,7 +52,8 @@ popover, popover.background { border-radius: 8px; }
 menuitem, modelbutton { border-radius: 3px; }
 
 /* Budgie: a dock with 8 px top corners like the KDE edition's, rounded hover tiles, 8 px popups */
-.budgie-panel.dock-mode { border-radius: 8px 8px 0 0; }
+.budgie-container.bottom .budgie-panel { border-radius: 8px 8px 0 0; }
+.budgie-container.top .budgie-panel { border-radius: 0 0 8px 8px; }
 .budgie-panel button, .budgie-panel button.image-button { border-radius: 5px; }
 .budgie-popover, .budgie-popover.background { border-radius: 8px; }
 .raven { border-radius: 8px 0 0 8px; }
