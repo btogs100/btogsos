@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.20 (Arch edition 0.4.8)
+
+- New automated test: btogs Papers running Aurora with a thunderstorm on a 2-core / 4 GB
+  machine, measuring CPU use, frame rate and memory, then the full stability run with the
+  wallpaper on.
+
 ## 0.1.19 (Arch edition 0.4.7)
 
 - **Installed systems no longer show "Install btogsOS" on the desktop (KDE edition).** The

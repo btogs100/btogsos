@@ -22,7 +22,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 320
     steps:
       - uses: actions/checkout@v4
 
@@ -102,6 +102,18 @@ jobs:
           { echo '## Stability test'; echo '```'; head -n 120 out/stress-test/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $rc
 
+      - name: btogs Papers test (Aurora + thunderstorm: CPU, frame rate, RAM, stability)
+        if: always() && steps.livetest.outcome != 'skipped'
+        continue-on-error: true
+        timeout-minutes: 70
+        run: |
+          cd "$BTOS_DIR"
+          iso=$(ls out/*.iso 2>/dev/null | head -n1) || true
+          [ -n "$iso" ] || { echo "no ISO, skipping"; exit 0; }
+          rc=0; ./scripts/ci-stress-test.sh "$iso" out/papers-test debian papers || rc=$?
+          { echo '## btogs Papers test'; echo '```'; head -n 120 out/papers-test/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
       - name: Publish the ISO as a GitHub Release
         if: success() && github.ref == 'refs/heads/main'
         env:
@@ -171,7 +183,7 @@ jobs:
         run: |
           cd "$BTOS_DIR"
           mkdir -p "$GITHUB_WORKSPACE/results"
-          cp -r out/live-test out/boot-test out/install-test out/stress-test "$GITHUB_WORKSPACE/results/" 2>/dev/null || true
+          cp -r out/live-test out/boot-test out/install-test out/stress-test out/papers-test "$GITHUB_WORKSPACE/results/" 2>/dev/null || true
           mkdir -p "$GITHUB_WORKSPACE/results/logs"
           sudo cp build/logs/*.log "$GITHUB_WORKSPACE/results/logs/" 2>/dev/null || true
           sudo chown -R "$USER" "$GITHUB_WORKSPACE/results"

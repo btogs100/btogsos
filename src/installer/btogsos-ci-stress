@@ -18,6 +18,53 @@ say "started; desktop processes:$shell_procs"
 command -v gsettings >/dev/null && say "idle suspend on AC: $(gsettings get org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 2>/dev/null || echo n/a)"
 mem "idle after login"
 
+# ── btogs Papers mode (btogsos.ci-papers): measure the desktop, then turn on Aurora with a
+# thunderstorm on top, measure again, and keep it running for everything below ──
+cpu_busy() {   # % of all CPU time used over $1 seconds
+  set -- "$1" "$(awk '/^cpu /{print $2+$3+$4+$6+$7+$8, $5}' /proc/stat)"
+  sleep "$1"
+  awk -v a="$2" '/^cpu /{split(a,o," "); b=$2+$3+$4+$6+$7+$8; i=$5; printf "%.0f", 100*(b-o[1])/((b-o[1])+(i-o[2]))}' /proc/stat
+}
+top_procs() { top -b -e m -n 2 -d 20 -o %CPU -w 200 | awk '/^top -/{n++} n==2 && $1 ~ /^[0-9]+$/ && $9+0 >= 1 {printf "%s %s%% cpu, %d MB; ", $12, $9, $6+0}' | head -c 400; }
+frames() {   # scene-graph frames drawn so far by the wallpaper's process
+  if [ -n "$PAPERS_LOG" ]; then grep -ci "frame rendered" "$PAPERS_LOG" 2>/dev/null
+  else journalctl --user -b -o cat 2>/dev/null | grep -ci "frame rendered"; fi
+}
+fps_over() {   # frames per second over $1 seconds ("n/a" if Qt doesn't report frames here)
+  a=$(frames); sleep "$1"; b=$(frames)
+  if [ "${b:-0}" -gt 0 ]; then awk -v a="$a" -v b="$b" -v t="$1" 'BEGIN{printf "%.1f", (b-a)/t}'; else echo "n/a"; fi
+}
+TIMING_RULES="qt.scenegraph.time.renderloop.debug=true;qt.scenegraph.time.renderloop=true"
+measure() {   # $1 = label
+  c=$(cpu_busy 60); f=""
+  [ -n "$papers_on" ] && f=", drawing $(fps_over 60) frames/s (wallpaper target 15)"
+  say "$1: CPU $c% busy (both cores)$f"
+  mem "$1"
+  say "$1: busiest: $(top_procs)"
+}
+papers_on=""
+if grep -qw btogsos.ci-papers /proc/cmdline; then
+  cfg='{"version":2,"active":"aurora","scenes":{},"library":[],"fx":{"enabled":true,"mode":6,"intensity":1,"glass":true,"dim":true},"perf":{"quality":0,"maxFps":15,"pauseCovered":true,"battery":1}}'
+  measure "plain desktop (no live wallpaper)"
+  if command -v plasmashell >/dev/null; then
+    # restart Plasma with scene-graph frame timing on, so frames can be counted
+    systemctl --user set-environment QSG_RENDER_TIMING=1 "QT_LOGGING_RULES=$TIMING_RULES"
+    systemctl --user restart plasma-plasmashell.service; sleep 25
+    js="for (const d of desktops()) { d.wallpaperPlugin = 'com.btogs.livewallpapers'; d.currentConfigGroup = ['Wallpaper','com.btogs.livewallpapers','General']; d.writeConfig('Config', '$cfg'); d.reloadConfig(); }"
+    dbus-send --session --print-reply --dest=org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "string:$js" >/dev/null 2>&1 \
+      && say "btogs Papers: Aurora + thunderstorm set on the Plasma desktop" || say "btogs Papers: could not set the Plasma wallpaper"
+  elif command -v livewall >/dev/null; then
+    mkdir -p "$HOME/.config/btogs-livewallpapers"; printf '%s\n' "$cfg" >"$HOME/.config/btogs-livewallpapers/config.json"
+    QSG_RENDER_TIMING=1 QT_LOGGING_RULES="$TIMING_RULES" livewall start >/dev/null 2>&1
+    PAPERS_LOG="${XDG_RUNTIME_DIR:-/tmp}/btogs-livewallpapers/engine.log"
+    sleep 5; say "btogs Papers: livewall $(livewall status 2>&1 | head -n1)"
+  else
+    say "btogs Papers: not installed"
+  fi
+  papers_on=yes; sleep 30
+  measure "Aurora + thunderstorm, desktop visible"
+fi
+
 # 1. everyday apps, three rounds of open → use → close
 apps=""
 for a in dolphin nemo konsole ptyxis kate gnome-text-editor systemsettings budgie-control-center \
@@ -31,6 +78,7 @@ for round in 1 2 3; do
   [ -n "$browser" ] && "$browser" --new-window "file:///usr/share/doc" >/dev/null 2>&1 &
   sleep 45
   mem "round $round, all apps open"
+  [ -n "$papers_on" ] && [ "$round" = 1 ] && say "round 1 with the wallpaper: CPU $(cpu_busy 20)% busy"
   for a in $apps $browser; do pkill -x "$(basename "$a")" 2>/dev/null; pkill -f "^/usr/.*/$a( |$)" 2>/dev/null; done
   pkill -x firefox-esr 2>/dev/null; pkill -x firefox 2>/dev/null; pkill -x "GeckoMain" 2>/dev/null
   sleep 10
@@ -61,6 +109,13 @@ mem "after memory pressure"
 [ -n "$browser" ] && "$browser" "file:///usr/share/doc" >/dev/null 2>&1 &
 for a in dolphin nemo; do command -v "$a" >/dev/null && { "$a" >/dev/null 2>&1 & break; }; done
 for m in 5 10 15 20; do sleep 300; mem "soak, $m min"; done
+if [ -n "$papers_on" ]; then
+  pkill -x firefox-esr 2>/dev/null; pkill -x firefox 2>/dev/null; pkill -x dolphin 2>/dev/null; pkill -x nemo 2>/dev/null
+  sleep 15; measure "Aurora + thunderstorm after 20 min, desktop visible again"
+  if command -v plasmashell >/dev/null; then alive=$(pgrep -x plasmashell >/dev/null && echo yes || echo NO)
+  else alive=$(pgrep -f Renderer.qml >/dev/null && echo yes || echo NO); fi
+  say "btogs Papers still running: $alive"
+fi
 
 # 4. report
 alive=""; dead=""

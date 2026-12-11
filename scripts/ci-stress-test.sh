@@ -3,7 +3,8 @@
 # a 32 GB disk (NVMe, which uses the same "p1, p2" partition naming as eMMC's mmcblk0p1)
 # and UEFI firmware (OVMF, like MrChromebox).
 #
-#   scripts/ci-stress-test.sh ISO OUTDIR debian|arch
+#   scripts/ci-stress-test.sh ISO OUTDIR debian|arch [papers]
+#   (papers: also turn on btogs Papers, Aurora + thunderstorm, and measure CPU, frame rate, RAM)
 #
 # Boots the live system with btogsos.ci-stress: src/installer/btogsos-ci-stress opens the
 # everyday apps three times over, pushes memory past 4 GB, idles for 20 minutes and reports.
@@ -34,7 +35,7 @@ case $ED in
   *) echo "edition must be debian or arch" >&2; exit 2 ;;
 esac
 xorriso -osirrox on -indev "$ISO" -extract "$k" "$work/vmlinuz" -extract "$i" "$work/initrd" >/dev/null 2>&1
-append+=" console=tty0 console=ttyS0,115200 systemd.show_status=1 btogsos.ci btogsos.ci-stress"
+append+=" console=tty0 console=ttyS0,115200 systemd.show_status=1 btogsos.ci btogsos.ci-stress${4:+ btogsos.ci-$4}"
 
 accel=(); [[ -w /dev/kvm ]] && accel=(-enable-kvm -cpu host)
 # shellcheck disable=SC2054  # the commas are QEMU option syntax
@@ -75,7 +76,7 @@ started=no; done_=no
 if wait_for "$log" "BTOGSOS-CI-STRESS: started" 600; then
   started=yes; sleep 20; shot stress-00-desktop
   t=0
-  while ((t < 2700)) && kill -0 "$q" 2>/dev/null && ! grep -aq "BTOGSOS-CI-STRESS: done" "$log"; do
+  while ((t < 3300)) && kill -0 "$q" 2>/dev/null && ! grep -aq "BTOGSOS-CI-STRESS: done" "$log"; do
     sleep 150; t=$((t + 150)); shot "stress-$(printf %04d $t)s"
   done
   grep -aq "BTOGSOS-CI-STRESS: done" "$log" && done_=yes
@@ -94,7 +95,7 @@ nocrash=no; [[ $done_ == yes ]] && ! section "crashes" | grep -qE "^[A-Z][a-z]{2
 nooom=no; [[ $done_ == yes ]] && ! section "kernel" | grep -qiE "oom-kill|killed process|out of memory" \
   && [[ -z $(section "systemd-oomd") ]] && nooom=yes
 {
-  echo "btogsOS stability test ($ED): 2 CPUs, 4 GB RAM, UEFI — $(basename "$ISO")"
+  echo "btogsOS stability test ($ED${4:+, with btogs Papers: Aurora + thunderstorm}): 2 CPUs, 4 GB RAM, UEFI — $(basename "$ISO")"
   echo
   echo "  $(result $started)  desktop started"
   echo "  $(result $done_)  test ran to the end (apps x3, memory pressure, 20 min soak)"
