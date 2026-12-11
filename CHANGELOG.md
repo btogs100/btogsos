@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.21 (Arch edition 0.4.9)
+
+- **btogs cursor themes.** Two new cursor sets, *btogs Ember* (charcoal, orange accent,
+  classic arrow) and *btogs Frost* (white, cyan accent, rounded arrow): 37 cursors under
+  118 names, 24–96 px, animated busy spinner. Included in both editions (pick one in the
+  cursor settings) and downloadable from the website for any Linux desktop.
+
 ## 0.1.20 (Arch edition 0.4.8)
 
 - New automated test: btogs Papers running Aurora with a thunderstorm on a 2-core / 4 GB

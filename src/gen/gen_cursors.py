@@ -1,0 +1,477 @@
+#!/usr/bin/env python3
+"""btogs cursor themes: "btogs Ember" (charcoal with orange) and "btogs Frost" (white with cyan).
+
+Draws every cursor as vector shapes on a 32-unit grid, renders it at 24/32/48/64/96 px with a
+soft shadow, and writes real Xcursor files (animated spinners included) plus the usual alias
+names, so the themes work in KDE Plasma, Budgie/labwc, GNOME and any X11 or Wayland desktop.
+
+usage: gen_cursors.py OUTDIR      → OUTDIR/btogs-ember/, OUTDIR/btogs-frost/ (+ .tar.gz of each)
+
+Needs cairocffi and Pillow (only to regenerate; the finished themes are committed under
+assets/cursors/).
+"""
+from __future__ import annotations
+
+import io
+import math
+import os
+import struct
+import sys
+import tarfile
+from pathlib import Path
+
+import cairocffi as cairo
+from PIL import Image, ImageFilter
+
+SIZES = (24, 32, 48, 64, 96)
+FRAMES, FRAME_MS = 12, 55          # busy spinner animation
+
+THEMES = {
+    "btogs-ember": dict(
+        name="btogs Ember", comment="btogsOS cursors: charcoal with an orange accent",
+        body="#1E1F22", line="#F4F4F5", accent="#FF7A1A", danger="#FF5C5C", badge_fg="#FFFFFF",
+        track="#3A3C42", shape="classic"),
+    "btogs-frost": dict(
+        name="btogs Frost", comment="btogsOS cursors: white with a cyan accent, rounded",
+        body="#F7F8FA", line="#1E1F22", accent="#2EC4D6", danger="#E5484D", badge_fg="#FFFFFF",
+        track="#D5D8DE", shape="dart"),
+}
+
+
+def rgb(h: str):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+# ── path helpers (32-unit grid) ──
+def poly(ctx, pts):
+    ctx.move_to(*pts[0])
+    for p in pts[1:]:
+        ctx.line_to(*p)
+    ctx.close_path()
+
+
+def capsule(ctx, x1, y1, x2, y2, w):
+    a = math.atan2(y2 - y1, x2 - x1)
+    r = w / 2
+    ctx.new_sub_path()
+    ctx.arc(x2, y2, r, a - math.pi / 2, a + math.pi / 2)
+    ctx.arc(x1, y1, r, a + math.pi / 2, a + 3 * math.pi / 2)
+    ctx.close_path()
+
+
+def rrect(ctx, x, y, w, h, r):
+    ctx.new_sub_path()
+    ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+    ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+    ctx.arc(x + r, y + r, r, math.pi, 3 * math.pi / 2)
+    ctx.close_path()
+
+
+def circle(ctx, x, y, r):
+    ctx.new_sub_path()
+    ctx.arc(x, y, r, 0, 2 * math.pi)
+    ctx.close_path()
+
+
+def rot(pts, ang, cx=16, cy=16):
+    c, s = math.cos(ang), math.sin(ang)
+    return [(cx + x * c - y * s, cy + x * s + y * c) for x, y in pts]
+
+
+class Pen:
+    """Draws one cursor: shapes get an outline in the theme's line colour, then the fill."""
+
+    def __init__(self, ctx, t):
+        self.ctx, self.t = ctx, t
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+
+    def shape(self, build, fill=None, line=None, ow=1.5, evenodd=False):
+        c = self.ctx
+        c.new_path(); build(c)
+        c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD if evenodd else cairo.FILL_RULE_WINDING)
+        c.set_source_rgb(*rgb(line or self.t["line"])); c.set_line_width(ow * 2); c.stroke_preserve()
+        c.set_source_rgb(*rgb(fill or self.t["body"])); c.fill()
+        c.set_fill_rule(cairo.FILL_RULE_WINDING)
+
+    def fill(self, build, colour, alpha=1.0):
+        c = self.ctx
+        c.new_path(); build(c)
+        c.set_source_rgba(*rgb(colour), alpha); c.fill()
+
+    def stroke(self, build, colour, w, alpha=1.0):
+        c = self.ctx
+        c.new_path(); build(c)
+        c.set_source_rgba(*rgb(colour), alpha); c.set_line_width(w); c.stroke()
+
+
+# ── the arrow ──
+def arrow_pts(shape):
+    if shape == "classic":
+        return [(5, 4), (5, 24.6), (10, 20), (13.3, 27.6), (17, 26.1), (13.8, 18.7), (20.3, 18.7)]
+    return [(5, 4), (5.4, 23.6), (10.6, 18.9), (20.6, 17.2)]   # dart
+
+
+def draw_arrow(p, small=False):
+    t = p.t
+    pts = arrow_pts(t["shape"])
+    if small:   # shrink toward the tip, to leave room for a badge
+        pts = [(5 + (x - 5) * .86, 4 + (y - 4) * .86) for x, y in pts]
+    ow = 1.5 if t["shape"] == "classic" else 1.9
+    p.shape(lambda c: poly(c, pts), ow=ow)
+    # accent: a slim stripe along the arrow's left edge
+    a = [(6.6, 7.6), (6.6, 15.5 if small else 17)]
+    p.stroke(lambda c: (c.move_to(*a[0]), c.line_to(*a[1])), t["accent"], 1.5)
+
+
+def draw_mirror_arrow(p):
+    t = p.t
+    pts = [(32 - x, y) for x, y in arrow_pts(t["shape"])]
+    p.shape(lambda c: poly(c, pts), ow=1.5 if t["shape"] == "classic" else 1.9)
+    p.stroke(lambda c: (c.move_to(25.4, 7.6), c.line_to(25.4, 17)), t["accent"], 1.5)
+
+
+# ── badges (bottom right) ──
+BX, BY, BR = 22.5, 22.5, 6.2
+
+
+def badge(p, colour, symbol):
+    t = p.t
+    p.shape(lambda c: circle(c, BX, BY, BR), fill=colour, line=t["line"] if t["shape"] == "classic" else "#FFFFFF", ow=1.2)
+    fg = t["badge_fg"]
+    if symbol == "plus":
+        p.stroke(lambda c: (c.move_to(BX - 3, BY), c.line_to(BX + 3, BY), c.move_to(BX, BY - 3), c.line_to(BX, BY + 3)), fg, 1.7)
+    elif symbol == "link":
+        p.stroke(lambda c: (c.move_to(BX - 2.6, BY + 2.6), c.line_to(BX + 2.4, BY - 2.4)), fg, 1.6)
+        p.stroke(lambda c: (c.move_to(BX - 0.6, BY - 2.6), c.line_to(BX + 2.6, BY - 2.6), c.line_to(BX + 2.6, BY + 0.6)), fg, 1.6)
+    elif symbol == "menu":
+        p.stroke(lambda c: [(c.move_to(BX - 3, BY + d), c.line_to(BX + 3, BY + d)) for d in (-2.3, 0, 2.3)], fg, 1.3)
+    elif symbol == "no":
+        p.stroke(lambda c: circle(c, BX, BY, 3.4), fg, 1.5)
+        p.stroke(lambda c: (c.move_to(BX - 2.3, BY + 2.3), c.line_to(BX + 2.3, BY - 2.3)), fg, 1.5)
+    elif symbol == "help":
+        c = p.ctx
+        c.select_font_face("DejaVu Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        c.set_font_size(9.2)
+        xb, yb, w, h, _, _ = c.text_extents("?")
+        c.move_to(BX - w / 2 - xb, BY - h / 2 - yb)
+        c.set_source_rgb(*rgb(fg)); c.show_text("?")
+
+
+# ── spinner ──
+def spinner(p, cx, cy, r, frame, track_w):
+    t = p.t
+    p.shape(lambda c: circle(c, cx, cy, r + track_w / 2 + .3), fill=t["body"], ow=1.3)
+    p.stroke(lambda c: circle(c, cx, cy, r), t["track"], track_w)
+    a0 = 2 * math.pi * frame / FRAMES - math.pi / 2
+    p.stroke(lambda c: (c.new_sub_path(), c.arc(cx, cy, r, a0, a0 + math.radians(115))), t["accent"], track_w)
+
+
+# ── double and single arrows ──
+DOUBLE = [(-11, 0), (-5, -5.4), (-5, -1.6), (5, -1.6), (5, -5.4), (11, 0), (5, 5.4), (5, 1.6), (-5, 1.6), (-5, 5.4)]
+SINGLE = [(-8.5, -1.6), (1.5, -1.6), (1.5, -5.4), (7.5, 0), (1.5, 5.4), (1.5, 1.6), (-8.5, 1.6)]
+
+
+def double_arrow(p, ang):
+    p.shape(lambda c: poly(c, rot(DOUBLE, ang)), ow=1.4)
+
+
+def edge_arrow(p, ang):
+    def build(c):
+        poly(c, rot(SINGLE, ang))
+        (x1, y1), (x2, y2) = rot([(10.4, -6.2), (10.4, 6.2)], ang)
+        capsule(c, x1, y1, x2, y2, 2.4)
+    p.shape(build, ow=1.4)
+    (x1, y1), (x2, y2) = rot([(10.4, -4.6), (10.4, 4.6)], ang)
+    p.stroke(lambda c: (c.move_to(x1, y1), c.line_to(x2, y2)), p.t["accent"], 1.1)
+
+
+def bar_arrows(p, ang):
+    def build(c):
+        (x1, y1), (x2, y2) = rot([(0, -8.5), (0, 8.5)], ang)
+        capsule(c, x1, y1, x2, y2, 2.8)
+        poly(c, rot([(-12, 0), (-6.5, -5), (-6.5, -1.4), (-3, -1.4), (-3, 1.4), (-6.5, 1.4), (-6.5, 5)], ang))
+        poly(c, rot([(12, 0), (6.5, -5), (6.5, -1.4), (3, -1.4), (3, 1.4), (6.5, 1.4), (6.5, 5)], ang))
+    p.shape(build, ow=1.4)
+    (x1, y1), (x2, y2) = rot([(0, -6.8), (0, 6.8)], ang)
+    p.stroke(lambda c: (c.move_to(x1, y1), c.line_to(x2, y2)), p.t["accent"], 1.2)
+
+
+ARM = [(1.7, -1.7), (7.2, -1.7), (7.2, -4.8), (12.6, 0), (7.2, 4.8), (7.2, 1.7)]
+
+
+def four_way(p, dot=False):
+    pts = [pt for k in range(4) for pt in rot(ARM, k * math.pi / 2)]   # one outline, four heads
+    p.shape(lambda c: poly(c, pts), ow=1.4)
+    p.fill(lambda c: circle(c, 16, 16, 2.4 if dot else 1.7), p.t["accent"])
+
+
+# ── hands ──
+def hand_point(p):
+    def build(c):
+        capsule(c, 12.5, 4.6, 12.5, 15, 5)
+        rrect(c, 8.2, 12.8, 15.6, 14.6, 4.6)
+        capsule(c, 17.2, 13.2, 17.2, 15.2, 4.4)
+        capsule(c, 21.1, 14.4, 21.1, 16, 4.0)
+        capsule(c, 9.6, 21, 6, 16.3, 4.4)
+    p.shape(build, ow=1.4)
+    p.stroke(lambda c: (c.move_to(15.1, 14.2), c.line_to(15.1, 17), c.move_to(19.2, 15.2), c.line_to(19.2, 17.6)), p.t["line"], .9, .55)
+    p.stroke(lambda c: (c.move_to(11.2, 24.6), c.line_to(20.6, 24.6)), p.t["accent"], 1.4)
+
+
+def hand_open(p):
+    def build(c):
+        rrect(c, 8.8, 14, 15, 13.6, 4.8)
+        for x, top in ((11, 6.6), (14.8, 4.6), (18.6, 5.6), (22, 8.4)):
+            capsule(c, x, top, x, 17, 3.6)
+        capsule(c, 10, 21.4, 5.8, 16, 4)
+    p.shape(build, ow=1.4)
+    p.stroke(lambda c: (c.move_to(11.6, 24.8), c.line_to(21, 24.8)), p.t["accent"], 1.4)
+
+
+def hand_closed(p):
+    def build(c):
+        rrect(c, 8.8, 12.2, 15, 13.8, 4.8)
+        for x in (11.2, 14.8, 18.4, 21.8):
+            capsule(c, x, 11.8, x, 13.6, 3.6)
+        capsule(c, 10, 19.4, 6.6, 16, 4)
+    p.shape(build, ow=1.4)
+    p.stroke(lambda c: (c.move_to(11.6, 23.2), c.line_to(21, 23.2)), p.t["accent"], 1.4)
+
+
+# ── the rest ──
+def ibeam(p, vertical=False):
+    def build(c):
+        if not vertical:
+            capsule(c, 16, 7.5, 16, 24.5, 2.2); capsule(c, 12.4, 6.6, 19.6, 6.6, 2.2); capsule(c, 12.4, 25.4, 19.6, 25.4, 2.2)
+        else:
+            capsule(c, 7.5, 16, 24.5, 16, 2.2); capsule(c, 6.6, 12.4, 6.6, 19.6, 2.2); capsule(c, 25.4, 12.4, 25.4, 19.6, 2.2)
+    p.shape(build, ow=1.2)
+    if vertical:
+        p.stroke(lambda c: (c.move_to(12.5, 16), c.line_to(19.5, 16)), p.t["accent"], 1)
+    else:
+        p.stroke(lambda c: (c.move_to(16, 12.5), c.line_to(16, 19.5)), p.t["accent"], 1)
+
+
+def crosshair(p):
+    def build(c):
+        for a, b in (((16, 4), (16, 12)), ((16, 20), (16, 28)), ((4, 16), (12, 16)), ((20, 16), (28, 16))):
+            capsule(c, *a, *b, 2.2)
+    p.shape(build, ow=1.2)
+    p.fill(lambda c: circle(c, 16, 16, 1.6), p.t["accent"])
+
+
+def cell(p):
+    def build(c):
+        rrect(c, 12.6, 5, 6.8, 22, 1.6); rrect(c, 5, 12.6, 22, 6.8, 1.6)
+    p.shape(build, ow=1.3)
+    p.fill(lambda c: rrect(c, 14.6, 14.6, 2.8, 2.8, .6), p.t["accent"])
+
+
+def x_cursor(p):
+    def build(c):
+        capsule(c, 8, 8, 24, 24, 4.2); capsule(c, 24, 8, 8, 24, 4.2)
+    p.shape(build, ow=1.3)
+
+
+def not_allowed(p):
+    t = p.t
+    slash = rot([(-8, -1.8), (8, -1.8), (8, 1.8), (-8, 1.8)], -math.pi / 4)
+    # outline around ring + slash, then the red ring and slash on top
+    p.stroke(lambda c: (circle(c, 16, 16, 9.4)), t["line"], 5.6)
+    p.stroke(lambda c: poly(c, slash), t["line"], 2.4)
+    p.stroke(lambda c: (circle(c, 16, 16, 9.4)), t["danger"], 3.2)
+    p.fill(lambda c: poly(c, slash), t["danger"])
+
+
+def magnifier(p, sign):
+    t = p.t
+    def build(c):
+        circle(c, 13, 13, 9); capsule(c, 19.2, 19.2, 26.4, 26.4, 4)
+    p.shape(build, ow=1.3)
+    p.stroke(lambda c: circle(c, 13, 13, 6.6), t["accent"], 1.6)
+    p.stroke(lambda c: (c.move_to(9.8, 13), c.line_to(16.2, 13)), t["line"], 1.8)
+    if sign == "+":
+        p.stroke(lambda c: (c.move_to(13, 9.8), c.line_to(13, 16.2)), t["line"], 1.8)
+
+
+def pencil(p):
+    t = p.t
+    p.shape(lambda c: poly(c, [(4.5, 27.5), (6.6, 20.4), (21.4, 5.6), (26.4, 10.6), (11.6, 25.4)]), ow=1.3)
+    p.fill(lambda c: poly(c, [(19.2, 7.8), (21.4, 5.6), (26.4, 10.6), (24.2, 12.8)]), t["accent"])
+    p.fill(lambda c: poly(c, [(4.5, 27.5), (5.6, 23.8), (8.2, 26.4)]), t["line"])
+
+
+# ── the catalogue: name → (draw(pen, frame), hotspot, animated) ──
+def catalogue():
+    q = math.pi / 4
+    C = {
+        "default": (lambda p, f: draw_arrow(p), (5, 4), False),
+        "right_ptr": (lambda p, f: draw_mirror_arrow(p), (27, 4), False),
+        "pointer": (lambda p, f: hand_point(p), (12.5, 2.6), False),
+        "grab": (lambda p, f: hand_open(p), (16, 15), False),
+        "grabbing": (lambda p, f: hand_closed(p), (16, 15), False),
+        "text": (lambda p, f: ibeam(p), (16, 16), False),
+        "vertical-text": (lambda p, f: ibeam(p, True), (16, 16), False),
+        "crosshair": (lambda p, f: crosshair(p), (16, 16), False),
+        "cell": (lambda p, f: cell(p), (16, 16), False),
+        "move": (lambda p, f: four_way(p), (16, 16), False),
+        "all-scroll": (lambda p, f: four_way(p, True), (16, 16), False),
+        "ns-resize": (lambda p, f: double_arrow(p, math.pi / 2), (16, 16), False),
+        "ew-resize": (lambda p, f: double_arrow(p, 0), (16, 16), False),
+        "nesw-resize": (lambda p, f: double_arrow(p, -q), (16, 16), False),
+        "nwse-resize": (lambda p, f: double_arrow(p, q), (16, 16), False),
+        "col-resize": (lambda p, f: bar_arrows(p, 0), (16, 16), False),
+        "row-resize": (lambda p, f: bar_arrows(p, math.pi / 2), (16, 16), False),
+        "n-resize": (lambda p, f: edge_arrow(p, -math.pi / 2), (16, 16), False),
+        "s-resize": (lambda p, f: edge_arrow(p, math.pi / 2), (16, 16), False),
+        "e-resize": (lambda p, f: edge_arrow(p, 0), (16, 16), False),
+        "w-resize": (lambda p, f: edge_arrow(p, math.pi), (16, 16), False),
+        "ne-resize": (lambda p, f: edge_arrow(p, -q), (16, 16), False),
+        "nw-resize": (lambda p, f: edge_arrow(p, -3 * q), (16, 16), False),
+        "se-resize": (lambda p, f: edge_arrow(p, q), (16, 16), False),
+        "sw-resize": (lambda p, f: edge_arrow(p, 3 * q), (16, 16), False),
+        "not-allowed": (lambda p, f: not_allowed(p), (16, 16), False),
+        "no-drop": (lambda p, f: (draw_arrow(p, True), badge(p, p.t["danger"], "no")), (5, 4), False),
+        "copy": (lambda p, f: (draw_arrow(p, True), badge(p, p.t["accent"], "plus")), (5, 4), False),
+        "alias": (lambda p, f: (draw_arrow(p, True), badge(p, p.t["accent"], "link")), (5, 4), False),
+        "context-menu": (lambda p, f: (draw_arrow(p, True), badge(p, p.t["accent"], "menu")), (5, 4), False),
+        "help": (lambda p, f: (draw_arrow(p, True), badge(p, p.t["accent"], "help")), (5, 4), False),
+        "progress": (lambda p, f: (draw_arrow(p, True), spinner(p, BX, BY, 4.4, f, 2.2)), (5, 4), True),
+        "wait": (lambda p, f: spinner(p, 16, 16, 8.6, f, 3.2), (16, 16), True),
+        "zoom-in": (lambda p, f: magnifier(p, "+"), (13, 13), False),
+        "zoom-out": (lambda p, f: magnifier(p, "-"), (13, 13), False),
+        "pencil": (lambda p, f: pencil(p), (4.5, 27.5), False),
+        "X_cursor": (lambda p, f: x_cursor(p), (16, 16), False),
+    }
+    return C
+
+
+# other names toolkits ask for → the cursor that answers them
+ALIASES = {
+    "default": ["left_ptr", "arrow", "top_left_arrow", "dnd-move", "dnd-none", "draft", "center_ptr"],
+    "right_ptr": ["draft_large", "draft_small"],
+    "pointer": ["hand1", "hand2", "pointing_hand", "hand"],
+    "grab": ["openhand", "fleur_open"],
+    "grabbing": ["closedhand", "dnd-no-drop-closed", "dragging"],
+    "text": ["xterm", "ibeam"],
+    "crosshair": ["cross", "tcross", "cross_reverse", "diamond_cross", "target", "color-picker"],
+    "cell": ["plus"],
+    "move": ["fleur", "size_all", "dnd-move-4way"],
+    "all-scroll": [],
+    "ns-resize": ["sb_v_double_arrow", "v_double_arrow", "size_ver", "n-s-resize", "split_v", "double_arrow"],
+    "ew-resize": ["sb_h_double_arrow", "h_double_arrow", "size_hor", "e-w-resize", "split_h"],
+    "nesw-resize": ["fd_double_arrow", "size_bdiag"],
+    "nwse-resize": ["bd_double_arrow", "size_fdiag"],
+    "col-resize": [],
+    "row-resize": [],
+    "n-resize": ["top_side", "up-arrow", "sb_up_arrow"],
+    "s-resize": ["bottom_side", "down-arrow", "sb_down_arrow"],
+    "e-resize": ["right_side", "right-arrow", "sb_right_arrow"],
+    "w-resize": ["left_side", "left-arrow", "sb_left_arrow"],
+    "ne-resize": ["top_right_corner", "ur_angle"],
+    "nw-resize": ["top_left_corner", "ul_angle"],
+    "se-resize": ["bottom_right_corner", "lr_angle"],
+    "sw-resize": ["bottom_left_corner", "ll_angle"],
+    "not-allowed": ["crossed_circle", "forbidden", "circle", "dnd-no-drop"],
+    "no-drop": [],
+    "copy": ["dnd-copy"],
+    "alias": ["link", "dnd-link"],
+    "context-menu": ["dnd-ask"],
+    "help": ["question_arrow", "whats_this", "left_ptr_help"],
+    "progress": ["left_ptr_watch", "half-busy"],
+    "wait": ["watch"],
+    "zoom-in": [],
+    "zoom-out": [],
+    "pencil": ["draft"],
+    "X_cursor": ["pirate", "kill"],
+}
+
+
+def render(t, draw, size, frame) -> Image.Image:
+    s = size / 32
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, size, size)
+    ctx = cairo.Context(surf)
+    ctx.scale(s, s)
+    draw(Pen(ctx, t), frame)
+    surf.flush()
+    im = Image.frombuffer("RGBA", (size, size), bytes(surf.get_data()), "raw", "BGRa", 0, 1)
+    # soft drop shadow under the cursor
+    a = im.getchannel("A")
+    off = max(1, round(size * .035))
+    shadow = Image.new("L", (size, size), 0)
+    shadow.paste(a.point(lambda v: int(v * .42)), (0, off))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(max(.6, size * .035)))
+    base = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    base.putalpha(shadow)
+    return Image.alpha_composite(base, im)
+
+
+def xcursor(images) -> bytes:
+    """images: list of (nominal size, PIL RGBA image, xhot, yhot, delay ms)."""
+    ntoc = len(images)
+    header = struct.pack("<4sIII", b"Xcur", 16, 0x10000, ntoc)
+    pos = 16 + ntoc * 12
+    toc, chunks = b"", b""
+    for nominal, im, xh, yh, delay in images:
+        w, h = im.size
+        r, g, b, a = im.convert("RGBa").split()          # premultiplied
+        px = Image.merge("RGBA", (b, g, r, a)).tobytes()   # ARGB as little-endian 32-bit words
+        chunk = struct.pack("<IIIIIIIII", 36, 0xFFFD0002, nominal, 1, w, h, xh, yh, delay) + bytes(px)
+        toc += struct.pack("<III", 0xFFFD0002, nominal, pos)
+        pos += len(chunk)
+        chunks += chunk
+    return header + toc + chunks
+
+
+def build_theme(key: str, out: Path) -> Path:
+    t = THEMES[key]
+    d = out / key
+    cur = d / "cursors"
+    cur.mkdir(parents=True, exist_ok=True)
+    previews = {}
+    for name, (draw, (hx, hy), animated) in catalogue().items():
+        imgs = []
+        for size in SIZES:
+            s = size / 32
+            for f in (range(FRAMES) if animated else [0]):
+                im = render(t, draw, size, f)
+                imgs.append((size, im, min(size - 1, round(hx * s)), min(size - 1, round(hy * s)), FRAME_MS if animated else 0))
+                if size == 64 and f == 0:
+                    previews[name] = im
+        (cur / name).write_bytes(xcursor(imgs))
+        for alias in ALIASES.get(name, []):
+            link = cur / alias
+            if not link.exists():
+                os.symlink(name, link)
+    (d / "index.theme").write_text(
+        f"[Icon Theme]\nName={t['name']}\nComment={t['comment']}\nInherits=breeze_cursors,Adwaita\n", encoding="utf-8")
+    (d / "cursor.theme").write_text(f"[Icon Theme]\nName={t['name']}\nInherits={key}\n", encoding="utf-8")
+    # preview sheet
+    names = list(previews)
+    cols = 10
+    rows = (len(names) + cols - 1) // cols
+    bg = (0x2B, 0x2D, 0x31) if key == "btogs-frost" else (0xEC, 0xEE, 0xF1)
+    sheet = Image.new("RGB", (cols * 80 + 16, rows * 80 + 16), bg)
+    for i, n in enumerate(names):
+        sheet.paste(previews[n], (16 + (i % cols) * 80, 16 + (i // cols) * 80), previews[n])
+    sheet.save(d / "preview.png")
+    return d
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    out = Path(sys.argv[1])
+    for key in THEMES:
+        d = build_theme(key, out)
+        with tarfile.open(out / f"{key}.tar.gz", "w:gz") as tar:
+            tar.add(d, arcname=key)
+        n = len(list((d / "cursors").iterdir()))
+        print(f"{key}: {n} cursor names → {d}, {out / (key + '.tar.gz')}")
+
+
+if __name__ == "__main__":
+    main()

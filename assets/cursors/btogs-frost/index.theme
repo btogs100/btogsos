@@ -1,0 +1,4 @@
+[Icon Theme]
+Name=btogs Frost
+Comment=btogsOS cursors: white with a cyan accent, rounded
+Inherits=breeze_cursors,Adwaita
