@@ -31,11 +31,15 @@ THEMES = {
     "btogs-ember": dict(
         name="btogs Ember", comment="btogsOS cursors: charcoal with an orange accent",
         body="#1E1F22", line="#F4F4F5", accent="#FF7A1A", danger="#FF5C5C", badge_fg="#FFFFFF",
+        track="#3A3C42", shape="classic"),
+    "btogs-ember-rounded": dict(
+        name="btogs Ember Rounded", comment="btogsOS cursors: charcoal with an orange accent, slim arrow with a short centred tail",
+        body="#1E1F22", line="#F4F4F5", accent="#FF7A1A", danger="#FF5C5C", badge_fg="#FFFFFF",
         track="#3A3C42", shape="stub", ow=1.5),
     "btogs-frost": dict(
-        name="btogs Frost", comment="btogsOS cursors: white with a cyan accent",
+        name="btogs Frost", comment="btogsOS cursors: white with a cyan accent, rounded",
         body="#F7F8FA", line="#1E1F22", accent="#2EC4D6", danger="#E5484D", badge_fg="#FFFFFF",
-        track="#D5D8DE", shape="stub", ow=1.7),
+        track="#D5D8DE", shape="dart"),
     "btogs-mono": dict(
         name="btogs Mono", comment="btogsOS cursors: minimal, with a short rounded tail",
         body="#232428", line="#FFFFFF", accent="#5B5E66", danger="#E5484D", badge_fg="#FFFFFF",
@@ -275,37 +279,36 @@ def four_way(p, dot=False):
     p.fill(lambda c: circle(c, 16, 16, 2.4 if dot else 1.7), p.t["deco"])
 
 
-# ── hands ──
+# ── hands (compact: slim fingers, small palm, thumb tucked in) ──
 def hand_point(p):
     def build(c):
-        capsule(c, 12.5, 4.6, 12.5, 15, 5)
-        rrect(c, 8.2, 12.8, 15.6, 14.6, 4.6)
-        capsule(c, 17.2, 13.2, 17.2, 15.2, 4.4)
-        capsule(c, 21.1, 14.4, 21.1, 16, 4.0)
-        capsule(c, 9.6, 21, 6, 16.3, 4.4)
-    p.shape(build, ow=1.4)
-    p.stroke(lambda c: (c.move_to(15.1, 14.2), c.line_to(15.1, 17), c.move_to(19.2, 15.2), c.line_to(19.2, 17.6)), p.t["line"], .9, .55)
-    p.stroke(lambda c: (c.move_to(11.2, 24.6), c.line_to(20.6, 24.6)), p.t["deco"], 1.4)
+        capsule(c, 12.7, 4.3, 12.7, 14.2, 3.5)              # index finger
+        rrect(c, 10.0, 12.9, 10.6, 11.2, 3.6)               # palm
+        capsule(c, 15.6, 13.6, 15.6, 14.6, 3.0)             # curled fingers
+        capsule(c, 18.5, 14.3, 18.5, 15.3, 2.9)
+        capsule(c, 10.9, 20.0, 8.1, 16.9, 3.1)              # thumb
+    p.shape(build, ow=1.3)
+    p.stroke(lambda c: (c.move_to(12.6, 21.9), c.line_to(18.0, 21.9)), p.t["deco"], 1.3)
 
 
 def hand_open(p):
     def build(c):
-        rrect(c, 8.8, 14, 15, 13.6, 4.8)
-        for x, top in ((11, 6.6), (14.8, 4.6), (18.6, 5.6), (22, 8.4)):
-            capsule(c, x, top, x, 17, 3.6)
-        capsule(c, 10, 21.4, 5.8, 16, 4)
-    p.shape(build, ow=1.4)
-    p.stroke(lambda c: (c.move_to(11.6, 24.8), c.line_to(21, 24.8)), p.t["deco"], 1.4)
+        rrect(c, 10.2, 14.6, 11.6, 10.4, 3.8)               # palm
+        for x, top in ((11.7, 8.2), (14.75, 6.4), (17.8, 7.0), (20.6, 9.4)):
+            capsule(c, x, top, x, 15.2, 2.5)                 # fingers, with clean gaps between
+        capsule(c, 11.0, 20.6, 7.8, 17.0, 3.0)              # thumb
+    p.shape(build, ow=1.3)
+    p.stroke(lambda c: (c.move_to(12.9, 22.4), c.line_to(18.3, 22.4)), p.t["deco"], 1.3)
 
 
 def hand_closed(p):
     def build(c):
-        rrect(c, 8.8, 12.2, 15, 13.8, 4.8)
-        for x in (11.2, 14.8, 18.4, 21.8):
-            capsule(c, x, 11.8, x, 13.6, 3.6)
-        capsule(c, 10, 19.4, 6.6, 16, 4)
-    p.shape(build, ow=1.4)
-    p.stroke(lambda c: (c.move_to(11.6, 23.2), c.line_to(21, 23.2)), p.t["deco"], 1.4)
+        rrect(c, 10.2, 13.2, 11.6, 10.4, 3.8)               # fist
+        for x in (11.7, 14.75, 17.8, 20.6):
+            capsule(c, x, 12.5, x, 13.6, 2.5)                # knuckles
+        capsule(c, 11.0, 19.0, 8.3, 16.6, 3.0)              # thumb
+    p.shape(build, ow=1.3)
+    p.stroke(lambda c: (c.move_to(12.9, 21.0), c.line_to(18.3, 21.0)), p.t["deco"], 1.3)
 
 
 # ── the rest ──
@@ -377,7 +380,7 @@ def catalogue():
     C = {
         "default": (lambda p, f: draw_arrow(p), (5, 4), False),
         "right_ptr": (lambda p, f: draw_mirror_arrow(p), (27, 4), False),
-        "pointer": (lambda p, f: hand_point(p), (12.5, 2.6), False),
+        "pointer": (lambda p, f: hand_point(p), (12.7, 2.7), False),
         "grab": (lambda p, f: hand_open(p), (16, 15), False),
         "grabbing": (lambda p, f: hand_closed(p), (16, 15), False),
         "text": (lambda p, f: ibeam(p), (16, 16), False),

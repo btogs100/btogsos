@@ -1,0 +1,4 @@
+[Icon Theme]
+Name=btogs Ember Rounded
+Comment=btogsOS cursors: charcoal with an orange accent, slim arrow with a short centred tail
+Inherits=breeze_cursors,Adwaita

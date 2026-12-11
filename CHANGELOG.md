@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.32 (Arch edition 0.4.20)
+
+- **Four btogs cursor themes.** btogs Ember (classic arrow) and btogs Frost (rounded dart)
+  are back to their own arrows; btogs Mono keeps the slim arrow with the short centred tail;
+  new **btogs Ember Rounded** pairs Ember's colours with that slim arrow. All four ship with
+  both editions.
+- **Smaller, neater hands** in every theme: about 20 % smaller, slimmer fingers with clean
+  gaps between them, a smaller palm and a tucked-in thumb, without the old crease lines.
+
 ## 0.1.31 (Arch edition 0.4.19)
 
 - **One arrow for all three btogs cursor themes.** btogs Ember and btogs Frost now use the
