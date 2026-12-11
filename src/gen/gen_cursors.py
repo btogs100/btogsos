@@ -128,56 +128,40 @@ def arrow_pts(shape):
     return [(5, 4), (5.4, 23.6), (10.6, 18.9), (20.6, 17.2)]   # dart
 
 
-STUB = dict(edge=17.4, base=17.0, neck=2.45, R=2.45, END=24.4, fillet=1.5)
+STUB = dict(half=21.5, edge=17.8, base=14.4, tail=6.4, hw=1.3, tilt=-10.0, shift=1.5)
 
 
 def stub_arrow(c, k=1.0, mirror=False):
-    """Arrow with a short, rounded tail centred on the arrow's axis (the line that halves the
-    tip's angle); both halves are mirror images. The head's lower edges and the tail's sides
-    bow outward, the corners and the tail end are round, and the tail meets the head through
-    small soft curves instead of sharp notches. Built in axis coordinates (u along, v across)."""
+    """Slim arrow with a short, narrow, round-ended tail, centred on the arrow's axis (the
+    line that halves the tip's angle); both halves are mirror images. Corners are softened
+    by the round outline. Built in axis coordinates (u along the axis, v across it)."""
     P = STUB
-    half = math.radians(24.1)                       # half the tip angle
+    half = math.radians(P["half"])                  # half the tip angle
     a = (math.sin(half), math.cos(half))            # axis direction, pointing down-right
     b = (a[1], -a[0])                               # across the axis, toward the wing
-    def f(u, v):
+    tl = math.radians(P["tilt"])                    # tail angle against the axis (negative: steeper)
+    def f(u, v, tail=False):
+        if tail:   # rotate tail points about the tail's base centre (u0, 0)
+            du = u - P["base"]
+            u, v = P["base"] + du * math.cos(tl) - v * math.sin(tl), du * math.sin(tl) + v * math.cos(tl) + P["shift"]
         x, y = 5 + u * a[0] + v * b[0], 4 + u * a[1] + v * b[1]
         x, y = 5 + (x - 5) * k, 4 + (y - 4) * k
         return (32 - x, y) if mirror else (x, y)
-    def curve(p1, p2, p3):
-        c.curve_to(*f(*p1), *f(*p2), *f(*p3))
-    m = lambda q: (q[0], -q[1])                     # mirror across the axis
-    rc, tip_r = 1.8, 1.1
-    eL = (math.cos(half), -math.sin(half))          # left edge direction
-    C = (P["edge"] * eL[0], P["edge"] * eL[1])      # left corner (the wing is its mirror)
-    W, R, END, fl = P["neck"], P["R"], P["END"], P["fillet"]
-    N = (P["base"] + .9, -W - fl)                   # head's lower edge ends here
-    Fp = (P["base"] + .9 + fl, -W)                  # tail side starts here
-    # direction of the head's lower edge, corner → N
-    d = (N[0] - C[0], N[1] - C[1]); L = math.hypot(*d); d = (d[0] / L, d[1] / L)
-    E = (C[0] + rc * d[0], C[1] + rc * d[1])
-    out = (d[1], -d[0])                             # outward (toward the tail end)
-    if out[0] < 0:
-        out = (-out[0], -out[1])
-    K = .5523 * R
-
-    c.move_to(*f(tip_r * eL[0], tip_r * eL[1]))
-    c.line_to(*f(C[0] - rc * eL[0], C[1] - rc * eL[1]))                       # left edge
-    curve(C, C, E)                                                             # rounded corner
-    curve((E[0] + L / 3 * d[0] + .35 * out[0], E[1] + L / 3 * d[1] + .35 * out[1]),
-          (N[0] - L / 4 * d[0] + .25 * out[0], N[1] - L / 4 * d[1] + .25 * out[1]), N)   # lower edge, bowed
-    curve((N[0] + .55 * d[0], N[1] + .55 * d[1]), (Fp[0] - .9, Fp[1]), Fp)    # soft join into the tail
-    curve((Fp[0] + 1.6, Fp[1] - .25), (END - R - .6, -W - .15), (END - R, -W))   # tail side, bowed
-    curve((END - R + K, -W), (END, -K), (END, 0))                              # round tail end
-    curve((END, K), (END - R + K, W), (END - R, W))
-    curve((END - R - .6, W + .15), (Fp[0] + 1.6, -Fp[1] + .25), m(Fp))
-    curve((Fp[0] - .9, -Fp[1]), (N[0] + .55 * d[0], -(N[1] + .55 * d[1])), m(N))
-    curve((N[0] - L / 4 * d[0] + .25 * out[0], -(N[1] - L / 4 * d[1] + .25 * out[1])),
-          (E[0] + L / 3 * d[0] + .35 * out[0], -(E[1] + L / 3 * d[1] + .35 * out[1])), m(E))
-    curve(m(C), m(C), (C[0] - rc * eL[0], -(C[1] - rc * eL[1])))               # rounded wing
-    c.line_to(*f(tip_r * eL[0], -tip_r * eL[1]))                               # right edge
-    curve((0, 0), (0, 0), (tip_r * eL[0], tip_r * eL[1]))                      # rounded tip
-    c.close_path()
+    eL = (math.cos(half), -math.sin(half))
+    C = (P["edge"] * eL[0], P["edge"] * eL[1])      # left corner; the wing is its mirror
+    hw, u0, u1 = P["hw"], P["base"], P["base"] + P["tail"]
+    c.move_to(*f(0, 0))
+    c.line_to(*f(*C))                                # left edge
+    c.line_to(*f(u0, -hw, True))                     # up into the tail
+    c.line_to(*f(u1 - hw, -hw, True))                # tail, left side
+    steps = 16                                       # round tail end
+    for s_ in range(1, steps):
+        ang = -math.pi / 2 + math.pi * s_ / steps
+        c.line_to(*f(u1 - hw + hw * math.cos(ang), hw * math.sin(ang), True))
+    c.line_to(*f(u1 - hw, hw, True))                 # tail, right side
+    c.line_to(*f(u0, hw, True))
+    c.line_to(*f(C[0], -C[1]))                       # out to the wing
+    c.close_path()                                   # right edge back to the tip
 
 
 def draw_arrow(p, small=False):
@@ -185,7 +169,7 @@ def draw_arrow(p, small=False):
     pts = arrow_pts(t["shape"])
     if small:   # shrink toward the tip, to leave room for a badge
         pts = [(5 + (x - 5) * .86, 4 + (y - 4) * .86) for x, y in pts]
-    ow = {"classic": 1.5, "dart": 1.9, "stub": 1.25}[t["shape"]]
+    ow = {"classic": 1.5, "dart": 1.9, "stub": 1.35}[t["shape"]]
     def build(c):
         if t["shape"] == "stub":
             stub_arrow(c, .86 if small else 1)
@@ -205,7 +189,7 @@ def draw_mirror_arrow(p):
             c.save(); c.translate(32, 0); c.scale(-1, 1); stub_arrow(c); c.restore()
         else:
             poly(c, pts)
-    p.shape(build, ow={"classic": 1.5, "dart": 1.9, "stub": 1.25}[t["shape"]])
+    p.shape(build, ow={"classic": 1.5, "dart": 1.9, "stub": 1.35}[t["shape"]])
     p.stroke(lambda c: (c.move_to(25.4, 7.6), c.line_to(25.4, 17)), t["deco"], 1.5)
 
 

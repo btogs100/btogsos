@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.25 (Arch edition 0.4.13)
+
+- **btogs Mono: slimmer arrow, small tail.** A slim arrowhead with a short, narrow,
+  round-ended tail under the middle of the head, in the spirit of the Capitaine cursors.
+
 ## 0.1.24 (Arch edition 0.4.12)
 
 - **btogs Mono: tail centred.** The short, rounded tail now sits exactly on the arrow's
