@@ -8,6 +8,11 @@ grep -qw btogsos.ci-install /proc/cmdline || exit 0
 say() { echo "BTOGSOS-CI-INSTALL: $*" | sudo tee /dev/ttyS0 >/dev/null; }
 src=/etc/calamares dst=/run/btogsos-ci-calamares
 sudo rm -rf "$dst"; sudo cp -a "$src" "$dst"
+# With -c DIR Calamares takes everything from DIR, including its QML and branding, which live
+# in /usr/share/calamares: link whatever the copy of /etc/calamares lacks.
+for d in /usr/share/calamares/*; do
+  [ -e "$dst/$(basename "$d")" ] || sudo ln -s "$d" "$dst/$(basename "$d")"
+done
 m="$dst/modules"
 sudo python3 - "$m" <<'PY'
 import sys, yaml, pathlib

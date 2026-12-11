@@ -6,7 +6,7 @@ name: Build btogsOS Arch ISO
 on:
   push:
     branches: [main]
-    paths: ["arch/**", "assets/**", "src/gen/**", "src/apps/**", "src/installer/**", "scripts/ci-install-test.sh", "config/keys/**", ".github/workflows/build-arch.yml"]
+    paths: ["arch/**", "assets/**", "src/gen/**", "src/apps/**", "src/installer/**", "scripts/ci-install-test.sh", "scripts/ci-stress-test.sh", "config/keys/**", ".github/workflows/build-arch.yml"]
   workflow_dispatch:
 
 permissions:
@@ -58,6 +58,16 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends ovmf >/dev/null
           rc=0; ./scripts/ci-install-test.sh out-arch/btogsos-arch-x86_64.iso results/install-test arch || rc=$?
           { echo '## Arch install test'; echo '```'; head -n 100 results/install-test/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
+      - name: Stability test (apps x3, memory pressure, 20 min soak on 2 CPUs / 4 GB)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 60
+        run: |
+          [ -f out-arch/btogsos-arch-x86_64.iso ] || { echo "no ISO"; exit 0; }
+          rc=0; ./scripts/ci-stress-test.sh out-arch/btogsos-arch-x86_64.iso results/stress-test arch || rc=$?
+          { echo '## Arch stability test'; echo '```'; head -n 120 results/stress-test/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $rc
 
       - name: Publish as the arch-latest release

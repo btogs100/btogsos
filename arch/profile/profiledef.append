@@ -9,4 +9,6 @@ file_permissions+=(
   ["/usr/local/lib/btogsos/live-setup"]="0:0:755"
   ["/usr/local/lib/btogsos/installed-cleanup"]="0:0:755"
   ["/usr/local/lib/btogsos/ci-report"]="0:0:755"
+  ["/usr/lib/btogsos/btogsos-ci-install"]="0:0:755"
+  ["/usr/lib/btogsos/btogsos-ci-stress"]="0:0:755"
 )

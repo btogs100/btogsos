@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=btogsOS automated stability test
+Exec=/usr/lib/btogsos/btogsos-ci-stress
+NoDisplay=true
+X-KDE-autostart-phase=2
+X-GNOME-Autostart-Delay=8

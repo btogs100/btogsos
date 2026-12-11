@@ -37,6 +37,6 @@ if command -v flatpak >/dev/null && ! flatpak remotes --columns=name 2>/dev/null
   (flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo >>"$log" 2>&1 &)
 fi
 
-if [ -d /run/archiso ] && ! grep -qw btogsos.ci-install /proc/cmdline; then
+if [ -d /run/archiso ] && ! grep -qwE "btogsos.ci-install|btogsos.ci-stress" /proc/cmdline; then
   sleep 3; exec btogsos-welcome
 fi

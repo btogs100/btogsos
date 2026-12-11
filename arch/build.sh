@@ -168,6 +168,8 @@ cp "$ROOT/src/installer/netinstall.conf" "$ROOT/src/installer/btogsapps.conf" "$
 # automated install test (only acts with btogsos.ci-install on the kernel command line)
 install -Dm755 "$ROOT/src/installer/btogsos-ci-install" "$A/usr/lib/btogsos/btogsos-ci-install"
 install -Dm644 "$ROOT/src/installer/btogsos-ci-install.desktop" "$A/etc/xdg/autostart/btogsos-ci-install.desktop"
+install -Dm755 "$ROOT/src/installer/btogsos-ci-stress" "$A/usr/lib/btogsos/btogsos-ci-stress"
+install -Dm644 "$ROOT/src/installer/btogsos-ci-stress.desktop" "$A/etc/xdg/autostart/btogsos-ci-stress.desktop"
 
 # services: SDDM as the display manager, NetworkManager, Bluetooth, the live setup
 mkdir -p "$A/etc/systemd/system/multi-user.target.wants"

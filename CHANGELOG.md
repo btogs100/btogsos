@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.15 (Arch edition 0.4.3)
+
+- **Stability test.** Every build now boots each edition on a 2-core / 4 GB machine, opens
+  the everyday apps three times over, pushes memory past 4 GB, idles for 20 minutes, and
+  reports crashes, programs killed for lack of memory, failed services, and whether the
+  desktop survived.
+- Install test fixes: the KDE edition's test installer couldn't find its interface files, and
+  the Arch edition's test helper wasn't executable, so neither had really installed yet.
+
 ## 0.1.14 (Arch edition 0.4.2)
 
 - **New tray icons.** Custom btogsOS icons for Wi-Fi (signal, secured, off), wired network,

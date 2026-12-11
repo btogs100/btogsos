@@ -90,6 +90,18 @@ jobs:
           { echo '## Install test'; echo '```'; head -n 100 out/install-test/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $rc
 
+      - name: Stability test (apps x3, memory pressure, 20 min soak on 2 CPUs / 4 GB)
+        if: always() && steps.livetest.outcome != 'skipped'
+        continue-on-error: true
+        timeout-minutes: 60
+        run: |
+          cd "$BTOS_DIR"
+          iso=$(ls out/*.iso 2>/dev/null | head -n1) || true
+          [ -n "$iso" ] || { echo "no ISO, skipping"; exit 0; }
+          rc=0; ./scripts/ci-stress-test.sh "$iso" out/stress-test debian || rc=$?
+          { echo '## Stability test'; echo '```'; head -n 120 out/stress-test/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
       - name: Publish the ISO as a GitHub Release
         if: success() && github.ref == 'refs/heads/main'
         env:
@@ -159,7 +171,7 @@ jobs:
         run: |
           cd "$BTOS_DIR"
           mkdir -p "$GITHUB_WORKSPACE/results"
-          cp -r out/live-test out/boot-test out/install-test "$GITHUB_WORKSPACE/results/" 2>/dev/null || true
+          cp -r out/live-test out/boot-test out/install-test out/stress-test "$GITHUB_WORKSPACE/results/" 2>/dev/null || true
           mkdir -p "$GITHUB_WORKSPACE/results/logs"
           sudo cp build/logs/*.log "$GITHUB_WORKSPACE/results/logs/" 2>/dev/null || true
           sudo chown -R "$USER" "$GITHUB_WORKSPACE/results"

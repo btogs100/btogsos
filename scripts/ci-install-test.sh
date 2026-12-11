@@ -110,6 +110,8 @@ fi
 clean() { sed 's/\x1b\[[0-9;]*m//g' "$@"; }
 result() { [[ $1 == yes ]] && echo "PASS" || echo "FAIL"; }
 inst_ok=no
+# "ran to the end" means the install jobs ran, not just that Calamares quit
+grep -aqiE "Starting job|JobQueue|Running job|job.*finished" "$OUT/calamares.log" || finished=no
 [[ $finished == yes ]] && ! grep -aqiE "Installation failed|job failed|Boost.Python error|Error in job" "$OUT/calamares.log" && inst_ok=yes
 {
   echo "btogsOS install test ($ED): 2 CPUs, 4 GB RAM, 32 GB disk, UEFI — $(basename "$ISO")"

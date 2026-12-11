@@ -1,0 +1,89 @@
+#!/bin/sh
+# Automated stability test only (kernel option btogsos.ci-stress; never on a normal boot).
+# On the live desktop of a 2-core / 4 GB machine: opens the everyday apps several times over,
+# pushes memory use past the RAM size (so zram and the out-of-memory handling are exercised),
+# idles for a long soak, and reports to the serial console whether the desktop survived,
+# what crashed, what was killed, what failed, and how much memory was in use at each stage.
+# scripts/ci-stress-test.sh boots the machine and reads the report.
+grep -qw btogsos.ci-stress /proc/cmdline || exit 0
+say() { echo "BTOGSOS-CI-STRESS: $*" | sudo tee /dev/ttyS0 >/dev/null; }
+mem() { say "$1: $(free -m | awk '/^Mem:/{printf "RAM used %s MB, available %s MB", $3, $7} /^Swap:/{printf ", swap/zram used %s MB", $3}'), load $(cut -d' ' -f1-3 /proc/loadavg)"; }
+
+# the desktop's own processes, whichever edition this is
+shell_procs=""
+for p in plasmashell kwin_wayland kwin_x11 budgie-panel budgie-wm labwc budgie-daemon; do
+  pgrep -x "$p" >/dev/null && shell_procs="$shell_procs $p"
+done
+say "started; desktop processes:$shell_procs"
+mem "idle after login"
+
+# 1. everyday apps, three rounds of open → use → close
+apps=""
+for a in dolphin nemo konsole ptyxis kate gnome-text-editor systemsettings budgie-control-center \
+         okular gwenview loupe ark file-roller gnome-calculator btogs-cleaner btogs-blocks; do
+  command -v "$a" >/dev/null && apps="$apps $a"
+done
+browser=""; for b in firefox-esr firefox; do command -v "$b" >/dev/null && { browser=$b; break; }; done
+say "apps:$apps${browser:+ $browser}"
+for round in 1 2 3; do
+  for a in $apps; do "$a" >/dev/null 2>&1 & done
+  [ -n "$browser" ] && "$browser" --new-window "file:///usr/share/doc" >/dev/null 2>&1 &
+  sleep 45
+  mem "round $round, all apps open"
+  for a in $apps $browser; do pkill -x "$(basename "$a")" 2>/dev/null; pkill -f "^/usr/.*/$a( |$)" 2>/dev/null; done
+  pkill -x firefox-esr 2>/dev/null; pkill -x firefox 2>/dev/null; pkill -x "GeckoMain" 2>/dev/null
+  sleep 10
+done
+mem "after closing the apps"
+
+# 2. memory pressure: grab about 4.5 GB in 128 MB steps, hold it, release it
+python3 - <<'PY' 2>&1 | sed 's/^/BTOGSOS-CI-STRESS: /' | sudo tee /dev/ttyS0 >/dev/null
+import time
+blocks = []
+try:
+    for i in range(36):
+        b = bytearray(128 << 20)
+        for j in range(0, len(b), 4096):   # touch every page so it is really used
+            b[j] = (i + j) & 0xff
+        blocks.append(b)
+        time.sleep(0.3)
+    print(f"memory pressure: held {len(blocks) * 128} MB")
+    time.sleep(30)
+except MemoryError:
+    print(f"memory pressure: MemoryError after {len(blocks) * 128} MB")
+PY
+say "memory pressure: finished (rc=$?)"
+sleep 20
+mem "after memory pressure"
+
+# 3. soak: idle with a browser and a file manager open
+[ -n "$browser" ] && "$browser" "file:///usr/share/doc" >/dev/null 2>&1 &
+for a in dolphin nemo; do command -v "$a" >/dev/null && { "$a" >/dev/null 2>&1 & break; }; done
+for m in 5 10 15 20; do sleep 300; mem "soak, $m min"; done
+
+# 4. report
+alive=""; dead=""
+for p in $shell_procs; do
+  if pgrep -x "$p" >/dev/null; then alive="$alive $p"; else dead="$dead $p"; fi
+done
+say "desktop processes still running:${alive:- none}"
+say "desktop processes gone:${dead:- none}"
+{
+  echo "=== STRESS REPORT BEGIN"
+  echo "--- crashes (core dumps)"
+  sudo coredumpctl list --no-pager 2>&1 | tail -n 30
+  echo "--- kernel: out of memory, hangs, oopses"
+  sudo journalctl -k -b --no-pager 2>/dev/null | grep -iE "out of memory|oom-kill|killed process|hung task|blocked for more than|BUG:|Oops|segfault|general protection|i915.*(error|hang)" | tail -n 40
+  echo "--- systemd-oomd kills"
+  sudo journalctl -b -u systemd-oomd --no-pager 2>/dev/null | grep -i "kill" | tail -n 20
+  echo "--- failed services"
+  systemctl --failed --no-legend --no-pager 2>&1
+  systemctl --user --failed --no-legend --no-pager 2>&1
+  echo "--- programs that crashed (journal)"
+  sudo journalctl -b --no-pager 2>/dev/null | grep -iE "dumped core|segmentation fault|SIGSEGV|SIGABRT|terminated by signal" | tail -n 30
+  echo "--- zram"
+  zramctl 2>&1
+  echo "=== STRESS REPORT END"
+} | sudo tee /dev/ttyS0 >/dev/null
+say "done"
+sleep 5; sudo systemctl poweroff

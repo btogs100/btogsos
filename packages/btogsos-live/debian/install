@@ -18,3 +18,5 @@ _src/installer/netinstall.conf etc/calamares/modules
 _src/installer/btogsapps.conf etc/calamares/modules
 _src/installer/btogsos-ci-install usr/lib/btogsos
 _src/installer/btogsos-ci-install.desktop etc/xdg/autostart
+_src/installer/btogsos-ci-stress usr/lib/btogsos
+_src/installer/btogsos-ci-stress.desktop etc/xdg/autostart
