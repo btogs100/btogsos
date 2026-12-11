@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.23 (Arch edition 0.4.11)
+
+- **btogs Mono, reshaped.** The arrow is now a rounded version of the classic tailed arrow:
+  a short, rounded tail whose sides bow outward into the body instead of cutting in, a
+  softly rounded tip and wing, and no accent stripes.
+
 ## 0.1.22 (Arch edition 0.4.10)
 
 - **btogs Mono cursor theme:** a third, minimal set: dark with a thin white edge and a

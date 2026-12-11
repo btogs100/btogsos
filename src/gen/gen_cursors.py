@@ -123,32 +123,28 @@ class Pen:
 def arrow_pts(shape):
     if shape == "classic":
         return [(5, 4), (5, 24.6), (10, 20), (13.3, 27.6), (17, 26.1), (13.8, 18.7), (20.3, 18.7)]
-    if shape == "stub":
-        return [(5, 4), (5, 21.2), (9.4, 17.5), (18.4, 16.4)]
+    if shape == "stub":   # only used for its bounding points; stub_arrow() draws the real shape
+        return [(5, 4), (5, 21.4), (13.8, 28), (20, 17.5)]
     return [(5, 4), (5.4, 23.6), (10.6, 18.9), (20.6, 17.2)]   # dart
 
 
 def stub_arrow(c, k=1.0, mirror=False):
-    """Arrow with a short, rounded tail, as one outline (so no seams)."""
+    """Arrow with a short, rounded tail; every edge bulges outward (a convex outline, no
+    notches where the tail meets the body), drawn as one smooth path."""
     def f(x, y):
         x, y = 5 + (x - 5) * k, 4 + (y - 4) * k
         return (32 - x, y) if mirror else (x, y)
-    B, E, r = (10.6, 16.9), (12.5, 21.3), 1.95
-    dx, dy = E[0] - B[0], E[1] - B[1]
-    L = math.hypot(dx, dy); nx, ny = dy / L, -dx / L          # right-hand normal
-    pts = [(5, 4), (5, 21.4), (B[0] - nx * r, B[1] - ny * r), (E[0] - nx * r, E[1] - ny * r)]
-    c.move_to(*f(*pts[0]))
-    for q in pts[1:]:
-        c.line_to(*f(*q))
-    ex, ey = f(*E)
-    a0, a1 = math.atan2(-ny, -nx), math.atan2(ny, nx)
-    if mirror:
-        a0, a1 = math.pi - a0, math.pi - a1
-        c.arc(ex, ey, r * k, a0, a1)
-    else:
-        c.arc_negative(ex, ey, r * k, a0, a1)
-    c.line_to(*f(B[0] + nx * r, B[1] + ny * r))
-    c.line_to(*f(18.4, 16.4))
+    def curve(*pts):
+        c.curve_to(*f(*pts[0]), *f(*pts[1]), *f(*pts[2]))
+    c.move_to(*f(5, 4.6))
+    c.line_to(*f(5, 21.4))                                   # left edge
+    curve((5, 22.6), (5.5, 23.3), (6.5, 23.9))               # soft corner into the tail
+    curve((8.0, 24.9), (9.4, 26.3), (10.4, 27.3))            # tail's left side, bowing out
+    curve((11.5, 28.4), (13.4, 28.2), (13.8, 26.8))          # short, rounded tail end
+    curve((14.4, 24.3), (16.4, 21.0), (18.6, 19.6))          # tail's right side, bowing out to the wing
+    curve((20.4, 18.5), (20.1, 16.9), (18.7, 16.2))          # rounded wing tip
+    c.line_to(*f(6.6, 3.6))                                  # right edge back to the tip
+    curve((5.8, 3.0), (5, 3.5), (5, 4.6))                    # small rounded tip
     c.close_path()
 
 
