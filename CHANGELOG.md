@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.16 (Arch edition 0.4.4)
+
+- **Installer fix (KDE edition): "Failed to find unsquashfs".** The installer couldn't
+  copy the system to the disk because squashfs-tools was missing from the ISO (Calamares
+  only recommends it, and the KDE edition is built without recommended packages). This made
+  every install fail right after "Install now". Both editions now carry it explicitly.
+- **Arch edition: no idle suspend when plugged in.** It used to go to sleep after 15
+  minutes without input even on AC power; on battery it still suspends when idle.
+- Stability test results: the KDE edition ran apps three times over, over 4 GB of memory
+  pressure and a 20-minute soak on 2 cores / 4 GB with no crashes and the desktop intact.
+
 ## 0.1.15 (Arch edition 0.4.3)
 
 - **Stability test.** Every build now boots each edition on a 2-core / 4 GB machine, opens

@@ -118,6 +118,8 @@ grub
 
 # ── installer ──
 calamares
+rsync
+squashfs-tools
 python-yaml
 kpmcore
 python

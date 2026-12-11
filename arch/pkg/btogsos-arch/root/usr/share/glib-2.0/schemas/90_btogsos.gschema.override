@@ -52,3 +52,8 @@ picture-uri='file:///usr/share/backgrounds/btogsos/ember-dark.png'
 home=['<Super>e']
 terminal=['<Primary><Alt>t', '<Super>t']
 www=['<Super>b']
+
+# Plugged in: never suspend by itself (a long download or a video shouldn't stop because
+# the mouse sat still for 15 minutes). On battery the usual idle suspend stays.
+[org.gnome.settings-daemon.plugins.power]
+sleep-inactive-ac-type='nothing'

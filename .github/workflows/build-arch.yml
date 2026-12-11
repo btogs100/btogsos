@@ -56,6 +56,9 @@ jobs:
         run: |
           [ -f out-arch/btogsos-arch-x86_64.iso ] || { echo "no ISO"; exit 0; }
           sudo apt-get install -y -qq --no-install-recommends ovmf >/dev/null
+          # the build container and its cache are done with: free that space for the 32 GB virtual disk
+          sudo docker system prune -af >/dev/null 2>&1 || true
+          df -h / /tmp
           rc=0; ./scripts/ci-install-test.sh out-arch/btogsos-arch-x86_64.iso results/install-test arch || rc=$?
           { echo '## Arch install test'; echo '```'; head -n 100 results/install-test/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $rc

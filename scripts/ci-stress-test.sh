@@ -88,15 +88,18 @@ result() { [[ $1 == yes ]] && echo "PASS" || echo "FAIL"; }
 lines() { clean "$log" | grep -a "BTOGSOS-CI-STRESS: $1" | sed 's/.*BTOGSOS-CI-STRESS: //' || true; }
 report=$(clean "$log" | sed -n '/=== STRESS REPORT BEGIN/,/=== STRESS REPORT END/p' || true)
 survived=no; [[ $done_ == yes ]] && lines "desktop processes gone" | grep -q ": none" && survived=yes
-nocrash=no; [[ $done_ == yes ]] && ! sed -n '/--- crashes/,/--- kernel/p' <<<"$report" | grep -qE "^[A-Z][a-z]{2} [0-9]{4}-" && nocrash=yes
-nooom=no; [[ $done_ == yes ]] && ! sed -n '/--- kernel/,/--- failed/p' <<<"$report" | grep -qiE "oom-kill|killed process|kill" && nooom=yes
+section() { sed -n "/^--- $1/,/^---\|^===/p" <<<"$report" | sed '1d;/^---\|^===/d'; }
+nocrash=no; [[ $done_ == yes ]] && ! section "crashes" | grep -qE "^[A-Z][a-z]{2} [0-9]{4}-" \
+  && [[ -z $(section "programs that crashed") ]] && nocrash=yes
+nooom=no; [[ $done_ == yes ]] && ! section "kernel" | grep -qiE "oom-kill|killed process|out of memory" \
+  && [[ -z $(section "systemd-oomd") ]] && nooom=yes
 {
   echo "btogsOS stability test ($ED): 2 CPUs, 4 GB RAM, UEFI — $(basename "$ISO")"
   echo
   echo "  $(result $started)  desktop started"
   echo "  $(result $done_)  test ran to the end (apps x3, memory pressure, 20 min soak)"
   echo "  $(result $survived)  desktop survived everything"
-  echo "  $(result $nocrash)  no crashes (core dumps)"
+  echo "  $(result $nocrash)  no crashes"
   echo "  $(result $nooom)  nothing killed for lack of memory"
   echo
   echo "== Steps"

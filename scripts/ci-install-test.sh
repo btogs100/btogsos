@@ -71,6 +71,7 @@ wait_for() {   # wait_for FILE PATTERN SECONDS
 
 # ── 1. install ──
 log1=$OUT/install-serial.log
+echo "Free space for the virtual disk: $(df -h --output=avail "$work" | tail -n1)" | tee "$OUT/progress.txt"
 echo "Install: booting the live system (KVM: $([[ -w /dev/kvm ]] && echo yes || echo no))"
 qemu-system-x86_64 "${machine[@]}" -kernel "$work/vmlinuz" -initrd "$work/initrd" -append "$append" \
   -drive "file=$ISO,media=cdrom,readonly=on" -serial "file:$log1" -monitor "unix:$work/mon,server,nowait" 2>"$OUT/qemu-install.err" &
@@ -86,7 +87,10 @@ if wait_for "$log1" "BTOGSOS-CI-INSTALL: calamares starting" 600; then
   key alt-i; sleep 10; shot install-11-installing  # "Install now" in the confirmation
   t=0
   while ((t < 2700)) && kill -0 "$q" 2>/dev/null && ! grep -aq "BTOGSOS-CI-INSTALL: calamares exited" "$log1"; do
-    sleep 60; t=$((t + 60)); shot "install-progress-$(printf %04d $t)s"; key alt-d   # "Done" once finished
+    sleep 60; t=$((t + 60)); shot "install-progress-$(printf %04d $t)s"
+    echo "  ${t}s: $(df -h --output=avail "$work" | tail -n1) free for the virtual disk" >>"$OUT/progress.txt"
+    if ((t % 300 == 0)); then key ret; sleep 2; fi   # dismiss an error dialog, if there is one
+    key alt-d   # "Done" once finished
   done
   grep -aq "BTOGSOS-CI-INSTALL: calamares exited" "$log1" && finished=yes
   wait_for "$log1" "BTOGSOS-CI-INSTALL: done" 120 || true
@@ -121,6 +125,9 @@ grep -aqiE "Starting job|JobQueue|Running job|job.*finished" "$OUT/calamares.log
   echo "  $(result $inst_ok)  no installer errors"
   echo "  $(result $booted)  installed system booted on its own (UEFI)"
   echo "  $(result $desktop)  installed system reached the desktop"
+  echo
+  echo "== Free space during the install"
+  cat "$OUT/progress.txt" 2>/dev/null | tail -n 8
   echo
   echo "== Installer errors and warnings"
   grep -aiE "ERROR|WARNING|failed|Traceback|exit code" "$OUT/calamares.log" | grep -viE "QQmlApplicationEngine|qrc:|propagateSize|font|Qt\.|libpng" | head -80 || true

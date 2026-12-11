@@ -15,6 +15,7 @@ for p in plasmashell kwin_wayland kwin_x11 budgie-panel budgie-wm labwc budgie-d
   pgrep -x "$p" >/dev/null && shell_procs="$shell_procs $p"
 done
 say "started; desktop processes:$shell_procs"
+command -v gsettings >/dev/null && say "idle suspend on AC: $(gsettings get org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 2>/dev/null || echo n/a)"
 mem "idle after login"
 
 # 1. everyday apps, three rounds of open → use → close
@@ -71,7 +72,7 @@ say "desktop processes gone:${dead:- none}"
 {
   echo "=== STRESS REPORT BEGIN"
   echo "--- crashes (core dumps)"
-  sudo coredumpctl list --no-pager 2>&1 | tail -n 30
+  command -v coredumpctl >/dev/null && sudo coredumpctl list --no-pager 2>/dev/null | tail -n 30
   echo "--- kernel: out of memory, hangs, oopses"
   sudo journalctl -k -b --no-pager 2>/dev/null | grep -iE "out of memory|oom-kill|killed process|hung task|blocked for more than|BUG:|Oops|segfault|general protection|i915.*(error|hang)" | tail -n 40
   echo "--- systemd-oomd kills"
@@ -80,9 +81,9 @@ say "desktop processes gone:${dead:- none}"
   systemctl --failed --no-legend --no-pager 2>&1
   systemctl --user --failed --no-legend --no-pager 2>&1
   echo "--- programs that crashed (journal)"
-  sudo journalctl -b --no-pager 2>/dev/null | grep -iE "dumped core|segmentation fault|SIGSEGV|SIGABRT|terminated by signal" | tail -n 30
+  sudo journalctl -b --no-pager 2>/dev/null | grep -iE "dumped core|segmentation fault|SIGSEGV|SIGABRT|terminated by signal (SEGV|ABRT|BUS|ILL)" | tail -n 30
   echo "--- zram"
-  zramctl 2>&1
+  for z in /sys/block/zram*; do [ -e "$z/disksize" ] && echo "$(basename "$z"): size $(($(cat "$z/disksize") >> 20)) MB, algorithm $(cat "$z/comp_algorithm"), stats $(cat "$z/mm_stat")"; done
   echo "=== STRESS REPORT END"
 } | sudo tee /dev/ttyS0 >/dev/null
 say "done"
