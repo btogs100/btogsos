@@ -13,6 +13,9 @@ sudo rm -rf "$dst"; sudo cp -a "$src" "$dst"
 for d in /usr/share/calamares/*; do
   [ -e "$dst/$(basename "$d")" ] || sudo ln -s "$d" "$dst/$(basename "$d")"
 done
+for f in /usr/share/calamares/modules/*.conf; do
+  [ -e "$f" ] && [ ! -e "$dst/modules/$(basename "$f")" ] && sudo cp "$f" "$dst/modules/"
+done
 m="$dst/modules"
 sudo python3 - "$m" <<'PY'
 import sys, yaml, pathlib
@@ -44,5 +47,19 @@ rc=$?
 say "calamares exited rc=$rc"
 log=$(sudo sh -c 'ls -1t /root/.cache/calamares/session.log /root/.cache/Calamares/session.log /root/.cache/calamares*/session.log 2>/dev/null | head -n1')
 { echo "=== CALAMARES SESSION LOG BEGIN"; [ -n "$log" ] && sudo cat "$log" | tail -n 400; echo "=== CALAMARES STDOUT"; sudo tail -n 80 /run/btogsos-ci-calamares.out; echo "=== CALAMARES SESSION LOG END"; } | sudo tee /dev/ttyS0 >/dev/null
+# Make the installed system talk on the serial console, so the test can follow its boot:
+# add console=ttyS0 to every kernel line of its grub.cfg, and log what was installed.
+t=/run/btogsos-ci-target; sudo mkdir -p "$t"
+for part in $(lsblk -lnpo NAME,TYPE | awk '$2=="part"{print $1}'); do
+  sudo mount "$part" "$t" 2>/dev/null || continue
+  for cfg in "$t/boot/grub/grub.cfg" "$t/grub/grub.cfg" "$t/EFI/btogsos/grub.cfg"; do
+    [ -f "$cfg" ] || continue
+    say "found ${cfg#"$t"} on $part"
+    sudo sed -i -E '/^\s*linux(efi)?\s/ s/$/ console=tty0 console=ttyS0,115200 systemd.show_status=1/' "$cfg"
+    grep -E '^\s*(linux|search|configfile)' "$cfg" | head -n 6 | while IFS= read -r l; do say "  $l"; done
+  done
+  [ -d "$t/EFI" ] && find "$t/EFI" -type f | while IFS= read -r f; do say "  ESP: ${f#"$t"}"; done
+  sudo umount "$t"
+done
 say "done"
 sleep 5; sudo systemctl poweroff

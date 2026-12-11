@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.17 (Arch edition 0.4.5)
+
+- **Installer fix (Arch edition):** the installer now ships its own mount settings, so
+  /proc, /sys and /dev are always available inside the new system (the boot image step
+  failed with "/proc must be mounted!" without them). File systems are mounted with
+  noatime, like the KDE edition, for fewer eMMC writes.
+- Install test now follows the installed system's own boot on the serial console.
+
 ## 0.1.16 (Arch edition 0.4.4)
 
 - **Installer fix (KDE edition): "Failed to find unsquashfs".** The installer couldn't
