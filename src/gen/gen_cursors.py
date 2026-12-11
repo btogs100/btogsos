@@ -128,7 +128,7 @@ def arrow_pts(shape):
     return [(5, 4), (5.4, 23.6), (10.6, 18.9), (20.6, 17.2)]   # dart
 
 
-STUB = dict(half=21.5, edge=17.8, base=15.4, tail=5.6, hw=1.3, tilt=0.0, shift=0.0, bow=0.9, join=1.0)   # tail exactly on the axis; bottom edges bow outward
+STUB = dict(half=21.5, edge=17.8, base=15.0, tail=7.8, hw=1.3, tilt=0.0, shift=0.0, bow=1.1, join=1.0, meet=3.6)   # tail exactly on the axis; both bottom edges bow outward
 
 
 def stub_arrow(c, k=1.0, mirror=False):
@@ -154,7 +154,7 @@ def stub_arrow(c, k=1.0, mirror=False):
     def curve(p1, p2, p3, tail=False):
         c.curve_to(*f(*p1, tail), *f(*p2, tail), *f(*p3, tail))
     bow, jn = P["bow"], P["join"]
-    T = (u0, -hw)                                   # where the bottom edge meets the tail
+    T = (u1 - hw - P["meet"], -hw) if bow > 0 else (u0, -hw)   # where the bottom edge meets the tail
     c.move_to(*f(0, 0))
     c.line_to(*f(*C))                                # left edge
     if bow > 0:   # bottom edge bows outward (convex), then a small soft join into the tail
@@ -168,14 +168,16 @@ def stub_arrow(c, k=1.0, mirror=False):
         curve(B1, B2, T)
     else:
         c.line_to(*f(u0, -hw, True))                 # up into the tail
-    c.line_to(*f(u1 - hw, -hw, True))                # tail, left side
+    if (u1 - hw) > T[0] + 1e-6:
+        c.line_to(*f(u1 - hw, -hw, True))            # tail, left side
     steps = 16                                       # round tail end
     for s_ in range(1, steps):
         ang = -math.pi / 2 + math.pi * s_ / steps
         c.line_to(*f(u1 - hw + hw * math.cos(ang), hw * math.sin(ang), True))
     c.line_to(*f(u1 - hw, hw, True))                 # tail, right side
     if bow > 0:
-        curve(m(B2), m(B1), m(C))
+        c.line_to(*f(*m(T)))                         # up to where the right bottom edge meets it
+        curve(m(B2), m(B1), m(C))                    # the exact mirror of the left bottom edge
     else:
         c.line_to(*f(u0, hw, True))
         c.line_to(*f(C[0], -C[1]))                   # out to the wing

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.28 (Arch edition 0.4.16)
+
+- **btogs Mono: both sides convex.** Fixed the arrow's left bottom edge, which still cut in
+  while the right one curved out: both now curve outward and meet the small centred tail
+  the same way, as exact mirror images.
+
 ## 0.1.27 (Arch edition 0.4.15)
 
 - **btogs Mono: convex bottom.** The arrowhead's bottom edges, either side of the small
