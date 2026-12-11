@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.38 (Arch edition 0.4.26)
+
+- **Hands drawn as vector outlines.** Each hand is now a single continuous outline of
+  smooth curves instead of overlapping shapes, for clean edges at every size.
+
 ## 0.1.37 (Arch edition 0.4.25)
 
 - **Hands: shorter fingers, rounder shapes.** Fingers about 20 % shorter with their tips on

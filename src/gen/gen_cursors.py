@@ -331,40 +331,62 @@ def bent(c, pts, w1, w2, n=14):
         circle(c, x, y, (w1 + (w2 - w1) * t) / 2)
 
 
+# Each hand is a single continuous outline of Bézier curves (no stacked primitives).
+def _path(c, d):
+    """Tiny path language: ("M", x, y), ("L", x, y), ("C", x1, y1, x2, y2, x, y), ("Z",)."""
+    c.new_sub_path()
+    for op, *v in d:
+        {"M": c.move_to, "L": c.line_to, "C": c.curve_to, "Z": lambda: c.close_path()}[op](*v)
+
+
+HAND_POINT = [
+    ("M", 13.6, 25.4), ("C", 11.9, 25.4, 10.8, 24.3, 10.8, 22.7),
+    ("C", 9.6, 21.7, 8.0, 20.0, 6.9, 18.6), ("C", 6.1, 17.6, 7.0, 16.5, 8.0, 17.3),   # thumb
+    ("C", 9.2, 18.2, 10.4, 19.3, 11.0, 19.8),
+    ("L", 11.2, 7.6), ("C", 11.2, 6.0, 13.5, 6.0, 13.5, 7.6),                          # index finger
+    ("L", 13.5, 14.4), ("C", 13.5, 12.9, 15.7, 12.9, 15.7, 14.4),                      # curled fingers
+    ("C", 15.7, 13.3, 17.9, 13.4, 17.9, 14.8), ("C", 17.9, 13.9, 20.1, 14.1, 20.1, 15.6),
+    ("L", 20.2, 21.8), ("C", 20.2, 24.2, 19.0, 25.4, 17.2, 25.4), ("Z",),
+]
+HAND_OPEN = [
+    ("M", 13.4, 25.6), ("C", 11.8, 25.6, 10.9, 24.4, 10.8, 22.9),
+    ("C", 9.6, 21.9, 8.0, 20.2, 6.9, 18.9), ("C", 6.1, 17.9, 7.0, 16.8, 8.0, 17.5),   # thumb
+    ("C", 9.2, 18.4, 10.3, 19.4, 11.0, 19.9),
+    ("L", 11.2, 11.2), ("C", 11.2, 9.7, 13.3, 9.6, 13.3, 11.1),                        # index
+    ("L", 13.5, 15.0), ("C", 13.5, 15.6, 13.9, 15.6, 13.95, 15.0),
+    ("L", 14.0, 9.6), ("C", 14.0, 8.0, 16.1, 8.0, 16.1, 9.6),                          # middle
+    ("L", 16.1, 15.0), ("C", 16.1, 15.6, 16.5, 15.6, 16.55, 15.0),
+    ("L", 16.7, 10.1), ("C", 16.8, 8.6, 18.9, 8.7, 18.8, 10.2),                        # ring
+    ("L", 18.6, 15.2), ("C", 18.6, 15.8, 19.0, 15.8, 19.05, 15.3),
+    ("L", 19.4, 12.2), ("C", 19.6, 10.8, 21.6, 11.0, 21.4, 12.4),                      # little
+    ("L", 21.5, 21.9), ("C", 21.5, 24.3, 20.3, 25.6, 18.4, 25.6), ("Z",),
+]
+HAND_CLOSED = [
+    ("M", 13.6, 24.6), ("C", 11.9, 24.6, 10.8, 23.4, 10.8, 21.8),
+    ("C", 9.9, 21.0, 8.9, 19.8, 8.6, 18.6), ("C", 8.3, 17.3, 9.7, 16.9, 10.3, 17.8),  # thumb, curled
+    ("C", 10.6, 18.2, 10.8, 18.6, 11.0, 18.7),
+    ("L", 11.0, 14.4), ("C", 11.0, 12.6, 13.6, 12.4, 13.7, 14.0),                      # knuckles
+    ("C", 13.8, 12.2, 16.4, 12.0, 16.4, 13.8), ("C", 16.5, 12.2, 19.1, 12.4, 19.1, 14.0),
+    ("C", 19.2, 12.8, 21.6, 13.0, 21.6, 14.8),
+    ("L", 21.6, 21.2), ("C", 21.6, 23.4, 20.4, 24.6, 18.4, 24.6), ("Z",),
+]
+
+
 def hand_point(p):
-    def build(c):
-        taper(c, 12.5, 15.6, 12.5, 5.6, 3.0, 2.7)                 # index finger (shorter)
-        for x, top in ((15.2, 13.0), (17.6, 13.5), (19.8, 14.4)):
-            capsule(c, x, top, x, 17.0, 2.55)                      # curled fingers
-        rrect(c, 10.9, 14.8, 10.4, 9.8, 4.2)                       # rounder palm
-        bent(c, ((13.8, 22.2), (9.0, 21.6), (6.6, 17.2)), 3.8, 2.6)  # thumb curving out
-    p.shape(build, ow=1.05)
-    creases(p, [((16.4, 13.9), (16.4, 15.6)), ((18.7, 14.4), (18.7, 16.0))], w=.5)
-    p.stroke(lambda c: (c.move_to(14.0, 21.8), c.line_to(19.2, 21.8)), p.t["deco"], 1.1)
+    p.shape(lambda c: _path(c, HAND_POINT), ow=1.05)
+    creases(p, [((15.7, 14.4), (15.7, 15.9)), ((17.9, 14.8), (17.9, 16.2))], w=.55)
+    p.stroke(lambda c: (c.move_to(13.8, 22.2), c.line_to(18.6, 22.2)), p.t["deco"], 1.1)
 
 
 def hand_open(p):
-    def build(c):
-        # fingertips on an arc: the middle two longest, each finger leaning a little outward
-        for ang, x, top in ((-11, 12.4, 9.6), (-3.5, 15.0, 8.2), (3.5, 17.7, 8.7), (11, 20.2, 10.6)):
-            t = math.radians(ang)
-            bx, by = x, 17.2
-            taper(c, bx, by, bx + (by - top) * math.sin(t), by - (by - top) * math.cos(t), 2.55, 2.35)
-        rrect(c, 11.0, 15.4, 10.6, 10.0, 4.4)                      # rounder palm
-        bent(c, ((14.0, 22.8), (9.2, 22.6), (6.8, 17.8)), 3.7, 2.5)  # thumb curving out
-    p.shape(build, ow=1.05)
-    p.stroke(lambda c: (c.move_to(14.0, 22.4), c.line_to(19.4, 22.4)), p.t["deco"], 1.1)
+    p.shape(lambda c: _path(c, HAND_OPEN), ow=1.05)
+    p.stroke(lambda c: (c.move_to(13.6, 22.6), c.line_to(19.0, 22.6)), p.t["deco"], 1.1)
 
 
 def hand_closed(p):
-    def build(c):
-        for x, top in ((12.5, 13.0), (15.1, 12.4), (17.7, 12.6), (20.2, 13.4)):
-            capsule(c, x, top, x, 15.4, 2.55)                      # knuckles on an arc
-        rrect(c, 11.0, 13.8, 10.6, 10.4, 4.2)                      # rounder fist
-        bent(c, ((13.0, 20.6), (9.8, 20.4), (8.8, 17.6)), 3.4, 2.6)  # thumb curling in
-    p.shape(build, ow=1.05)
-    creases(p, [((13.8, 13.2), (13.8, 14.9)), ((16.4, 12.9), (16.4, 14.9)), ((18.95, 13.2), (18.95, 14.9))], w=.5)
-    p.stroke(lambda c: (c.move_to(13.6, 21.6), c.line_to(19.2, 21.6)), p.t["deco"], 1.1)
+    p.shape(lambda c: _path(c, HAND_CLOSED), ow=1.05)
+    creases(p, [((13.7, 14.0), (13.7, 15.6)), ((16.4, 13.8), (16.4, 15.6)), ((19.1, 14.0), (19.1, 15.6))], w=.55)
+    p.stroke(lambda c: (c.move_to(13.6, 21.6), c.line_to(19.0, 21.6)), p.t["deco"], 1.1)
 
 
 # ── the rest ──
@@ -436,7 +458,7 @@ def catalogue():
     C = {
         "default": (lambda p, f: draw_arrow(p), (5, 4), False),
         "right_ptr": (lambda p, f: draw_mirror_arrow(p), (27, 4), False),
-        "pointer": (lambda p, f: hand_point(p), (12.5, 4.4), False),
+        "pointer": (lambda p, f: hand_point(p), (12.35, 6.2), False),
         "grab": (lambda p, f: hand_open(p), (16, 15), False),
         "grabbing": (lambda p, f: hand_closed(p), (16, 15), False),
         "text": (lambda p, f: ibeam(p), (16, 16), False),
