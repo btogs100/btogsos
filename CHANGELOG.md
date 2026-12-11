@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.33 (Arch edition 0.4.21)
+
+- **Better hands in all four cursor themes.** Each hand is now one connected shape: the
+  fingers overlap the palm and each other instead of floating apart, with fine lines in the
+  outline colour between them, a smoother palm that narrows slightly at the wrist, and a
+  tucked thumb.
+
 ## 0.1.32 (Arch edition 0.4.20)
 
 - **Four btogs cursor themes.** btogs Ember (classic arrow) and btogs Frost (rounded dart)

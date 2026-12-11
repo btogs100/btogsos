@@ -279,36 +279,59 @@ def four_way(p, dot=False):
     p.fill(lambda c: circle(c, 16, 16, 2.4 if dot else 1.7), p.t["deco"])
 
 
-# ── hands (compact: slim fingers, small palm, thumb tucked in) ──
+# ── hands: one connected shape (fingers overlap the palm and each other), with short
+# separation lines in the outline colour marking the fingers ──
+def palm_path(c, x0, y0, x1, y1, r_top=2.6, r_bot=4.2, taper=0.9):
+    """Palm: rounded top corners, fuller rounded bottom, slightly narrower at the wrist."""
+    c.new_sub_path()
+    c.move_to(x0 + r_top, y0)
+    c.line_to(x1 - r_top, y0)
+    c.curve_to(x1, y0, x1, y0, x1, y0 + r_top)
+    c.line_to(x1, y1 - r_bot)
+    c.curve_to(x1, y1 - r_bot * .35, x1 - taper - r_bot * .45, y1, x1 - taper - r_bot, y1)
+    c.line_to(x0 + taper + r_bot, y1)
+    c.curve_to(x0 + taper + r_bot * .45, y1, x0, y1 - r_bot * .35, x0, y1 - r_bot)
+    c.line_to(x0, y0 + r_top)
+    c.curve_to(x0, y0, x0, y0, x0 + r_top, y0)
+    c.close_path()
+
+
+def creases(p, segs, w=0.6):
+    p.stroke(lambda c: [(c.move_to(*a), c.line_to(*b)) for a, b in segs], p.t["line"], w)
+
+
 def hand_point(p):
     def build(c):
-        capsule(c, 12.7, 4.3, 12.7, 14.2, 3.5)              # index finger
-        rrect(c, 10.0, 12.9, 10.6, 11.2, 3.6)               # palm
-        capsule(c, 15.6, 13.6, 15.6, 14.6, 3.0)             # curled fingers
-        capsule(c, 18.5, 14.3, 18.5, 15.3, 2.9)
-        capsule(c, 10.9, 20.0, 8.1, 16.9, 3.1)              # thumb
-    p.shape(build, ow=1.3)
-    p.stroke(lambda c: (c.move_to(12.6, 21.9), c.line_to(18.0, 21.9)), p.t["deco"], 1.3)
+        capsule(c, 12.6, 4.4, 12.6, 15.5, 3.3)                  # index finger
+        for x, top in ((15.5, 13.0), (18.2, 13.8), (20.6, 15.0)):
+            capsule(c, x, top, x, 17.0, 3.0)                    # curled fingers
+        palm_path(c, 10.9, 14.2, 22.1, 25.2)
+        capsule(c, 11.6, 21.0, 8.6, 17.4, 3.0)                  # thumb
+    p.shape(build, ow=1.25)
+    creases(p, [((16.85, 14.4), (16.85, 16.2)), ((19.4, 15.4), (19.4, 16.9))])
+    p.stroke(lambda c: (c.move_to(13.6, 22.4), c.line_to(19.4, 22.4)), p.t["deco"], 1.2)
 
 
 def hand_open(p):
     def build(c):
-        rrect(c, 10.2, 14.6, 11.6, 10.4, 3.8)               # palm
-        for x, top in ((11.7, 8.2), (14.75, 6.4), (17.8, 7.0), (20.6, 9.4)):
-            capsule(c, x, top, x, 15.2, 2.5)                 # fingers, with clean gaps between
-        capsule(c, 11.0, 20.6, 7.8, 17.0, 3.0)              # thumb
-    p.shape(build, ow=1.3)
-    p.stroke(lambda c: (c.move_to(12.9, 22.4), c.line_to(18.3, 22.4)), p.t["deco"], 1.3)
+        for x, top in ((12.0, 8.4), (14.85, 6.6), (17.7, 7.2), (20.4, 9.4)):
+            capsule(c, x, top, x, 17.0, 2.95)                   # fingers, overlapping
+        palm_path(c, 10.5, 14.6, 21.9, 25.4)
+        capsule(c, 11.2, 21.2, 7.9, 17.0, 3.0)                  # thumb
+    p.shape(build, ow=1.25)
+    creases(p, [((13.42, 10.0), (13.42, 15.0)), ((16.27, 9.4), (16.27, 15.0)), ((19.05, 10.8), (19.05, 15.0))])
+    p.stroke(lambda c: (c.move_to(13.4, 22.6), c.line_to(19.0, 22.6)), p.t["deco"], 1.2)
 
 
 def hand_closed(p):
     def build(c):
-        rrect(c, 10.2, 13.2, 11.6, 10.4, 3.8)               # fist
-        for x in (11.7, 14.75, 17.8, 20.6):
-            capsule(c, x, 12.5, x, 13.6, 2.5)                # knuckles
-        capsule(c, 11.0, 19.0, 8.3, 16.6, 3.0)              # thumb
-    p.shape(build, ow=1.3)
-    p.stroke(lambda c: (c.move_to(12.9, 21.0), c.line_to(18.3, 21.0)), p.t["deco"], 1.3)
+        for x in (12.0, 14.85, 17.7, 20.4):
+            capsule(c, x, 13.0, x, 15.4, 2.95)                  # knuckles
+        palm_path(c, 10.5, 13.6, 21.9, 24.4)
+        capsule(c, 11.2, 20.0, 8.2, 16.8, 3.0)                  # thumb
+    p.shape(build, ow=1.25)
+    creases(p, [((13.42, 12.8), (13.42, 14.4)), ((16.27, 12.8), (16.27, 14.4)), ((19.05, 12.8), (19.05, 14.4))])
+    p.stroke(lambda c: (c.move_to(13.4, 21.6), c.line_to(19.0, 21.6)), p.t["deco"], 1.2)
 
 
 # ── the rest ──
