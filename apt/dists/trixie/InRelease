@@ -5,26 +5,26 @@ Origin: btogsOS
 Label: btogsOS
 Suite: trixie
 Codename: trixie
-Date: Fri, 11 Dec 2026 04:57:50 UTC
+Date: Fri, 11 Dec 2026 06:53:48 UTC
 Architectures: amd64
 Components: main
 Description: btogsOS packages for Debian trixie
 MD5Sum:
- 2df5db2a473e8537093b36d2288f336e 13823 main/binary-amd64/Packages
- 771788338fc7a1cecc562aa2515b8b23 5483 main/binary-amd64/Packages.gz
+ bfc0edaea5b6a1929776cc73ebc90364 13823 main/binary-amd64/Packages
+ 1ea299a3f9b8d06b8e23f510356920c1 5487 main/binary-amd64/Packages.gz
  b317e6e7c7b6196422471c7f3ef0e3b0 131 main/binary-amd64/Release
 SHA1:
- 673aa94bf5ba386e2f79fbb1ce9e9c094064a843 13823 main/binary-amd64/Packages
- c4d1dd03b8a0129158937e1033c89177c2eb3d1c 5483 main/binary-amd64/Packages.gz
+ 1f6da3cc5c1ee6baf35c04478a6819a96a32b3dd 13823 main/binary-amd64/Packages
+ 55dd9c18cae56900acad78d57c61eac2a3fd675b 5487 main/binary-amd64/Packages.gz
  58f836c4f7113213f324ba52d6760469f2d3ab4b 131 main/binary-amd64/Release
 SHA256:
- 08a48bdb168e78b02eb71b69aa6c893feb07b2b1eb0c56360d9ff8bc0f740f12 13823 main/binary-amd64/Packages
- 7d0b9998c2473738d2988809949308a354a7d3b3cafee3368edd7751d58358b9 5483 main/binary-amd64/Packages.gz
+ 87872f3edc578a554b16bcca352f6d19fdc92605c9433933b6d1299396f507a3 13823 main/binary-amd64/Packages
+ 366e74f1d94d481a313bfa9d9f9b3c3baf44652231f9233b1fd2372673b62dcb 5487 main/binary-amd64/Packages.gz
  b65500a5fcda117f77661a7812c929c2d3545ea2201d5f24eb1d7a22ec214b9c 131 main/binary-amd64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQTg/NicsUiDdDTSNzC4WSCEwpTHawUCaxuCzgAKCRC4WSCEwpTH
-a/VsAPwOrAUSLAxRUxhC9Hn4suoWgPjYpUJ2cHS7DUNwh9sYeQEA4/e9NBDoY8VK
-Z1bmOEaDWfEyLCrG3gkiJNSH4MY9OQg=
-=wJR8
+iHUEARYKAB0WIQTg/NicsUiDdDTSNzC4WSCEwpTHawUCaxud/AAKCRC4WSCEwpTH
+aziAAPoDtdi1+O0M/JR1e/+j8KpK3rKUombZf2z8C8E0WR7XUgEA2CxnEaNtgEy+
+zYHHEPyAfGQtvx8CGxdd/b5pwodQugE=
+=buLa
 -----END PGP SIGNATURE-----
