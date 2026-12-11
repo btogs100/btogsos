@@ -102,7 +102,7 @@ jobs:
           { echo '## Stability test'; echo '```'; head -n 120 out/stress-test/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $rc
 
-      - name: btogs Papers test (Aurora + thunderstorm: CPU, frame rate, RAM, stability)
+      - name: btogs Papers test (Aurora + thunderstorm; CPU, frame rate, RAM, stability)
         if: always() && steps.livetest.outcome != 'skipped'
         continue-on-error: true
         timeout-minutes: 70

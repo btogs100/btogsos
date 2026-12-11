@@ -73,7 +73,7 @@ jobs:
           { echo '## Arch stability test'; echo '```'; head -n 120 results/stress-test/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $rc
 
-      - name: btogs Papers test (Aurora + thunderstorm: CPU, frame rate, RAM, stability)
+      - name: btogs Papers test (Aurora + thunderstorm; CPU, frame rate, RAM, stability)
         if: always()
         continue-on-error: true
         timeout-minutes: 70
