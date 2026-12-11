@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.30 (Arch edition 0.4.18)
+
+- **btogs Mono: both sides like the wing side.** Each side now runs from its corner to the
+  round tail end in one smooth curve (swelling out near the corner, sweeping in near the
+  tail); the left side is an exact mirror of the right.
+
 ## 0.1.29 (Arch edition 0.4.17)
 
 - **btogs Mono: matching sweeps into the tail.** Both bottom edges run straight from the
