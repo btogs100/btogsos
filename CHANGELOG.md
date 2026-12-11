@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.35 (Arch edition 0.4.23)
+
+- **Hands: fuller fingers in front.** Fingers are wider and longer and flow straight into
+  the palm, so they no longer look tucked behind it.
+
 ## 0.1.34 (Arch edition 0.4.22)
 
 - **More natural hands.** Fingers now fan out from the palm at different angles and

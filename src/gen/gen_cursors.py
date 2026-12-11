@@ -316,18 +316,18 @@ def fan(px, py, ang, r0, r1):
 
 
 # fingers fan out from a pivot low in the palm: (angle°, length) for index, middle, ring, little
-FINGERS = ((-17, 18.6), (-5.5, 20.2), (5.5, 19.4), (16.5, 16.8))
+FINGERS = ((-16, 19.6), (-5.2, 21.4), (5.2, 20.6), (15.5, 17.8))
 PIVOT, R0 = (16.4, 27.4), 10.2
 
 
 def hand_point(p):
     def build(c):
-        taper(c, 12.7, 15.0, 12.7, 4.5, 3.4, 3.0)                 # index finger, pointing
+        taper(c, 12.7, 16.0, 12.7, 4.3, 3.7, 3.2)                 # index finger, pointing
         # curled fingers: a curved row of knuckles, each turned a little further out
         for ang, r in ((-1, 13.6), (9, 13.2), (19, 12.2)):
             (bx, by), (tx, ty) = fan(*PIVOT, ang, R0 - 1.2, r)
-            taper(c, bx, by, tx, ty, 3.1, 2.8)
-        palm_path(c, 11.0, 14.6, 22.0, 25.4)
+            taper(c, bx, by, tx, ty, 3.5, 3.2)
+        palm_path(c, 11.0, 15.4, 21.8, 25.4, r_top=4.0)
         taper(c, 12.0, 21.4, 7.8, 16.8, 3.4, 2.8)                 # thumb, angled out
     p.shape(build, ow=1.25)
     segs = []
@@ -343,14 +343,14 @@ def hand_open(p):
     def build(c):
         for ang, r in FINGERS:
             (bx, by), (tx, ty) = fan(*PIVOT, ang, R0 - 1.0, r)
-            taper(c, bx, by, tx, ty, 3.1, 2.55)                   # fingers, splayed
-        palm_path(c, 10.6, 15.0, 22.0, 25.6)
+            taper(c, bx, by, tx, ty, 3.6, 3.0)                    # fingers, splayed, full width
+        palm_path(c, 11.0, 16.2, 21.6, 25.8, r_top=4.0)          # palm top hidden under the fingers
         taper(c, 12.2, 21.6, 6.9, 15.9, 3.4, 2.7)                 # thumb, angled out
     p.shape(build, ow=1.25)
     segs = []
     for (a1, _), (a2, _) in zip(FINGERS, FINGERS[1:]):
         m = (a1 + a2) / 2
-        (x0, y0), (x1, y1) = fan(*PIVOT, m, R0 + 1.4, R0 + 3.8)
+        (x0, y0), (x1, y1) = fan(*PIVOT, m, R0 + 0.2, R0 + 3.6)
         segs.append(((x0, y0), (x1, y1)))
     creases(p, segs)
     p.stroke(lambda c: (c.move_to(13.6, 23.0), c.line_to(19.0, 23.0)), p.t["deco"], 1.2)
@@ -361,8 +361,8 @@ def hand_closed(p):
         # bent fingers: a curved row of knuckles
         for ang, r in ((-17, 13.7), (-5.5, 14.5), (5.5, 14.2), (16.5, 13.0)):
             (bx, by), (tx, ty) = fan(*PIVOT, ang, R0 - 1.0, r)
-            taper(c, bx, by, tx, ty, 3.1, 2.9)
-        palm_path(c, 10.6, 14.4, 22.0, 25.0)
+            taper(c, bx, by, tx, ty, 3.6, 3.3)
+        palm_path(c, 11.0, 15.4, 21.6, 25.0, r_top=4.0)
         taper(c, 12.2, 20.6, 8.0, 16.4, 3.4, 2.9)                 # thumb, folded across
     p.shape(build, ow=1.25)
     segs = []
