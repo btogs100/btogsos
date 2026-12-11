@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.26 (Arch edition 0.4.14)
+
+- **btogs Mono: tail exactly centred.** The small tail now runs along the line from the
+  tip through the midpoint between the arrow's two corners, with equal notches either side.
+
 ## 0.1.25 (Arch edition 0.4.13)
 
 - **btogs Mono: slimmer arrow, small tail.** A slim arrowhead with a short, narrow,

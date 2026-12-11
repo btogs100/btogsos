@@ -128,7 +128,7 @@ def arrow_pts(shape):
     return [(5, 4), (5.4, 23.6), (10.6, 18.9), (20.6, 17.2)]   # dart
 
 
-STUB = dict(half=21.5, edge=17.8, base=14.4, tail=6.4, hw=1.3, tilt=-10.0, shift=1.5)
+STUB = dict(half=21.5, edge=17.8, base=14.4, tail=6.4, hw=1.3, tilt=0.0, shift=0.0)   # tail exactly on the axis
 
 
 def stub_arrow(c, k=1.0, mirror=False):
