@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.31 (Arch edition 0.4.19)
+
+- **One arrow for all three btogs cursor themes.** btogs Ember and btogs Frost now use the
+  same arrow as btogs Mono (slim head, short centred tail, matching curves either side),
+  each keeping its own colours and accent stripe. All three ship with both editions.
+
 ## 0.1.30 (Arch edition 0.4.18)
 
 - **btogs Mono: both sides like the wing side.** Each side now runs from its corner to the

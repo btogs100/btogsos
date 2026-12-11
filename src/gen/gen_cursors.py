@@ -31,11 +31,11 @@ THEMES = {
     "btogs-ember": dict(
         name="btogs Ember", comment="btogsOS cursors: charcoal with an orange accent",
         body="#1E1F22", line="#F4F4F5", accent="#FF7A1A", danger="#FF5C5C", badge_fg="#FFFFFF",
-        track="#3A3C42", shape="classic"),
+        track="#3A3C42", shape="stub", ow=1.5),
     "btogs-frost": dict(
-        name="btogs Frost", comment="btogsOS cursors: white with a cyan accent, rounded",
+        name="btogs Frost", comment="btogsOS cursors: white with a cyan accent",
         body="#F7F8FA", line="#1E1F22", accent="#2EC4D6", danger="#E5484D", badge_fg="#FFFFFF",
-        track="#D5D8DE", shape="dart"),
+        track="#D5D8DE", shape="stub", ow=1.7),
     "btogs-mono": dict(
         name="btogs Mono", comment="btogsOS cursors: minimal, with a short rounded tail",
         body="#232428", line="#FFFFFF", accent="#5B5E66", danger="#E5484D", badge_fg="#FFFFFF",
@@ -175,7 +175,7 @@ def draw_arrow(p, small=False):
     pts = arrow_pts(t["shape"])
     if small:   # shrink toward the tip, to leave room for a badge
         pts = [(5 + (x - 5) * .86, 4 + (y - 4) * .86) for x, y in pts]
-    ow = {"classic": 1.5, "dart": 1.9, "stub": 1.35}[t["shape"]]
+    ow = t.get("ow", {"classic": 1.5, "dart": 1.9, "stub": 1.35}[t["shape"]])
     def build(c):
         if t["shape"] == "stub":
             stub_arrow(c, .86 if small else 1)
@@ -183,7 +183,7 @@ def draw_arrow(p, small=False):
             poly(c, pts)
     p.shape(build, ow=ow)
     # accent: a slim stripe along the arrow's left edge
-    a = [(6.6, 7.6), (6.6, 15.5 if small else 17)]
+    a = [(7.3, 9.2), (7.3, 15.4 if small else 17.2)] if t["shape"] == "stub" else [(6.6, 7.6), (6.6, 15.5 if small else 17)]
     p.stroke(lambda c: (c.move_to(*a[0]), c.line_to(*a[1])), t["deco"], 1.5)
 
 
@@ -195,8 +195,9 @@ def draw_mirror_arrow(p):
             c.save(); c.translate(32, 0); c.scale(-1, 1); stub_arrow(c); c.restore()
         else:
             poly(c, pts)
-    p.shape(build, ow={"classic": 1.5, "dart": 1.9, "stub": 1.35}[t["shape"]])
-    p.stroke(lambda c: (c.move_to(25.4, 7.6), c.line_to(25.4, 17)), t["deco"], 1.5)
+    p.shape(build, ow=t.get("ow", {"classic": 1.5, "dart": 1.9, "stub": 1.35}[t["shape"]]))
+    x = 24.7 if t["shape"] == "stub" else 25.4
+    p.stroke(lambda c: (c.move_to(x, 9.2 if t["shape"] == "stub" else 7.6), c.line_to(x, 17.2 if t["shape"] == "stub" else 17)), t["deco"], 1.5)
 
 
 # ── badges (bottom right) ──
