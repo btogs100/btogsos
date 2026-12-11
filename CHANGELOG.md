@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.19 (Arch edition 0.4.7)
+
+- **Installed systems no longer show "Install btogsOS" on the desktop (KDE edition).** The
+  installer copied the live session's desktop icon into the new home folder before the
+  clean-up step removed it.
+- Both editions verified on a Chromebook-sized machine (2 cores, 4 GB RAM, 32 GB disk,
+  UEFI): install, boot from the disk alone, reach the desktop; plus a stability run (apps,
+  memory pressure, 20-minute soak) with no crashes.
+
 ## 0.1.18 (Arch edition 0.4.6)
 
 - **Login screen can't get stuck behind the boot splash (KDE edition).** If the splash

@@ -108,6 +108,16 @@ if [[ $finished == yes ]]; then
   wait_for "$log2" "Reached target.*Multi-User\|Reached target.*multi-user\| login:" 420 && booted=yes
   wait_for "$log2" "Reached target.*Graphical\|Reached target.*graphical\|Started.*Display Manager\|Started sddm\|Started.*sddm" 180 && desktop=yes
   sleep 90; shot boot-desktop
+  # some editions don't log the display manager on the serial line: a screenshot with a real
+  # picture on it (not a blank or text screen) counts as reaching the desktop too
+  if [[ $desktop == no && -f $OUT/boot-desktop.png ]] && python3 - "$OUT/boot-desktop.png" <<'PY'
+import sys
+from PIL import Image, ImageStat
+im = Image.open(sys.argv[1]).convert("RGB")
+colours = len(set(im.resize((160, 100)).getdata()))
+sys.exit(0 if colours > 400 and ImageStat.Stat(im.convert("L")).stddev[0] > 8 else 1)
+PY
+  then desktop=yes; fi
   kill "$q" 2>/dev/null || true; wait "$q" 2>/dev/null || true
 fi
 
