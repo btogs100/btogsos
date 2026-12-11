@@ -173,8 +173,8 @@ def draw_mirror_arrow(p):
     t = p.t
     pts = [(32 - x, y) for x, y in arrow_pts(t["shape"])]
     def build(c):
-        if t["shape"] == "stub":
-            stub_arrow(c, mirror=True)
+        if t["shape"] == "stub":   # build the normal arrow under a mirroring transform
+            c.save(); c.translate(32, 0); c.scale(-1, 1); stub_arrow(c); c.restore()
         else:
             poly(c, pts)
     p.shape(build, ow={"classic": 1.5, "dart": 1.9, "stub": 1.25}[t["shape"]])
