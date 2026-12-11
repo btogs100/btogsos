@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.29 (Arch edition 0.4.17)
+
+- **btogs Mono: matching sweeps into the tail.** Both bottom edges run straight from the
+  corners and sweep into the small centred tail through the same smooth inward curve; the
+  two sides are exact mirror images.
+
 ## 0.1.28 (Arch edition 0.4.16)
 
 - **btogs Mono: both sides convex.** Fixed the arrow's left bottom edge, which still cut in

@@ -128,7 +128,7 @@ def arrow_pts(shape):
     return [(5, 4), (5.4, 23.6), (10.6, 18.9), (20.6, 17.2)]   # dart
 
 
-STUB = dict(half=21.5, edge=17.8, base=15.0, tail=7.8, hw=1.3, tilt=0.0, shift=0.0, bow=1.1, join=1.0, meet=3.6)   # tail exactly on the axis; both bottom edges bow outward
+STUB = dict(half=21.5, edge=17.8, base=14.0, tail=7.0, hw=1.3, tilt=0.0, shift=0.0, fillet=3.3)   # tail on the axis; both sides sweep into it through matching inward curves
 
 
 def stub_arrow(c, k=1.0, mirror=False):
@@ -151,36 +151,30 @@ def stub_arrow(c, k=1.0, mirror=False):
     C = (P["edge"] * eL[0], P["edge"] * eL[1])      # left corner; the wing is its mirror
     hw, u0, u1 = P["hw"], P["base"], P["base"] + P["tail"]
     m = lambda q: (q[0], -q[1])
-    def curve(p1, p2, p3, tail=False):
-        c.curve_to(*f(*p1, tail), *f(*p2, tail), *f(*p3, tail))
-    bow, jn = P["bow"], P["join"]
-    T = (u1 - hw - P["meet"], -hw) if bow > 0 else (u0, -hw)   # where the bottom edge meets the tail
+    def curve(p1, p2, p3):
+        c.curve_to(*f(*p1), *f(*p2), *f(*p3))
+    # each bottom edge runs straight from its corner, then sweeps into the tail through a
+    # smooth inward curve (a fillet); the right side is the exact mirror of the left
+    J = (u0, -hw)                                    # where the edge line meets the tail side
+    d = (J[0] - C[0], J[1] - C[1]); Ld = math.hypot(*d); d = (d[0] / Ld, d[1] / Ld)
+    r = P["fillet"]
+    Q1 = (J[0] - r * d[0], J[1] - r * d[1])          # fillet starts on the bottom edge
+    Q2 = (J[0] + r, J[1])                            # …and ends on the tail side
+    hk = .55                                         # handle length (fraction of r)
+    H1 = (Q1[0] + hk * r * d[0], Q1[1] + hk * r * d[1])
+    H2 = (Q2[0] - hk * r, Q2[1])
     c.move_to(*f(0, 0))
     c.line_to(*f(*C))                                # left edge
-    if bow > 0:   # bottom edge bows outward (convex), then a small soft join into the tail
-        d = (T[0] - C[0], T[1] - C[1])
-        Ld = math.hypot(*d)
-        nrm = (-d[1] / Ld, d[0] / Ld)               # perpendicular to the edge…
-        if nrm[0] < 0:                              # …pointing away from the tip (outward)
-            nrm = (-nrm[0], -nrm[1])
-        B1 = (C[0] + d[0] / 3 + nrm[0] * bow, C[1] + d[1] / 3 + nrm[1] * bow)
-        B2 = (T[0] - d[0] / 3 + nrm[0] * bow, T[1] - d[1] / 3 + nrm[1] * bow)
-        curve(B1, B2, T)
-    else:
-        c.line_to(*f(u0, -hw, True))                 # up into the tail
-    if (u1 - hw) > T[0] + 1e-6:
-        c.line_to(*f(u1 - hw, -hw, True))            # tail, left side
+    c.line_to(*f(*Q1))                               # bottom edge, left
+    curve(H1, H2, Q2)                                # inward sweep into the tail
+    c.line_to(*f(u1 - hw, -hw))                      # tail, left side
     steps = 16                                       # round tail end
     for s_ in range(1, steps):
         ang = -math.pi / 2 + math.pi * s_ / steps
-        c.line_to(*f(u1 - hw + hw * math.cos(ang), hw * math.sin(ang), True))
-    c.line_to(*f(u1 - hw, hw, True))                 # tail, right side
-    if bow > 0:
-        c.line_to(*f(*m(T)))                         # up to where the right bottom edge meets it
-        curve(m(B2), m(B1), m(C))                    # the exact mirror of the left bottom edge
-    else:
-        c.line_to(*f(u0, hw, True))
-        c.line_to(*f(C[0], -C[1]))                   # out to the wing
+        c.line_to(*f(u1 - hw + hw * math.cos(ang), hw * math.sin(ang)))
+    c.line_to(*f(*m(Q2)))                            # tail, right side
+    curve(m(H2), m(H1), m(Q1))                       # inward sweep out of the tail
+    c.line_to(*f(C[0], -C[1]))                       # bottom edge, right, out to the wing
     c.close_path()                                   # right edge back to the tip
 
 
