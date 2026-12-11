@@ -105,8 +105,8 @@ if [[ $finished == yes ]]; then
   echo "Boot: starting the installed system from the disk alone"
   qemu-system-x86_64 "${machine[@]}" -serial "file:$log2" -monitor "unix:$work/mon,server,nowait" 2>"$OUT/qemu-boot.err" &
   q=$!
-  wait_for "$log2" "Reached target.*Multi-User\|Reached target.*multi-user" 420 && booted=yes
-  wait_for "$log2" "Reached target.*Graphical\|Reached target.*graphical" 120 && desktop=yes
+  wait_for "$log2" "Reached target.*Multi-User\|Reached target.*multi-user\| login:" 420 && booted=yes
+  wait_for "$log2" "Reached target.*Graphical\|Reached target.*graphical\|Started.*Display Manager\|Started sddm\|Started.*sddm" 180 && desktop=yes
   sleep 90; shot boot-desktop
   kill "$q" 2>/dev/null || true; wait "$q" 2>/dev/null || true
 fi

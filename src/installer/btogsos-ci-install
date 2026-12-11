@@ -39,6 +39,8 @@ def grub(d):
     d["defaults"]["GRUB_CMDLINE_LINUX"] = "console=tty0 console=ttyS0,115200 systemd.show_status=1"
     d["defaults"]["GRUB_TERMINAL_OUTPUT"] = "console"
 edit("grubcfg", grub)
+# "Done" must just close the installer (the test reads its log, then powers off)
+edit("finished", lambda d: d.update(restartNowMode="never"))
 PY
 say "config ready ($(ls "$m" | wc -l) module configs)"
 say "calamares starting"

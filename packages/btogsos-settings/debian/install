@@ -39,3 +39,5 @@ files/udev/60-btogsos-ioscheduler.rules usr/lib/udev/rules.d
 files/journald/10-btogsos-journal.conf usr/lib/systemd/journald.conf.d
 files/earlyoom/10-btogsos-earlyoom.conf usr/lib/systemd/system/earlyoom.service.d
 files/fonts/local.conf etc/fonts
+files/systemd/plymouth-quit-wait.service.d/10-btogsos-timeout.conf etc/systemd/system/plymouth-quit-wait.service.d
+files/systemd/plymouth-quit.service.d/10-btogsos-timeout.conf etc/systemd/system/plymouth-quit.service.d

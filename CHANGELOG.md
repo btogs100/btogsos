@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.18 (Arch edition 0.4.6)
+
+- **Login screen can't get stuck behind the boot splash (KDE edition).** If the splash
+  screen doesn't quit, the system now carries on to the login screen after about 20
+  seconds, instead of waiting forever.
+- Install test: checks the installed system's own boot all the way to the login screen.
+
 ## 0.1.17 (Arch edition 0.4.5)
 
 - **Installer fix (Arch edition):** the installer now ships its own mount settings, so
