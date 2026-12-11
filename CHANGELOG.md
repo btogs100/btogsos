@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.37 (Arch edition 0.4.25)
+
+- **Hands: shorter fingers, rounder shapes.** Fingers about 20 % shorter with their tips on
+  an arc, a rounder palm and fist, and a thumb that curves instead of running straight.
+
 ## 0.1.36 (Arch edition 0.4.24)
 
 - **New hands, Capitaine style.** Slim upright index finger with small curled-finger bumps,
