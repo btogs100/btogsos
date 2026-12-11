@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""btogs cursor themes: "btogs Ember" (charcoal with orange) and "btogs Frost" (white with cyan).
+"""btogs cursor themes: "btogs Ember" (charcoal with orange), "btogs Frost" (white with cyan)
+and "btogs Mono" (minimal: short rounded tail, no accent stripes).
 
 Draws every cursor as vector shapes on a 32-unit grid, renders it at 24/32/48/64/96 px with a
 soft shadow, and writes real Xcursor files (animated spinners included) plus the usual alias
@@ -35,7 +36,14 @@ THEMES = {
         name="btogs Frost", comment="btogsOS cursors: white with a cyan accent, rounded",
         body="#F7F8FA", line="#1E1F22", accent="#2EC4D6", danger="#E5484D", badge_fg="#FFFFFF",
         track="#D5D8DE", shape="dart"),
+    "btogs-mono": dict(
+        name="btogs Mono", comment="btogsOS cursors: minimal, with a short rounded tail",
+        body="#232428", line="#FFFFFF", accent="#5B5E66", danger="#E5484D", badge_fg="#FFFFFF",
+        track="#4A4C52", spin="#FFFFFF", deco=None, shape="stub"),
 }
+for _t in THEMES.values():
+    _t.setdefault("deco", _t["accent"])   # decorative stripes and dots (None = none)
+    _t.setdefault("spin", _t["accent"])   # the busy spinner's moving arc
 
 
 def rgb(h: str):
@@ -97,11 +105,15 @@ class Pen:
         c.set_fill_rule(cairo.FILL_RULE_WINDING)
 
     def fill(self, build, colour, alpha=1.0):
+        if colour is None:
+            return
         c = self.ctx
         c.new_path(); build(c)
         c.set_source_rgba(*rgb(colour), alpha); c.fill()
 
     def stroke(self, build, colour, w, alpha=1.0):
+        if colour is None:
+            return
         c = self.ctx
         c.new_path(); build(c)
         c.set_source_rgba(*rgb(colour), alpha); c.set_line_width(w); c.stroke()
@@ -111,7 +123,33 @@ class Pen:
 def arrow_pts(shape):
     if shape == "classic":
         return [(5, 4), (5, 24.6), (10, 20), (13.3, 27.6), (17, 26.1), (13.8, 18.7), (20.3, 18.7)]
+    if shape == "stub":
+        return [(5, 4), (5, 21.2), (9.4, 17.5), (18.4, 16.4)]
     return [(5, 4), (5.4, 23.6), (10.6, 18.9), (20.6, 17.2)]   # dart
+
+
+def stub_arrow(c, k=1.0, mirror=False):
+    """Arrow with a short, rounded tail, as one outline (so no seams)."""
+    def f(x, y):
+        x, y = 5 + (x - 5) * k, 4 + (y - 4) * k
+        return (32 - x, y) if mirror else (x, y)
+    B, E, r = (10.6, 16.9), (12.5, 21.3), 1.95
+    dx, dy = E[0] - B[0], E[1] - B[1]
+    L = math.hypot(dx, dy); nx, ny = dy / L, -dx / L          # right-hand normal
+    pts = [(5, 4), (5, 21.4), (B[0] - nx * r, B[1] - ny * r), (E[0] - nx * r, E[1] - ny * r)]
+    c.move_to(*f(*pts[0]))
+    for q in pts[1:]:
+        c.line_to(*f(*q))
+    ex, ey = f(*E)
+    a0, a1 = math.atan2(-ny, -nx), math.atan2(ny, nx)
+    if mirror:
+        a0, a1 = math.pi - a0, math.pi - a1
+        c.arc(ex, ey, r * k, a0, a1)
+    else:
+        c.arc_negative(ex, ey, r * k, a0, a1)
+    c.line_to(*f(B[0] + nx * r, B[1] + ny * r))
+    c.line_to(*f(18.4, 16.4))
+    c.close_path()
 
 
 def draw_arrow(p, small=False):
@@ -119,18 +157,28 @@ def draw_arrow(p, small=False):
     pts = arrow_pts(t["shape"])
     if small:   # shrink toward the tip, to leave room for a badge
         pts = [(5 + (x - 5) * .86, 4 + (y - 4) * .86) for x, y in pts]
-    ow = 1.5 if t["shape"] == "classic" else 1.9
-    p.shape(lambda c: poly(c, pts), ow=ow)
+    ow = {"classic": 1.5, "dart": 1.9, "stub": 1.25}[t["shape"]]
+    def build(c):
+        if t["shape"] == "stub":
+            stub_arrow(c, .86 if small else 1)
+        else:
+            poly(c, pts)
+    p.shape(build, ow=ow)
     # accent: a slim stripe along the arrow's left edge
     a = [(6.6, 7.6), (6.6, 15.5 if small else 17)]
-    p.stroke(lambda c: (c.move_to(*a[0]), c.line_to(*a[1])), t["accent"], 1.5)
+    p.stroke(lambda c: (c.move_to(*a[0]), c.line_to(*a[1])), t["deco"], 1.5)
 
 
 def draw_mirror_arrow(p):
     t = p.t
     pts = [(32 - x, y) for x, y in arrow_pts(t["shape"])]
-    p.shape(lambda c: poly(c, pts), ow=1.5 if t["shape"] == "classic" else 1.9)
-    p.stroke(lambda c: (c.move_to(25.4, 7.6), c.line_to(25.4, 17)), t["accent"], 1.5)
+    def build(c):
+        if t["shape"] == "stub":
+            stub_arrow(c, mirror=True)
+        else:
+            poly(c, pts)
+    p.shape(build, ow={"classic": 1.5, "dart": 1.9, "stub": 1.25}[t["shape"]])
+    p.stroke(lambda c: (c.move_to(25.4, 7.6), c.line_to(25.4, 17)), t["deco"], 1.5)
 
 
 # ── badges (bottom right) ──
@@ -139,7 +187,7 @@ BX, BY, BR = 22.5, 22.5, 6.2
 
 def badge(p, colour, symbol):
     t = p.t
-    p.shape(lambda c: circle(c, BX, BY, BR), fill=colour, line=t["line"] if t["shape"] == "classic" else "#FFFFFF", ow=1.2)
+    p.shape(lambda c: circle(c, BX, BY, BR), fill=colour, line=t["line"] if t["shape"] != "dart" else "#FFFFFF", ow=1.2)
     fg = t["badge_fg"]
     if symbol == "plus":
         p.stroke(lambda c: (c.move_to(BX - 3, BY), c.line_to(BX + 3, BY), c.move_to(BX, BY - 3), c.line_to(BX, BY + 3)), fg, 1.7)
@@ -166,7 +214,7 @@ def spinner(p, cx, cy, r, frame, track_w):
     p.shape(lambda c: circle(c, cx, cy, r + track_w / 2 + .3), fill=t["body"], ow=1.3)
     p.stroke(lambda c: circle(c, cx, cy, r), t["track"], track_w)
     a0 = 2 * math.pi * frame / FRAMES - math.pi / 2
-    p.stroke(lambda c: (c.new_sub_path(), c.arc(cx, cy, r, a0, a0 + math.radians(115))), t["accent"], track_w)
+    p.stroke(lambda c: (c.new_sub_path(), c.arc(cx, cy, r, a0, a0 + math.radians(115))), t["spin"], track_w)
 
 
 # ── double and single arrows ──
@@ -185,7 +233,7 @@ def edge_arrow(p, ang):
         capsule(c, x1, y1, x2, y2, 2.4)
     p.shape(build, ow=1.4)
     (x1, y1), (x2, y2) = rot([(10.4, -4.6), (10.4, 4.6)], ang)
-    p.stroke(lambda c: (c.move_to(x1, y1), c.line_to(x2, y2)), p.t["accent"], 1.1)
+    p.stroke(lambda c: (c.move_to(x1, y1), c.line_to(x2, y2)), p.t["deco"], 1.1)
 
 
 def bar_arrows(p, ang):
@@ -196,7 +244,7 @@ def bar_arrows(p, ang):
         poly(c, rot([(12, 0), (6.5, -5), (6.5, -1.4), (3, -1.4), (3, 1.4), (6.5, 1.4), (6.5, 5)], ang))
     p.shape(build, ow=1.4)
     (x1, y1), (x2, y2) = rot([(0, -6.8), (0, 6.8)], ang)
-    p.stroke(lambda c: (c.move_to(x1, y1), c.line_to(x2, y2)), p.t["accent"], 1.2)
+    p.stroke(lambda c: (c.move_to(x1, y1), c.line_to(x2, y2)), p.t["deco"], 1.2)
 
 
 ARM = [(1.7, -1.7), (7.2, -1.7), (7.2, -4.8), (12.6, 0), (7.2, 4.8), (7.2, 1.7)]
@@ -205,7 +253,7 @@ ARM = [(1.7, -1.7), (7.2, -1.7), (7.2, -4.8), (12.6, 0), (7.2, 4.8), (7.2, 1.7)]
 def four_way(p, dot=False):
     pts = [pt for k in range(4) for pt in rot(ARM, k * math.pi / 2)]   # one outline, four heads
     p.shape(lambda c: poly(c, pts), ow=1.4)
-    p.fill(lambda c: circle(c, 16, 16, 2.4 if dot else 1.7), p.t["accent"])
+    p.fill(lambda c: circle(c, 16, 16, 2.4 if dot else 1.7), p.t["deco"])
 
 
 # ── hands ──
@@ -218,7 +266,7 @@ def hand_point(p):
         capsule(c, 9.6, 21, 6, 16.3, 4.4)
     p.shape(build, ow=1.4)
     p.stroke(lambda c: (c.move_to(15.1, 14.2), c.line_to(15.1, 17), c.move_to(19.2, 15.2), c.line_to(19.2, 17.6)), p.t["line"], .9, .55)
-    p.stroke(lambda c: (c.move_to(11.2, 24.6), c.line_to(20.6, 24.6)), p.t["accent"], 1.4)
+    p.stroke(lambda c: (c.move_to(11.2, 24.6), c.line_to(20.6, 24.6)), p.t["deco"], 1.4)
 
 
 def hand_open(p):
@@ -228,7 +276,7 @@ def hand_open(p):
             capsule(c, x, top, x, 17, 3.6)
         capsule(c, 10, 21.4, 5.8, 16, 4)
     p.shape(build, ow=1.4)
-    p.stroke(lambda c: (c.move_to(11.6, 24.8), c.line_to(21, 24.8)), p.t["accent"], 1.4)
+    p.stroke(lambda c: (c.move_to(11.6, 24.8), c.line_to(21, 24.8)), p.t["deco"], 1.4)
 
 
 def hand_closed(p):
@@ -238,7 +286,7 @@ def hand_closed(p):
             capsule(c, x, 11.8, x, 13.6, 3.6)
         capsule(c, 10, 19.4, 6.6, 16, 4)
     p.shape(build, ow=1.4)
-    p.stroke(lambda c: (c.move_to(11.6, 23.2), c.line_to(21, 23.2)), p.t["accent"], 1.4)
+    p.stroke(lambda c: (c.move_to(11.6, 23.2), c.line_to(21, 23.2)), p.t["deco"], 1.4)
 
 
 # ── the rest ──
@@ -250,9 +298,9 @@ def ibeam(p, vertical=False):
             capsule(c, 7.5, 16, 24.5, 16, 2.2); capsule(c, 6.6, 12.4, 6.6, 19.6, 2.2); capsule(c, 25.4, 12.4, 25.4, 19.6, 2.2)
     p.shape(build, ow=1.2)
     if vertical:
-        p.stroke(lambda c: (c.move_to(12.5, 16), c.line_to(19.5, 16)), p.t["accent"], 1)
+        p.stroke(lambda c: (c.move_to(12.5, 16), c.line_to(19.5, 16)), p.t["deco"], 1)
     else:
-        p.stroke(lambda c: (c.move_to(16, 12.5), c.line_to(16, 19.5)), p.t["accent"], 1)
+        p.stroke(lambda c: (c.move_to(16, 12.5), c.line_to(16, 19.5)), p.t["deco"], 1)
 
 
 def crosshair(p):
@@ -260,14 +308,14 @@ def crosshair(p):
         for a, b in (((16, 4), (16, 12)), ((16, 20), (16, 28)), ((4, 16), (12, 16)), ((20, 16), (28, 16))):
             capsule(c, *a, *b, 2.2)
     p.shape(build, ow=1.2)
-    p.fill(lambda c: circle(c, 16, 16, 1.6), p.t["accent"])
+    p.fill(lambda c: circle(c, 16, 16, 1.6), p.t["deco"])
 
 
 def cell(p):
     def build(c):
         rrect(c, 12.6, 5, 6.8, 22, 1.6); rrect(c, 5, 12.6, 22, 6.8, 1.6)
     p.shape(build, ow=1.3)
-    p.fill(lambda c: rrect(c, 14.6, 14.6, 2.8, 2.8, .6), p.t["accent"])
+    p.fill(lambda c: rrect(c, 14.6, 14.6, 2.8, 2.8, .6), p.t["deco"])
 
 
 def x_cursor(p):
@@ -291,7 +339,7 @@ def magnifier(p, sign):
     def build(c):
         circle(c, 13, 13, 9); capsule(c, 19.2, 19.2, 26.4, 26.4, 4)
     p.shape(build, ow=1.3)
-    p.stroke(lambda c: circle(c, 13, 13, 6.6), t["accent"], 1.6)
+    p.stroke(lambda c: circle(c, 13, 13, 6.6), t["deco"], 1.6)
     p.stroke(lambda c: (c.move_to(9.8, 13), c.line_to(16.2, 13)), t["line"], 1.8)
     if sign == "+":
         p.stroke(lambda c: (c.move_to(13, 9.8), c.line_to(13, 16.2)), t["line"], 1.8)
@@ -300,7 +348,7 @@ def magnifier(p, sign):
 def pencil(p):
     t = p.t
     p.shape(lambda c: poly(c, [(4.5, 27.5), (6.6, 20.4), (21.4, 5.6), (26.4, 10.6), (11.6, 25.4)]), ow=1.3)
-    p.fill(lambda c: poly(c, [(19.2, 7.8), (21.4, 5.6), (26.4, 10.6), (24.2, 12.8)]), t["accent"])
+    p.fill(lambda c: poly(c, [(19.2, 7.8), (21.4, 5.6), (26.4, 10.6), (24.2, 12.8)]), t["deco"])
     p.fill(lambda c: poly(c, [(4.5, 27.5), (5.6, 23.8), (8.2, 26.4)]), t["line"])
 
 

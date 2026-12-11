@@ -1,0 +1,4 @@
+[Icon Theme]
+Name=btogs Mono
+Comment=btogsOS cursors: minimal, with a short rounded tail
+Inherits=breeze_cursors,Adwaita

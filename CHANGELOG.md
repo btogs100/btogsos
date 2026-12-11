@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.22 (Arch edition 0.4.10)
+
+- **btogs Mono cursor theme:** a third, minimal set: dark with a thin white edge and a
+  short, rounded tail, without accent stripes. Included in both editions and downloadable.
+
 ## 0.1.21 (Arch edition 0.4.9)
 
 - **btogs cursor themes.** Two new cursor sets, *btogs Ember* (charcoal, orange accent,

@@ -6,3 +6,4 @@ debian/gen/usr/share/icons usr/share
 debian/gen/usr/share/doc/btogsos-theme usr/share/doc
 _assets/cursors/btogs-ember usr/share/icons
 _assets/cursors/btogs-frost usr/share/icons
+_assets/cursors/btogs-mono usr/share/icons
