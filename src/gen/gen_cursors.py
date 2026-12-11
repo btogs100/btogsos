@@ -128,23 +128,55 @@ def arrow_pts(shape):
     return [(5, 4), (5.4, 23.6), (10.6, 18.9), (20.6, 17.2)]   # dart
 
 
+STUB = dict(edge=17.4, base=17.0, neck=2.45, R=2.45, END=24.4, fillet=1.5)
+
+
 def stub_arrow(c, k=1.0, mirror=False):
-    """Arrow with a short, rounded tail; every edge bulges outward (a convex outline, no
-    notches where the tail meets the body), drawn as one smooth path."""
-    def f(x, y):
+    """Arrow with a short, rounded tail centred on the arrow's axis (the line that halves the
+    tip's angle); both halves are mirror images. The head's lower edges and the tail's sides
+    bow outward, the corners and the tail end are round, and the tail meets the head through
+    small soft curves instead of sharp notches. Built in axis coordinates (u along, v across)."""
+    P = STUB
+    half = math.radians(24.1)                       # half the tip angle
+    a = (math.sin(half), math.cos(half))            # axis direction, pointing down-right
+    b = (a[1], -a[0])                               # across the axis, toward the wing
+    def f(u, v):
+        x, y = 5 + u * a[0] + v * b[0], 4 + u * a[1] + v * b[1]
         x, y = 5 + (x - 5) * k, 4 + (y - 4) * k
         return (32 - x, y) if mirror else (x, y)
-    def curve(*pts):
-        c.curve_to(*f(*pts[0]), *f(*pts[1]), *f(*pts[2]))
-    c.move_to(*f(5, 4.6))
-    c.line_to(*f(5, 21.4))                                   # left edge
-    curve((5, 22.6), (5.5, 23.3), (6.5, 23.9))               # soft corner into the tail
-    curve((8.0, 24.9), (9.4, 26.3), (10.4, 27.3))            # tail's left side, bowing out
-    curve((11.5, 28.4), (13.4, 28.2), (13.8, 26.8))          # short, rounded tail end
-    curve((14.4, 24.3), (16.4, 21.0), (18.6, 19.6))          # tail's right side, bowing out to the wing
-    curve((20.4, 18.5), (20.1, 16.9), (18.7, 16.2))          # rounded wing tip
-    c.line_to(*f(6.6, 3.6))                                  # right edge back to the tip
-    curve((5.8, 3.0), (5, 3.5), (5, 4.6))                    # small rounded tip
+    def curve(p1, p2, p3):
+        c.curve_to(*f(*p1), *f(*p2), *f(*p3))
+    m = lambda q: (q[0], -q[1])                     # mirror across the axis
+    rc, tip_r = 1.8, 1.1
+    eL = (math.cos(half), -math.sin(half))          # left edge direction
+    C = (P["edge"] * eL[0], P["edge"] * eL[1])      # left corner (the wing is its mirror)
+    W, R, END, fl = P["neck"], P["R"], P["END"], P["fillet"]
+    N = (P["base"] + .9, -W - fl)                   # head's lower edge ends here
+    Fp = (P["base"] + .9 + fl, -W)                  # tail side starts here
+    # direction of the head's lower edge, corner → N
+    d = (N[0] - C[0], N[1] - C[1]); L = math.hypot(*d); d = (d[0] / L, d[1] / L)
+    E = (C[0] + rc * d[0], C[1] + rc * d[1])
+    out = (d[1], -d[0])                             # outward (toward the tail end)
+    if out[0] < 0:
+        out = (-out[0], -out[1])
+    K = .5523 * R
+
+    c.move_to(*f(tip_r * eL[0], tip_r * eL[1]))
+    c.line_to(*f(C[0] - rc * eL[0], C[1] - rc * eL[1]))                       # left edge
+    curve(C, C, E)                                                             # rounded corner
+    curve((E[0] + L / 3 * d[0] + .35 * out[0], E[1] + L / 3 * d[1] + .35 * out[1]),
+          (N[0] - L / 4 * d[0] + .25 * out[0], N[1] - L / 4 * d[1] + .25 * out[1]), N)   # lower edge, bowed
+    curve((N[0] + .55 * d[0], N[1] + .55 * d[1]), (Fp[0] - .9, Fp[1]), Fp)    # soft join into the tail
+    curve((Fp[0] + 1.6, Fp[1] - .25), (END - R - .6, -W - .15), (END - R, -W))   # tail side, bowed
+    curve((END - R + K, -W), (END, -K), (END, 0))                              # round tail end
+    curve((END, K), (END - R + K, W), (END - R, W))
+    curve((END - R - .6, W + .15), (Fp[0] + 1.6, -Fp[1] + .25), m(Fp))
+    curve((Fp[0] - .9, -Fp[1]), (N[0] + .55 * d[0], -(N[1] + .55 * d[1])), m(N))
+    curve((N[0] - L / 4 * d[0] + .25 * out[0], -(N[1] - L / 4 * d[1] + .25 * out[1])),
+          (E[0] + L / 3 * d[0] + .35 * out[0], -(E[1] + L / 3 * d[1] + .35 * out[1])), m(E))
+    curve(m(C), m(C), (C[0] - rc * eL[0], -(C[1] - rc * eL[1])))               # rounded wing
+    c.line_to(*f(tip_r * eL[0], -tip_r * eL[1]))                               # right edge
+    curve((0, 0), (0, 0), (tip_r * eL[0], tip_r * eL[1]))                      # rounded tip
     c.close_path()
 
 

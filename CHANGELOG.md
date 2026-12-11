@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.24 (Arch edition 0.4.12)
+
+- **btogs Mono: tail centred.** The short, rounded tail now sits exactly on the arrow's
+  axis (the line that halves the tip's angle), with both halves mirror images. Its sides
+  bow outward and it joins the head through small, soft curves.
+
 ## 0.1.23 (Arch edition 0.4.11)
 
 - **btogs Mono, reshaped.** The arrow is now a rounded version of the classic tailed arrow:
