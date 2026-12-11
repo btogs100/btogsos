@@ -128,7 +128,7 @@ def arrow_pts(shape):
     return [(5, 4), (5.4, 23.6), (10.6, 18.9), (20.6, 17.2)]   # dart
 
 
-STUB = dict(half=21.5, edge=17.8, base=14.4, tail=6.4, hw=1.3, tilt=0.0, shift=0.0)   # tail exactly on the axis
+STUB = dict(half=21.5, edge=17.8, base=15.4, tail=5.6, hw=1.3, tilt=0.0, shift=0.0, bow=0.9, join=1.0)   # tail exactly on the axis; bottom edges bow outward
 
 
 def stub_arrow(c, k=1.0, mirror=False):
@@ -150,17 +150,35 @@ def stub_arrow(c, k=1.0, mirror=False):
     eL = (math.cos(half), -math.sin(half))
     C = (P["edge"] * eL[0], P["edge"] * eL[1])      # left corner; the wing is its mirror
     hw, u0, u1 = P["hw"], P["base"], P["base"] + P["tail"]
+    m = lambda q: (q[0], -q[1])
+    def curve(p1, p2, p3, tail=False):
+        c.curve_to(*f(*p1, tail), *f(*p2, tail), *f(*p3, tail))
+    bow, jn = P["bow"], P["join"]
+    T = (u0, -hw)                                   # where the bottom edge meets the tail
     c.move_to(*f(0, 0))
     c.line_to(*f(*C))                                # left edge
-    c.line_to(*f(u0, -hw, True))                     # up into the tail
+    if bow > 0:   # bottom edge bows outward (convex), then a small soft join into the tail
+        d = (T[0] - C[0], T[1] - C[1])
+        Ld = math.hypot(*d)
+        nrm = (-d[1] / Ld, d[0] / Ld)               # perpendicular to the edge…
+        if nrm[0] < 0:                              # …pointing away from the tip (outward)
+            nrm = (-nrm[0], -nrm[1])
+        B1 = (C[0] + d[0] / 3 + nrm[0] * bow, C[1] + d[1] / 3 + nrm[1] * bow)
+        B2 = (T[0] - d[0] / 3 + nrm[0] * bow, T[1] - d[1] / 3 + nrm[1] * bow)
+        curve(B1, B2, T)
+    else:
+        c.line_to(*f(u0, -hw, True))                 # up into the tail
     c.line_to(*f(u1 - hw, -hw, True))                # tail, left side
     steps = 16                                       # round tail end
     for s_ in range(1, steps):
         ang = -math.pi / 2 + math.pi * s_ / steps
         c.line_to(*f(u1 - hw + hw * math.cos(ang), hw * math.sin(ang), True))
     c.line_to(*f(u1 - hw, hw, True))                 # tail, right side
-    c.line_to(*f(u0, hw, True))
-    c.line_to(*f(C[0], -C[1]))                       # out to the wing
+    if bow > 0:
+        curve(m(B2), m(B1), m(C))
+    else:
+        c.line_to(*f(u0, hw, True))
+        c.line_to(*f(C[0], -C[1]))                   # out to the wing
     c.close_path()                                   # right edge back to the tip
 
 

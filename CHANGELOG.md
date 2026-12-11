@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.27 (Arch edition 0.4.15)
+
+- **btogs Mono: convex bottom.** The arrowhead's bottom edges, either side of the small
+  centred tail, now curve outward instead of cutting in.
+
 ## 0.1.26 (Arch edition 0.4.14)
 
 - **btogs Mono: tail exactly centred.** The small tail now runs along the line from the
