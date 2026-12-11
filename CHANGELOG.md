@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.34 (Arch edition 0.4.22)
+
+- **More natural hands.** Fingers now fan out from the palm at different angles and
+  lengths and taper toward the tips, the knuckles of the fist and the pointing hand follow
+  a curved row, and the thumb angles outward.
+
 ## 0.1.33 (Arch edition 0.4.21)
 
 - **Better hands in all four cursor themes.** Each hand is now one connected shape: the

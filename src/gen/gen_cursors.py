@@ -300,38 +300,78 @@ def creases(p, segs, w=0.6):
     p.stroke(lambda c: [(c.move_to(*a), c.line_to(*b)) for a, b in segs], p.t["line"], w)
 
 
+def taper(c, x1, y1, x2, y2, w1, w2):
+    """A finger: from (x1, y1) (base, width w1) to (x2, y2) (tip, width w2), round ends."""
+    a = math.atan2(y2 - y1, x2 - x1)
+    c.new_sub_path()
+    c.arc(x2, y2, w2 / 2, a - math.pi / 2, a + math.pi / 2)
+    c.arc(x1, y1, w1 / 2, a + math.pi / 2, a + 3 * math.pi / 2)
+    c.close_path()
+
+
+def fan(px, py, ang, r0, r1):
+    """Points at radius r0 and r1 from the pivot (px, py), at ang degrees from straight up."""
+    t = math.radians(ang)
+    return (px + r0 * math.sin(t), py - r0 * math.cos(t)), (px + r1 * math.sin(t), py - r1 * math.cos(t))
+
+
+# fingers fan out from a pivot low in the palm: (angle°, length) for index, middle, ring, little
+FINGERS = ((-17, 18.6), (-5.5, 20.2), (5.5, 19.4), (16.5, 16.8))
+PIVOT, R0 = (16.4, 27.4), 10.2
+
+
 def hand_point(p):
     def build(c):
-        capsule(c, 12.6, 4.4, 12.6, 15.5, 3.3)                  # index finger
-        for x, top in ((15.5, 13.0), (18.2, 13.8), (20.6, 15.0)):
-            capsule(c, x, top, x, 17.0, 3.0)                    # curled fingers
-        palm_path(c, 10.9, 14.2, 22.1, 25.2)
-        capsule(c, 11.6, 21.0, 8.6, 17.4, 3.0)                  # thumb
+        taper(c, 12.7, 15.0, 12.7, 4.5, 3.4, 3.0)                 # index finger, pointing
+        # curled fingers: a curved row of knuckles, each turned a little further out
+        for ang, r in ((-1, 13.6), (9, 13.2), (19, 12.2)):
+            (bx, by), (tx, ty) = fan(*PIVOT, ang, R0 - 1.2, r)
+            taper(c, bx, by, tx, ty, 3.1, 2.8)
+        palm_path(c, 11.0, 14.6, 22.0, 25.4)
+        taper(c, 12.0, 21.4, 7.8, 16.8, 3.4, 2.8)                 # thumb, angled out
     p.shape(build, ow=1.25)
-    creases(p, [((16.85, 14.4), (16.85, 16.2)), ((19.4, 15.4), (19.4, 16.9))])
-    p.stroke(lambda c: (c.move_to(13.6, 22.4), c.line_to(19.4, 22.4)), p.t["deco"], 1.2)
+    segs = []
+    for a1, a2 in ((-1, 9), (9, 19)):
+        m = (a1 + a2) / 2
+        (x0, y0), (x1, y1) = fan(*PIVOT, m, R0 + .2, R0 + 2.1)
+        segs.append(((x0, y0), (x1, y1)))
+    creases(p, segs)
+    p.stroke(lambda c: (c.move_to(13.8, 22.8), c.line_to(19.4, 22.8)), p.t["deco"], 1.2)
 
 
 def hand_open(p):
     def build(c):
-        for x, top in ((12.0, 8.4), (14.85, 6.6), (17.7, 7.2), (20.4, 9.4)):
-            capsule(c, x, top, x, 17.0, 2.95)                   # fingers, overlapping
-        palm_path(c, 10.5, 14.6, 21.9, 25.4)
-        capsule(c, 11.2, 21.2, 7.9, 17.0, 3.0)                  # thumb
+        for ang, r in FINGERS:
+            (bx, by), (tx, ty) = fan(*PIVOT, ang, R0 - 1.0, r)
+            taper(c, bx, by, tx, ty, 3.1, 2.55)                   # fingers, splayed
+        palm_path(c, 10.6, 15.0, 22.0, 25.6)
+        taper(c, 12.2, 21.6, 6.9, 15.9, 3.4, 2.7)                 # thumb, angled out
     p.shape(build, ow=1.25)
-    creases(p, [((13.42, 10.0), (13.42, 15.0)), ((16.27, 9.4), (16.27, 15.0)), ((19.05, 10.8), (19.05, 15.0))])
-    p.stroke(lambda c: (c.move_to(13.4, 22.6), c.line_to(19.0, 22.6)), p.t["deco"], 1.2)
+    segs = []
+    for (a1, _), (a2, _) in zip(FINGERS, FINGERS[1:]):
+        m = (a1 + a2) / 2
+        (x0, y0), (x1, y1) = fan(*PIVOT, m, R0 + 1.4, R0 + 3.8)
+        segs.append(((x0, y0), (x1, y1)))
+    creases(p, segs)
+    p.stroke(lambda c: (c.move_to(13.6, 23.0), c.line_to(19.0, 23.0)), p.t["deco"], 1.2)
 
 
 def hand_closed(p):
     def build(c):
-        for x in (12.0, 14.85, 17.7, 20.4):
-            capsule(c, x, 13.0, x, 15.4, 2.95)                  # knuckles
-        palm_path(c, 10.5, 13.6, 21.9, 24.4)
-        capsule(c, 11.2, 20.0, 8.2, 16.8, 3.0)                  # thumb
+        # bent fingers: a curved row of knuckles
+        for ang, r in ((-17, 13.7), (-5.5, 14.5), (5.5, 14.2), (16.5, 13.0)):
+            (bx, by), (tx, ty) = fan(*PIVOT, ang, R0 - 1.0, r)
+            taper(c, bx, by, tx, ty, 3.1, 2.9)
+        palm_path(c, 10.6, 14.4, 22.0, 25.0)
+        taper(c, 12.2, 20.6, 8.0, 16.4, 3.4, 2.9)                 # thumb, folded across
     p.shape(build, ow=1.25)
-    creases(p, [((13.42, 12.8), (13.42, 14.4)), ((16.27, 12.8), (16.27, 14.4)), ((19.05, 12.8), (19.05, 14.4))])
-    p.stroke(lambda c: (c.move_to(13.4, 21.6), c.line_to(19.0, 21.6)), p.t["deco"], 1.2)
+    segs = []
+    for a1, a2 in ((-17, -5.5), (-5.5, 5.5), (5.5, 16.5)):
+        m = (a1 + a2) / 2
+        (x0, y0), (x1, y1) = fan(*PIVOT, m, R0 + .6, R0 + 2.6)
+        segs.append(((x0, y0), (x1, y1)))
+    creases(p, segs)
+    p.stroke(lambda c: (c.move_to(13.6, 22.2), c.line_to(19.0, 22.2)), p.t["deco"], 1.2)
 
 
 # ── the rest ──
