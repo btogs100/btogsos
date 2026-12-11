@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.36 (Arch edition 0.4.24)
+
+- **New hands, Capitaine style.** Slim upright index finger with small curled-finger bumps,
+  thin separate fingers on the open hand, a long thumb sweeping out to the lower left, a
+  compact palm and fist, and a thinner outline. Drawn from scratch; nothing else changed.
+
 ## 0.1.35 (Arch edition 0.4.23)
 
 - **Hands: fuller fingers in front.** Fingers are wider and longer and flow straight into

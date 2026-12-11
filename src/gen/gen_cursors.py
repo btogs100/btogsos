@@ -322,56 +322,36 @@ PIVOT, R0 = (16.4, 27.4), 10.2
 
 def hand_point(p):
     def build(c):
-        taper(c, 12.7, 16.0, 12.7, 4.3, 3.7, 3.2)                 # index finger, pointing
-        # curled fingers: a curved row of knuckles, each turned a little further out
-        for ang, r in ((-1, 13.6), (9, 13.2), (19, 12.2)):
-            (bx, by), (tx, ty) = fan(*PIVOT, ang, R0 - 1.2, r)
-            taper(c, bx, by, tx, ty, 3.5, 3.2)
-        palm_path(c, 11.0, 15.4, 21.8, 25.4, r_top=4.0)
-        taper(c, 12.0, 21.4, 7.8, 16.8, 3.4, 2.8)                 # thumb, angled out
-    p.shape(build, ow=1.25)
-    segs = []
-    for a1, a2 in ((-1, 9), (9, 19)):
-        m = (a1 + a2) / 2
-        (x0, y0), (x1, y1) = fan(*PIVOT, m, R0 + .2, R0 + 2.1)
-        segs.append(((x0, y0), (x1, y1)))
-    creases(p, segs)
-    p.stroke(lambda c: (c.move_to(13.8, 22.8), c.line_to(19.4, 22.8)), p.t["deco"], 1.2)
+        taper(c, 12.4, 15.5, 12.4, 3.8, 3.0, 2.7)                 # slim index finger, upright
+        for x, top in ((15.1, 12.4), (17.5, 13.0), (19.8, 13.9)):
+            capsule(c, x, top, x, 17.0, 2.5)                       # curled fingers: small bumps
+        rrect(c, 10.9, 14.6, 10.3, 9.8, 2.6)                       # compact palm
+        taper(c, 13.6, 22.4, 6.2, 16.4, 3.8, 2.6)                  # long thumb sweeping out left
+    p.shape(build, ow=1.05)
+    creases(p, [((16.3, 13.4), (16.3, 15.4)), ((18.65, 14.0), (18.65, 15.8))], w=.5)
+    p.stroke(lambda c: (c.move_to(14.0, 22.0), c.line_to(19.4, 22.0)), p.t["deco"], 1.1)
 
 
 def hand_open(p):
     def build(c):
-        for ang, r in FINGERS:
-            (bx, by), (tx, ty) = fan(*PIVOT, ang, R0 - 1.0, r)
-            taper(c, bx, by, tx, ty, 3.6, 3.0)                    # fingers, splayed, full width
-        palm_path(c, 11.0, 16.2, 21.6, 25.8, r_top=4.0)          # palm top hidden under the fingers
-        taper(c, 12.2, 21.6, 6.9, 15.9, 3.4, 2.7)                 # thumb, angled out
-    p.shape(build, ow=1.25)
-    segs = []
-    for (a1, _), (a2, _) in zip(FINGERS, FINGERS[1:]):
-        m = (a1 + a2) / 2
-        (x0, y0), (x1, y1) = fan(*PIVOT, m, R0 + 0.2, R0 + 3.6)
-        segs.append(((x0, y0), (x1, y1)))
-    creases(p, segs)
-    p.stroke(lambda c: (c.move_to(13.6, 23.0), c.line_to(19.0, 23.0)), p.t["deco"], 1.2)
+        for ang, x, top in ((-7, 12.3, 7.4), (-2.5, 15.0, 5.8), (2.5, 17.7, 6.4), (7, 20.3, 8.6)):
+            t = math.radians(ang)
+            taper(c, x, 16.8, x + (16.8 - top) * math.sin(t), top, 2.5, 2.3)   # thin separate fingers
+        rrect(c, 11.0, 15.2, 10.6, 10.0, 3.0)                      # palm
+        taper(c, 13.8, 23.0, 6.6, 17.0, 3.7, 2.5)                  # long thumb sweeping out left
+    p.shape(build, ow=1.05)
+    p.stroke(lambda c: (c.move_to(14.0, 22.6), c.line_to(19.4, 22.6)), p.t["deco"], 1.1)
 
 
 def hand_closed(p):
     def build(c):
-        # bent fingers: a curved row of knuckles
-        for ang, r in ((-17, 13.7), (-5.5, 14.5), (5.5, 14.2), (16.5, 13.0)):
-            (bx, by), (tx, ty) = fan(*PIVOT, ang, R0 - 1.0, r)
-            taper(c, bx, by, tx, ty, 3.6, 3.3)
-        palm_path(c, 11.0, 15.4, 21.6, 25.0, r_top=4.0)
-        taper(c, 12.2, 20.6, 8.0, 16.4, 3.4, 2.9)                 # thumb, folded across
-    p.shape(build, ow=1.25)
-    segs = []
-    for a1, a2 in ((-17, -5.5), (-5.5, 5.5), (5.5, 16.5)):
-        m = (a1 + a2) / 2
-        (x0, y0), (x1, y1) = fan(*PIVOT, m, R0 + .6, R0 + 2.6)
-        segs.append(((x0, y0), (x1, y1)))
-    creases(p, segs)
-    p.stroke(lambda c: (c.move_to(13.6, 22.2), c.line_to(19.0, 22.2)), p.t["deco"], 1.2)
+        for x, top in ((12.4, 12.4), (15.1, 11.8), (17.8, 12.0), (20.3, 12.8)):
+            capsule(c, x, top, x, 15.0, 2.55)                      # knuckles
+        rrect(c, 11.0, 13.6, 10.6, 10.6, 2.8)                      # compact fist
+        taper(c, 12.8, 20.6, 8.6, 17.4, 3.4, 2.6)                  # short thumb
+    p.shape(build, ow=1.05)
+    creases(p, [((13.75, 12.6), (13.75, 14.6)), ((16.45, 12.4), (16.45, 14.6)), ((19.05, 12.8), (19.05, 14.6))], w=.5)
+    p.stroke(lambda c: (c.move_to(13.6, 21.6), c.line_to(19.2, 21.6)), p.t["deco"], 1.1)
 
 
 # ── the rest ──
@@ -443,7 +423,7 @@ def catalogue():
     C = {
         "default": (lambda p, f: draw_arrow(p), (5, 4), False),
         "right_ptr": (lambda p, f: draw_mirror_arrow(p), (27, 4), False),
-        "pointer": (lambda p, f: hand_point(p), (12.7, 2.7), False),
+        "pointer": (lambda p, f: hand_point(p), (12.4, 2.6), False),
         "grab": (lambda p, f: hand_open(p), (16, 15), False),
         "grabbing": (lambda p, f: hand_closed(p), (16, 15), False),
         "text": (lambda p, f: ibeam(p), (16, 16), False),
