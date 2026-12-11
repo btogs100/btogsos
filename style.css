@@ -196,3 +196,16 @@ details p { margin: 0 0 16px; }
   .brand span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* cursor themes */
+.cursors { margin: 8px 0 36px; }
+.cursors > p { max-width: 860px; color: var(--muted); }
+.cursor-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 18px 0 12px; }
+.cursor-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card, transparent); }
+.cursor-card img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--border); }
+.cursor-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+.cursor-row > div { flex: 1; }
+.cursor-row h3 { margin: 0 0 2px; }
+.cursor-row p { margin: 0; font-size: 14px; color: var(--muted); }
+.cursor-card.frost .btn.primary { background: var(--focus); border-color: var(--focus); }
+.cursor-how { font-size: 14px; color: var(--muted); max-width: 860px; }

@@ -237,6 +237,27 @@
     </div>
     <a class="btn big" data-arch-iso href="https://github.com/btogs100/btogsos/releases/download/arch-latest/btogsos-arch-x86_64.iso">⭳ Download Arch ISO</a>
   </div>
+  <div class="cursors" id="cursors">
+    <h2>btogs cursor themes</h2>
+    <p>Two cursor sets made for btogsOS, with a full set of pointers, hands, resize arrows and an animated busy spinner, in sizes 24–96 px. They come with both editions (pick one in <em>System Settings → Colors &amp; Themes → Cursors</em> on KDE, or <em>Budgie Desktop Settings → Style → Cursors</em>), and they work on any Linux desktop: Ubuntu, Fedora, KDE, GNOME, X11 or Wayland.</p>
+    <div class="cursor-cards">
+      <article class="cursor-card">
+        <img src="assets/cursors-ember.png" alt="btogs Ember cursors: charcoal arrows and hands with orange accents" loading="lazy">
+        <div class="cursor-row">
+          <div><h3>btogs Ember</h3><p>Charcoal with an orange accent, classic arrow. Stands out on light windows.</p></div>
+          <a class="btn primary" href="cursors/btogs-ember.tar.gz" download>⭳ Download</a>
+        </div>
+      </article>
+      <article class="cursor-card frost">
+        <img src="assets/cursors-frost.png" alt="btogs Frost cursors: white rounded arrows and hands with cyan accents" loading="lazy">
+        <div class="cursor-row">
+          <div><h3>btogs Frost</h3><p>White with a cyan accent, rounded dart arrow. Stands out on dark windows.</p></div>
+          <a class="btn primary" href="cursors/btogs-frost.tar.gz" download>⭳ Download</a>
+        </div>
+      </article>
+    </div>
+    <p class="cursor-how"><strong>Install on another Linux:</strong> <code>mkdir -p ~/.local/share/icons &amp;&amp; tar -xzf btogs-ember.tar.gz -C ~/.local/share/icons</code> (or <code>btogs-frost.tar.gz</code>), then choose it in your desktop's cursor settings. On GNOME/Ubuntu: <code>gsettings set org.gnome.desktop.interface cursor-theme btogs-ember</code>. Log out and back in if some apps keep the old cursor.</p>
+  </div>
   <div class="steps">
     <div class="step"><span>1</span><div><h3>Check the download (optional)</h3>
       <p>Linux: <code>sha256sum -c btogsos-amd64.iso.sha256</code> in the folder with both files. Windows: <code>certutil -hashfile btogsos-amd64.iso SHA256</code> and compare with the checksum file.</p></div></div>
