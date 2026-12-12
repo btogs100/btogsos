@@ -2,19 +2,19 @@ Origin: btogsOS
 Label: btogsOS
 Suite: trixie
 Codename: trixie
-Date: Fri, 11 Dec 2026 20:29:34 UTC
+Date: Fri, 11 Dec 2026 23:39:24 UTC
 Architectures: amd64
 Components: main
 Description: btogsOS packages for Debian trixie
 MD5Sum:
- 4090ec88409cd44afe4cc8ac7242e22b 13824 main/binary-amd64/Packages
- 3f7538293e8829c80bf4f1cb1e8b38bd 5487 main/binary-amd64/Packages.gz
+ a8d5d67e5ca5645d33da29e3acdda984 13824 main/binary-amd64/Packages
+ 11ba69edf04b9bc21326b2363526def7 5475 main/binary-amd64/Packages.gz
  b317e6e7c7b6196422471c7f3ef0e3b0 131 main/binary-amd64/Release
 SHA1:
- 3330066d20b0893c8a8e18e5e8eb4c9f2caf4d0d 13824 main/binary-amd64/Packages
- 408bd24bafaff0ac3802a7218874a9a9eea3068d 5487 main/binary-amd64/Packages.gz
+ 6fecc57185a07a98b9d18cccf55b91080589c685 13824 main/binary-amd64/Packages
+ 3f44ab77393da26bce539593fc555c3ec13b5549 5475 main/binary-amd64/Packages.gz
  58f836c4f7113213f324ba52d6760469f2d3ab4b 131 main/binary-amd64/Release
 SHA256:
- 22408c93bbfe78cb55a54ee366f30539d1b0550317cb2d0c38d04b2e6b17e1fb 13824 main/binary-amd64/Packages
- bd711edae88b036e8d688ab80083ee934340e1707b0093e97cf13507a2335ca1 5487 main/binary-amd64/Packages.gz
+ ebee39561d5c70a06736d6a3a78b803f5537018fddf77b68f281cef640ec88a2 13824 main/binary-amd64/Packages
+ 896a3c8d2d27a57d5acfb7f3b68fe6f453ee196a8271df794b0c513bed0417d3 5475 main/binary-amd64/Packages.gz
  b65500a5fcda117f77661a7812c929c2d3545ea2201d5f24eb1d7a22ec214b9c 131 main/binary-amd64/Release
