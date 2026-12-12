@@ -5,7 +5,7 @@
       "id": "shadow-and-flame",
       "name": "Shadow & Flame",
       "category": "From btogs",
-      "blurb": "A Middle-earth real-time strategy game in the style of C&C Generals, with a 16-bit look.",
+      "blurb": "CnC-like game based in the Middle Earth by Bagel_8252",
       "web": "https://btogs100.github.io/btogsos/games/shadow-and-flame.html",
       "icon": []
     },
@@ -13,7 +13,7 @@
       "id": "vector-rift",
       "name": "Vector Rift",
       "category": "From btogs",
-      "blurb": "A browser game by btogs.",
+      "blurb": "3D browser shooter by Bagel_8252",
       "web": "https://btogs100.github.io/btogsos/games/vector-rift.html",
       "icon": []
     },
@@ -21,7 +21,7 @@
       "id": "cli-sim",
       "name": "CLI Sim",
       "category": "From btogs",
-      "blurb": "An Arch Linux terminal simulator: try pacman, games and more in a pretend terminal.",
+      "blurb": "CLI playground by btogs",
       "web": "https://btogs100.github.io/btogsos/games/cli-sim.html",
       "icon": []
     },
