@@ -72,7 +72,7 @@ EOF
   tgz "$OUT/apps/$name.tar.gz" "$work" "$name"
 }
 A="$ROOT/src/apps"
-app_tar btogs-games btogs_games.py "$A"/btogs-games/{btogs_games.py,common.py,blocks.py,fit.py,bubbles.py,discover.py,catalog.json,btogs-games-helper,btogs-games.desktop,btogs-games.svg}
+app_tar btogs-games btogs_games.py "$A"/btogs-games/{btogs_games.py,common.py,blocks.py,fit.py,bubbles.py,merge.py,sweep.py,snake.py,discover.py,catalog.json,btogs-games-helper,btogs-games.desktop,btogs-games.svg}
 app_tar btogs-cleaner btogs_cleaner.py "$A"/{btogs_cleaner.py,btogs-cleaner-helper,btogs-cleaner.desktop,btogs-cleaner.svg}
 for p in btogs-games btogs-cleaner; do
   deb=$(latest_deb "$p") && [ -n "$deb" ] && cp "$deb" "$OUT/apps/$p.deb" || echo "make-extras: no $p .deb in $DEBS (skipped)" >&2

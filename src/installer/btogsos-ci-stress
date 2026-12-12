@@ -18,6 +18,25 @@ say "started; desktop processes:$shell_procs"
 command -v gsettings >/dev/null && say "idle suspend on AC: $(gsettings get org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 2>/dev/null || echo n/a)"
 mem "idle after login"
 
+# btogs Games' Discover, as a normal user sees it: package lists, the password-window agent,
+# and which catalogue games it finds
+if [ -d /usr/lib/btogs-games ]; then
+  say "discover: system package lists: $(ls /var/lib/pacman/sync/*.db /var/lib/apt/lists/*_Packages* 2>/dev/null | wc -l) files"
+  say "discover: password agent: $(pgrep -a -f 'polkit.*(agent|kde|gnome|dialog)|budgie-polkit|polkit-mate|lxpolkit' 2>/dev/null | awk '{print $2}' | xargs -r -n1 basename | sort -u | tr '\n' ' ')"
+  python3 - <<'PY' 2>&1 | sed 's/^/BTOGSOS-CI-STRESS: discover: /' | sudo tee /dev/ttyS0 >/dev/null
+import sys, time
+sys.path.insert(0, "/usr/lib/btogs-games")
+import discover as D
+t = time.time()
+names = sorted({n for g in D.CATALOG for n in g["arch" if D.ARCH else "debian"]})
+info = D.query(names)
+ok = [n for n in names if info[n]["available"]]
+print(f"{'pacman' if D.ARCH else 'apt'}; lists missing: {D.lists_missing()}; {len(ok)} of {len(names)} available in {time.time() - t:.0f} s")
+print("available:", " ".join(f"{n}({info[n]['size']})" for n in ok)[:900])
+print("not offered:", " ".join(n for n in names if not info[n]["available"]))
+PY
+fi
+
 # ── btogs Papers mode (btogsos.ci-papers): measure the desktop, then turn on Aurora with a
 # thunderstorm on top, measure again, and keep it running for everything below ──
 cpu_busy() {   # % of all CPU time used over $1 seconds

@@ -1,89 +1,291 @@
 {
-  "_comment": "btogs Games Discover catalogue. 'debian' / 'arch' list package names to try in order (the first one the system's repositories offer is used). The root helper installs only names listed here. 'run' lists commands to start the game, first found wins. Sizes are read from the package manager at run time.",
+  "_comment": "btogs Games Discover catalogue. 'debian' / 'arch' list package names to try in order (the first one the system's repositories offer is used). The root helper installs only names listed here. 'run' lists commands to start the game, first found wins. Sizes are read from the package manager at run time. Entries with 'web' are single-page browser games: Play opens the page, Install keeps an offline copy with a menu launcher (no root).",
   "games": [
     {
-      "id": "supertuxkart", "name": "SuperTuxKart", "category": "Racing",
+      "id": "shadow-and-flame",
+      "name": "Shadow & Flame",
+      "category": "From btogs",
+      "blurb": "A Middle-earth real-time strategy game in the style of C&C Generals, with a 16-bit look.",
+      "web": "https://btogs100.github.io/btogsos/games/shadow-and-flame.html",
+      "icon": []
+    },
+    {
+      "id": "vector-rift",
+      "name": "Vector Rift",
+      "category": "From btogs",
+      "blurb": "A browser game by btogs.",
+      "web": "https://btogs100.github.io/btogsos/games/vector-rift.html",
+      "icon": []
+    },
+    {
+      "id": "cli-sim",
+      "name": "CLI Sim",
+      "category": "From btogs",
+      "blurb": "An Arch Linux terminal simulator: try pacman, games and more in a pretend terminal.",
+      "web": "https://btogs100.github.io/btogsos/games/cli-sim.html",
+      "icon": []
+    },
+    {
+      "id": "supertuxkart",
+      "name": "SuperTuxKart",
+      "category": "Racing",
       "blurb": "Kart racing with Tux and friends: tracks, items, story mode and split-screen.",
-      "debian": ["supertuxkart"], "arch": ["supertuxkart"],
-      "run": ["supertuxkart"], "icon": ["supertuxkart"]
+      "debian": [
+        "supertuxkart"
+      ],
+      "arch": [
+        "supertuxkart"
+      ],
+      "run": [
+        "supertuxkart"
+      ],
+      "icon": [
+        "supertuxkart"
+      ]
     },
     {
-      "id": "supertux", "name": "SuperTux", "category": "Platformer",
+      "id": "supertux",
+      "name": "SuperTux",
+      "category": "Platformer",
       "blurb": "A classic side-scrolling jump-and-run across icy worlds.",
-      "debian": ["supertux"], "arch": ["supertux"],
-      "run": ["supertux2"], "icon": ["supertux", "supertux2"]
+      "debian": [
+        "supertux"
+      ],
+      "arch": [
+        "supertux"
+      ],
+      "run": [
+        "supertux2"
+      ],
+      "icon": [
+        "supertux",
+        "supertux2"
+      ]
     },
     {
-      "id": "extremetuxracer", "name": "Extreme Tux Racer", "category": "Racing",
+      "id": "extremetuxracer",
+      "name": "Extreme Tux Racer",
+      "category": "Racing",
       "blurb": "Slide Tux down snowy slopes, collecting herring against the clock.",
-      "debian": ["extremetuxracer"], "arch": ["extremetuxracer"],
-      "run": ["etr"], "icon": ["etr", "extremetuxracer"]
+      "debian": [
+        "extremetuxracer"
+      ],
+      "arch": [
+        "extremetuxracer"
+      ],
+      "run": [
+        "etr"
+      ],
+      "icon": [
+        "etr",
+        "extremetuxracer"
+      ]
     },
     {
-      "id": "luanti", "name": "Luanti", "category": "Sandbox",
+      "id": "luanti",
+      "name": "Luanti",
+      "category": "Sandbox",
       "blurb": "Build and explore blocky worlds (formerly Minetest).",
-      "debian": ["luanti", "minetest"], "arch": ["luanti"],
-      "run": ["luanti", "minetest"], "icon": ["luanti", "org.luanti.luanti", "minetest", "net.minetest.minetest"]
+      "debian": [
+        "luanti",
+        "minetest"
+      ],
+      "arch": [
+        "luanti"
+      ],
+      "run": [
+        "luanti",
+        "minetest"
+      ],
+      "icon": [
+        "luanti",
+        "org.luanti.luanti",
+        "minetest",
+        "net.minetest.minetest"
+      ]
     },
     {
-      "id": "wesnoth", "name": "Battle for Wesnoth", "category": "Strategy",
+      "id": "wesnoth",
+      "name": "Battle for Wesnoth",
+      "category": "Strategy",
       "blurb": "Turn-based fantasy strategy with long campaigns and online play.",
-      "debian": ["wesnoth"], "arch": ["wesnoth"],
-      "run": ["wesnoth"], "icon": ["wesnoth", "org.wesnoth.Wesnoth"]
+      "debian": [
+        "wesnoth"
+      ],
+      "arch": [
+        "wesnoth"
+      ],
+      "run": [
+        "wesnoth"
+      ],
+      "icon": [
+        "wesnoth",
+        "org.wesnoth.Wesnoth"
+      ]
     },
     {
-      "id": "0ad", "name": "0 A.D.", "category": "Strategy",
+      "id": "0ad",
+      "name": "0 A.D.",
+      "category": "Strategy",
       "blurb": "Real-time strategy in the ancient world. Big and demanding: best on a faster machine.",
-      "debian": ["0ad"], "arch": ["0ad"],
-      "run": ["0ad"], "icon": ["0ad", "com.play0ad.zeroad"]
+      "debian": [
+        "0ad"
+      ],
+      "arch": [
+        "0ad"
+      ],
+      "run": [
+        "0ad"
+      ],
+      "icon": [
+        "0ad",
+        "com.play0ad.zeroad"
+      ]
     },
     {
-      "id": "hedgewars", "name": "Hedgewars", "category": "Strategy",
+      "id": "hedgewars",
+      "name": "Hedgewars",
+      "category": "Strategy",
       "blurb": "Turn-based artillery battles between teams of hedgehogs.",
-      "debian": ["hedgewars"], "arch": ["hedgewars"],
-      "run": ["hedgewars"], "icon": ["hedgewars", "org.hedgewars.Hedgewars"]
+      "debian": [
+        "hedgewars"
+      ],
+      "arch": [
+        "hedgewars"
+      ],
+      "run": [
+        "hedgewars"
+      ],
+      "icon": [
+        "hedgewars",
+        "org.hedgewars.Hedgewars"
+      ]
     },
     {
-      "id": "neverball", "name": "Neverball", "category": "Puzzle",
+      "id": "neverball",
+      "name": "Neverball",
+      "category": "Puzzle",
       "blurb": "Tilt the floor to roll a ball through tricky 3D levels.",
-      "debian": ["neverball"], "arch": ["neverball"],
-      "run": ["neverball"], "icon": ["neverball"]
+      "debian": [
+        "neverball"
+      ],
+      "arch": [
+        "neverball"
+      ],
+      "run": [
+        "neverball"
+      ],
+      "icon": [
+        "neverball"
+      ]
     },
     {
-      "id": "frozen-bubble", "name": "Frozen Bubble", "category": "Puzzle",
+      "id": "frozen-bubble",
+      "name": "Frozen Bubble",
+      "category": "Puzzle",
       "blurb": "The classic penguin bubble shooter, with multiplayer.",
-      "debian": ["frozen-bubble"], "arch": ["frozen-bubble"],
-      "run": ["frozen-bubble"], "icon": ["frozen-bubble"]
+      "debian": [
+        "frozen-bubble"
+      ],
+      "arch": [
+        "frozen-bubble"
+      ],
+      "run": [
+        "frozen-bubble"
+      ],
+      "icon": [
+        "frozen-bubble"
+      ]
     },
     {
-      "id": "xmoto", "name": "X-Moto", "category": "Racing",
+      "id": "xmoto",
+      "name": "X-Moto",
+      "category": "Racing",
       "blurb": "Physics-based motocross: balance your bike over wild obstacles.",
-      "debian": ["xmoto"], "arch": ["xmoto"],
-      "run": ["xmoto"], "icon": ["xmoto"]
+      "debian": [
+        "xmoto"
+      ],
+      "arch": [
+        "xmoto"
+      ],
+      "run": [
+        "xmoto"
+      ],
+      "icon": [
+        "xmoto"
+      ]
     },
     {
-      "id": "kpat", "name": "KPatience", "category": "Cards",
+      "id": "kpat",
+      "name": "KPatience",
+      "category": "Cards",
       "blurb": "Solitaire: Klondike, Spider, FreeCell and more.",
-      "debian": ["kpat"], "arch": ["kpat"],
-      "run": ["kpat"], "icon": ["kpat"]
+      "debian": [
+        "kpat"
+      ],
+      "arch": [
+        "kpat"
+      ],
+      "run": [
+        "kpat"
+      ],
+      "icon": [
+        "kpat"
+      ]
     },
     {
-      "id": "kmines", "name": "KMines", "category": "Puzzle",
+      "id": "kmines",
+      "name": "KMines",
+      "category": "Puzzle",
       "blurb": "Minesweeper: clear the field without hitting a mine.",
-      "debian": ["kmines"], "arch": ["kmines"],
-      "run": ["kmines"], "icon": ["kmines"]
+      "debian": [
+        "kmines"
+      ],
+      "arch": [
+        "kmines"
+      ],
+      "run": [
+        "kmines"
+      ],
+      "icon": [
+        "kmines"
+      ]
     },
     {
-      "id": "kmahjongg", "name": "KMahjongg", "category": "Puzzle",
+      "id": "kmahjongg",
+      "name": "KMahjongg",
+      "category": "Puzzle",
       "blurb": "Mahjong solitaire: match tiles to clear the board.",
-      "debian": ["kmahjongg"], "arch": ["kmahjongg"],
-      "run": ["kmahjongg"], "icon": ["kmahjongg"]
+      "debian": [
+        "kmahjongg"
+      ],
+      "arch": [
+        "kmahjongg"
+      ],
+      "run": [
+        "kmahjongg"
+      ],
+      "icon": [
+        "kmahjongg"
+      ]
     },
     {
-      "id": "pingus", "name": "Pingus", "category": "Puzzle",
+      "id": "pingus",
+      "name": "Pingus",
+      "category": "Puzzle",
       "blurb": "Guide a crowd of penguins safely to the exit, Lemmings style.",
-      "debian": ["pingus"], "arch": ["pingus"],
-      "run": ["pingus"], "icon": ["pingus"]
+      "debian": [
+        "pingus"
+      ],
+      "arch": [
+        "pingus"
+      ],
+      "run": [
+        "pingus"
+      ],
+      "icon": [
+        "pingus"
+      ]
     }
   ]
 }

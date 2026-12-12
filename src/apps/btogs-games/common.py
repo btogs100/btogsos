@@ -111,3 +111,42 @@ def tile(p: QtGui.QPainter, r: QtCore.QRectF, color: str, alpha: int = 255, radi
     p.drawRoundedRect(r, radius, radius)
     p.setBrush(QtGui.QColor(255, 255, 255, int(40 * alpha / 255)))
     p.drawRoundedRect(QtCore.QRectF(r.x(), r.y(), r.width(), r.height() * 0.3), radius, radius)
+
+
+class Popups:
+    """Floating "+120" score texts and short banners ("Level 3") that rise and fade.
+    Owners call add() and paint(); a shared timer repaints the owner while any are alive."""
+
+    LIFE = 900   # ms
+
+    def __init__(self, owner: QtWidgets.QWidget):
+        self.owner, self.items = owner, []
+        self.clock = QtCore.QElapsedTimer(); self.clock.start()
+        self.timer = QtCore.QTimer(owner, interval=16, timeout=self._tick)
+
+    def add(self, text: str, x: float, y: float, color: str = TEXT, size: int = 14):
+        self.items.append((text, x, y, color, size, self.clock.elapsed()))
+        if not self.timer.isActive():
+            self.timer.start()
+
+    def _tick(self):
+        now = self.clock.elapsed()
+        self.items = [i for i in self.items if now - i[5] < self.LIFE]
+        if not self.items:
+            self.timer.stop()
+        self.owner.update()
+
+    def paint(self, p: QtGui.QPainter):
+        now = self.clock.elapsed()
+        for text, x, y, color, size, t0 in self.items:
+            k = min(1.0, (now - t0) / self.LIFE)
+            c = QtGui.QColor(color); c.setAlphaF(max(0.0, 1 - k * k))
+            f = p.font(); f.setPixelSize(int(size * (1 + .15 * (1 - k)))); f.setBold(True); p.setFont(f)
+            r = QtCore.QRectF(x - 150, y - 30 - 34 * k, 300, 40)
+            p.setPen(QtGui.QColor(0, 0, 0, int(120 * (1 - k)))); p.drawText(r.translated(1, 1), Qt.AlignmentFlag.AlignCenter, text)
+            p.setPen(c); p.drawText(r, Qt.AlignmentFlag.AlignCenter, text)
+
+
+def ease_out(t: float) -> float:
+    t = max(0.0, min(1.0, t))
+    return 1 - (1 - t) ** 3

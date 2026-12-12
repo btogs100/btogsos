@@ -2,13 +2,13 @@
 Type=Application
 Name=btogs Games
 GenericName=Games
-Comment=Blocks, Fit and Bubbles, and more free games to install
+Comment=Blocks, Fit, Bubbles, Merge, Sweep and Snake, plus more free games to install
 Exec=btogs-games
 Icon=btogs-games
 Categories=Game;BlocksGame;LogicGame;
-Keywords=game;games;blocks;puzzle;bubbles;fit;discover;supertuxkart;
+Keywords=game;games;blocks;puzzle;bubbles;fit;merge;2048;minesweeper;sweep;snake;discover;supertuxkart;
 StartupNotify=true
-Actions=blocks;fit;bubbles;discover;
+Actions=blocks;fit;bubbles;merge;sweep;snake;discover;
 
 [Desktop Action blocks]
 Name=Blocks
@@ -21,6 +21,18 @@ Exec=btogs-games fit
 [Desktop Action bubbles]
 Name=Bubbles
 Exec=btogs-games bubbles
+
+[Desktop Action merge]
+Name=Merge
+Exec=btogs-games merge
+
+[Desktop Action sweep]
+Name=Sweep
+Exec=btogs-games sweep
+
+[Desktop Action snake]
+Name=Snake
+Exec=btogs-games snake
 
 [Desktop Action discover]
 Name=Discover games

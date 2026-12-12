@@ -12,7 +12,7 @@ import random
 
 from PyQt6 import QtCore, QtGui, QtWidgets
 
-from common import GRID, LINE, MUTED, best, overlay, save_best, side_panel
+from common import GRID, LINE, MUTED, Popups, best, overlay, save_best, side_panel
 
 Qt = QtCore.Qt
 COLS, ROWS = 11, 14            # grid size; bubbles reaching row ROWS-1 end the game
@@ -223,6 +223,7 @@ class BubbleBoard(QtWidgets.QWidget):
         self.timer = QtCore.QTimer(self, interval=16, timeout=self.tick)
         self.timer.start()
         self.anim = []   # falling bubbles: [x, y, vy, colour, alpha]
+        self.popups = Popups(self)
 
     def metrics(self):
         L = self.logic
@@ -236,8 +237,17 @@ class BubbleBoard(QtWidgets.QWidget):
         moved = False
         if L.flying:
             for _ in range(4):
+                fx, fy = L.flying[0], L.flying[1]
+                score0, level0 = L.score, L.level
                 res = L.step()
                 if res is not None:
+                    u, ox, oy = self.metrics()
+                    if L.score > score0:
+                        self.popups.add(f"+{L.score - score0}", ox + fx * u, oy + fy * u, "#FFFFFF", 18)
+                    if res.get("dropped", 0) >= 3:
+                        self.popups.add("Avalanche!", ox + L.W * u / 2, oy + L.H * u * .45, "#FFC24B", 24)
+                    if L.level > level0:
+                        self.popups.add("Board cleared!", ox + L.W * u / 2, oy + L.H * u * .4, "#2EC4D6", 28)
                     if L.over:
                         self.best = save_best("bubbles", L.score)
                     self.changed.emit()
@@ -329,6 +339,7 @@ class BubbleBoard(QtWidgets.QWidget):
         bubble(p, X(sx - 3.2), Y(sy + .25), u * .7, L.next)       # next, smaller, to the left
         p.setPen(QtGui.QColor(MUTED)); f = p.font(); f.setPointSize(8); p.setFont(f)
         p.drawText(QtCore.QRectF(X(sx - 4.4), Y(sy - 2.0), u * 2.4, u), Qt.AlignmentFlag.AlignCenter, "next")
+        self.popups.paint(p)
         rect = QtCore.QRect(int(ox), int(oy), int(L.W * u), int(L.H * u))
         if L.over:
             overlay(p, rect, "Game over", "R for a new game")

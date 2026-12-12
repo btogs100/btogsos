@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.3 (Arch edition 0.5.2)
+
+- **Three new btogs games.** Merge (slide-and-merge to 2048, with undo), Sweep (minesweeper
+  with Easy, Medium and Hard boards and best times) and Snake (smooth movement, speeds up,
+  golden food). The Play page now shows all six games in a grid.
+- **More polish.** Score pop-ups in every game; "Double!", "Triple!" and level-up banners in
+  Blocks; cleared cells shrink away in Fit with combo call-outs; "Avalanche!" in Bubbles.
+- **btogs games in Discover.** Shadow & Flame, Vector Rift and CLI Sim are listed under
+  "From btogs". They play in your browser and can be saved for offline play, no password.
+- **Discover works on Arch.** archiso removes pacman's package lists from the installed
+  system, so Discover found no games. It now keeps its own copy of the lists (no password
+  needed), offers a "Load the game list" button, and falls back to a terminal for the
+  password when no password window is available.
+
 ## 0.2.2 (Arch edition 0.5.1)
 
 - **Extras for any Linux.** Every build now publishes btogsOS's apps and themes for people

@@ -11,7 +11,7 @@ import random
 
 from PyQt6 import QtCore, QtGui, QtWidgets
 
-from common import BG, GRID, best, overlay, save_best, side_panel, tile
+from common import BG, GRID, Popups, best, overlay, save_best, side_panel, tile
 
 Qt = QtCore.Qt
 W, H = 10, 20
@@ -56,6 +56,7 @@ class Board(QtWidgets.QWidget):
         self.timer = QtCore.QTimer(self, timeout=self.tick)
         self.flash = QtCore.QTimer(self, singleShot=True, timeout=self.finish_clear)
         self.best = best("blocks")
+        self.popups = Popups(self)
         self.new_game()
 
     # ── game state ──
@@ -117,12 +118,21 @@ class Board(QtWidgets.QWidget):
 
     def finish_clear(self):
         n = len(self.clearing)
+        s = self.cell_size(); ox = (self.width() - s * W) // 2; oy = (self.height() - s * H) // 2
+        mid = oy + (sum(self.clearing) / n + .5) * s
+        words = {1: "", 2: "Double!", 3: "Triple!", 4: "Four rows!"}
+        self.popups.add(f"+{LINE_SCORES[n] * self.level}", ox + s * W / 2, mid, "#FFFFFF", 18)
+        if words[n]:
+            self.popups.add(words[n], ox + s * W / 2, mid - s * 1.4, "#FFC24B", 22)
+        old_level = self.level
         self.grid = [row for y, row in enumerate(self.grid) if y not in self.clearing]
         self.grid = [[None] * W for _ in range(n)] + self.grid
         self.clearing = []
         self.score += LINE_SCORES[n] * self.level
         self.lines += n
         self.level = 1 + self.lines // 10
+        if self.level > old_level:
+            self.popups.add(f"Level {self.level}", ox + s * W / 2, oy + s * H / 2 - s * 3, "#2EC4D6", 30)
         self.spawn()
         if not self.over:
             self.timer.start(self.speed())
@@ -212,6 +222,7 @@ class Board(QtWidgets.QWidget):
                 block(x, y, color, 120, outline=True)
             for x, y in self.piece.cells():
                 block(x, y, color)
+        self.popups.paint(p)
         if self.paused or self.over:
             overlay(p, QtCore.QRect(ox, oy, s * W, s * H), "Game over" if self.over else "Paused",
                     "R for a new game" if self.over else "P to carry on")

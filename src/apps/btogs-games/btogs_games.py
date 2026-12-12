@@ -20,6 +20,9 @@ from bubbles import BubblesGame, bubble  # noqa: E402
 from common import BG, CARD, CYAN, GRID, LINE, MUTED, ORANGE, PALETTE, PANEL, STYLE, TEXT, best, tile  # noqa: E402
 from discover import DiscoverPage, game_icon, launch  # noqa: E402
 from fit import FitGame  # noqa: E402
+from merge import COLORS as MERGE_COLORS, MergeGame  # noqa: E402
+from snake import SnakeGame  # noqa: E402
+from sweep import NUM_COLORS, SweepGame  # noqa: E402
 
 Qt = QtCore.Qt
 
@@ -27,6 +30,9 @@ GAMES = [
     ("blocks", "Blocks", "Stack falling pieces and clear full rows. Gets faster as you go.", BlocksGame),
     ("fit", "Fit", "Drag pieces onto the grid. Fill a row or column to clear it.", FitGame),
     ("bubbles", "Bubbles", "Aim, fire and pop groups of three or more.", BubblesGame),
+    ("merge", "Merge", "Slide the tiles; same numbers merge. Can you make 2048?", MergeGame),
+    ("sweep", "Sweep", "Find the mines using the numbers. Three board sizes.", SweepGame),
+    ("snake", "Snake", "Eat, grow, speed up, and don't bite your tail.", SnakeGame),
 ]
 
 
@@ -58,6 +64,63 @@ def draw_art(p: QtGui.QPainter, gid: str, r: QtCore.QRectF):
                     tile(p, rr, "#FFFFFF", 200)
                 else:
                     p.setPen(Qt.PenStyle.NoPen); p.setBrush(QtGui.QColor(BG)); p.drawRoundedRect(rr, 3, 3)
+    elif gid == "merge":
+        s = r.height() / 4.6
+        ox, oy = r.center().x() - 2 * s, r.y() + .3 * s
+        vals = [[2, 4, 8, 16], [0, 32, 64, 4], [128, 256, 2, 0], [512, 1024, 2048, 8]]
+        for y in range(4):
+            for x in range(4):
+                rr = QtCore.QRectF(ox + x * s + 2, oy + y * s + 2, s - 4, s - 4)
+                v = vals[y][x]
+                p.setPen(Qt.PenStyle.NoPen)
+                if not v:
+                    p.setBrush(QtGui.QColor(BG)); p.drawRoundedRect(rr, 5, 5); continue
+                bg, fg = MERGE_COLORS[v]
+                p.setBrush(QtGui.QColor(bg)); p.drawRoundedRect(rr, 5, 5)
+                f = p.font(); f.setPixelSize(int(s * (.42 if v < 100 else .32 if v < 1000 else .25))); f.setBold(True); p.setFont(f)
+                p.setPen(QtGui.QColor(fg)); p.drawText(rr, Qt.AlignmentFlag.AlignCenter, str(v))
+    elif gid == "sweep":
+        s = r.height() / 7.4
+        cols = int(r.width() // s) - 1
+        ox, oy = r.center().x() - cols * s / 2, r.y() + .7 * s
+        layout = ["..1F1....", "..111.121", "112.11F1F", "1F1.1222.", "111..1F1.", "......111"]
+        for y, row in enumerate(layout):
+            for x in range(cols):
+                ch = row[x] if x < len(row) else "#"
+                rr = QtCore.QRectF(ox + x * s + 1, oy + y * s + 1, s - 2, s - 2)
+                p.setPen(Qt.PenStyle.NoPen)
+                if ch in ".123":
+                    p.setBrush(QtGui.QColor(BG)); p.drawRoundedRect(rr, 3, 3)
+                    if ch != ".":
+                        f = p.font(); f.setPixelSize(int(s * .6)); f.setBold(True); p.setFont(f)
+                        p.setPen(QtGui.QColor(NUM_COLORS[int(ch)])); p.drawText(rr, Qt.AlignmentFlag.AlignCenter, ch)
+                else:
+                    p.setBrush(QtGui.QColor(PANEL)); p.drawRoundedRect(rr, 3, 3)
+                    if ch == "F":
+                        c, u = rr.center(), rr.width() / 10
+                        p.setPen(QtGui.QPen(QtGui.QColor(TEXT), 1.4)); p.drawLine(QtCore.QPointF(c.x() - u, c.y() - 3 * u), QtCore.QPointF(c.x() - u, c.y() + 3 * u))
+                        p.setPen(Qt.PenStyle.NoPen); p.setBrush(QtGui.QColor(ORANGE))
+                        p.drawPolygon(QtGui.QPolygonF([QtCore.QPointF(c.x() - u, c.y() - 3 * u), QtCore.QPointF(c.x() + 2.6 * u, c.y() - 1.6 * u), QtCore.QPointF(c.x() - u, c.y() - .2 * u)]))
+    elif gid == "snake":
+        s = r.height() / 8
+        p.setPen(Qt.PenStyle.NoPen); p.setBrush(QtGui.QColor(BG))
+        for y in range(9):
+            for x in range(int(r.width() / s) + 1):
+                if (x + y) % 2 == 0:
+                    p.drawRect(QtCore.QRectF(r.x() + x * s, r.y() + y * s, s, s))
+        pts = [(2, 6), (5, 6), (5, 3), (9, 3), (9, 5)]
+        path = QtGui.QPainterPath(QtCore.QPointF(r.x() + (pts[0][0] + .5) * s, r.y() + (pts[0][1] + .5) * s))
+        for x, y in pts[1:]:
+            path.lineTo(r.x() + (x + .5) * s, r.y() + (y + .5) * s)
+        for w, col in ((s * .82, "#0F6E7A"), (s * .66, CYAN)):
+            p.setPen(QtGui.QPen(QtGui.QColor(col), w, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin))
+            p.setBrush(Qt.BrushStyle.NoBrush); p.drawPath(path)
+        hx, hy = r.x() + 9.5 * s, r.y() + 5.5 * s
+        p.setPen(Qt.PenStyle.NoPen); p.setBrush(QtGui.QColor(CYAN)); p.drawEllipse(QtCore.QPointF(hx, hy), s * .42, s * .42)
+        for side in (-1, 1):
+            p.setBrush(QtGui.QColor("#FFFFFF")); p.drawEllipse(QtCore.QPointF(hx + side * s * .16, hy + s * .14), s * .1, s * .1)
+        p.setBrush(QtGui.QColor("#FF5C5C")); p.drawEllipse(QtCore.QPointF(hx, r.y() + 7.5 * s), s * .34, s * .34)
+        p.setBrush(QtGui.QColor("#FFC24B")); p.drawEllipse(QtCore.QPointF(r.x() + 13.5 * s, r.y() + 2.5 * s), s * .36, s * .36)
     else:
         u = r.height() / 12
         for row in range(5):
@@ -86,7 +149,7 @@ class ArtCard(QtWidgets.QFrame):
                            f"#acard QLabel {{ background: transparent; }}"
                            f"#acard #aname {{ font-size: 13pt; font-weight: 600; }}")
         lay = QtWidgets.QVBoxLayout(self); lay.setContentsMargins(12, 12, 12, 12); lay.setSpacing(6)
-        self.art = QtWidgets.QWidget(); self.art.setFixedHeight(230)
+        self.art = QtWidgets.QWidget(); self.art.setFixedHeight(170)
         self.art.paintEvent = lambda _e: self._paint_art()
         lay.addWidget(self.art, 1)
         n = QtWidgets.QLabel(name); n.setObjectName("aname"); lay.addWidget(n)
@@ -126,16 +189,23 @@ class PlayPage(QtWidgets.QWidget):
         self.discover = discover
         lay = QtWidgets.QVBoxLayout(self); lay.setContentsMargins(24, 20, 24, 20); lay.setSpacing(14)
         t = QtWidgets.QLabel("Play"); t.setObjectName("title"); lay.addWidget(t)
-        row = QtWidgets.QHBoxLayout(); row.setSpacing(14)
+        grid = QtWidgets.QGridLayout(); grid.setSpacing(14)
         self.cards = []
-        for gid, name, blurb, _cls in GAMES:
-            c = ArtCard(gid, name, blurb); c.clicked.connect(self.open_game); row.addWidget(c, 1); self.cards.append(c)
-        lay.addLayout(row, 3)
-        h = QtWidgets.QLabel("Your other games"); h.setStyleSheet(f"font-size: 12pt; font-weight: 600; color: {TEXT};")
-        lay.addWidget(h)
+        for i, (gid, name, blurb, _cls) in enumerate(GAMES):
+            c = ArtCard(gid, name, blurb); c.clicked.connect(self.open_game)
+            grid.addWidget(c, i // 3, i % 3); self.cards.append(c)
+        for col in range(3):
+            grid.setColumnStretch(col, 1)
+        scroll = QtWidgets.QScrollArea(); scroll.setWidgetResizable(True)
+        holder = QtWidgets.QWidget(); holder_lay = QtWidgets.QVBoxLayout(holder); holder_lay.setContentsMargins(0, 0, 6, 0)
+        holder_lay.addLayout(grid)
+        h = QtWidgets.QLabel("Your other games"); h.setStyleSheet(f"font-size: 12pt; font-weight: 600; color: {TEXT}; padding-top: 6px;")
+        holder_lay.addWidget(h)
         self.mine = QtWidgets.QHBoxLayout(); self.mine.setSpacing(10)
-        lay.addLayout(self.mine)
-        lay.addStretch(1)
+        holder_lay.addLayout(self.mine)
+        holder_lay.addStretch(1)
+        scroll.setWidget(holder)
+        lay.addWidget(scroll, 1)
         discover.installed_changed.connect(self.fill_mine)
         self.fill_mine()
 

@@ -10,7 +10,7 @@ import random
 
 from PyQt6 import QtCore, QtGui, QtWidgets
 
-from common import BG, GRID, LINE, PALETTE, PANEL, best, overlay, save_best, side_panel, tile
+from common import BG, GRID, LINE, PALETTE, PANEL, Popups, best, ease_out, overlay, save_best, side_panel, tile
 
 Qt = QtCore.Qt
 N = 8   # grid size
@@ -115,7 +115,10 @@ class FitBoard(QtWidgets.QWidget):
         self.best = best("fit")
         self.drag = None          # (tray index, grab offset in cells)
         self.mouse = QtCore.QPointF()
-        self.flash, self.flash_cells = QtCore.QTimer(self, singleShot=True, timeout=self._end_flash), set()
+        self.popups = Popups(self)
+        self.flash_cells = {}                  # (x, y) → colour, shrinking away after a clear
+        self.flash_clock = QtCore.QElapsedTimer()
+        self.flash = QtCore.QTimer(self, interval=16, timeout=self._flash_tick)
 
     # geometry: the grid on top, the tray of three pieces below it
     def metrics(self):
@@ -177,11 +180,25 @@ class FitBoard(QtWidgets.QWidget):
         self.drag = None
         self.setCursor(Qt.CursorShape.ArrowCursor)
         if target is not None:
+            before = [row[:] for row in self.logic.grid]
+            score0 = self.logic.score
+            cells = self.logic.tray[i][0]; colour = self.logic.tray[i][1]
             cleared = self.logic.place(i, *target)
             if cleared and (cleared[0] or cleared[1]):
                 rows, cols = cleared
-                self.flash_cells = {(x, y) for y in rows for x in range(N)} | {(x, y) for x in cols for y in range(N)}
-                self.flash.start(180)
+                pts = {(x, y) for y in rows for x in range(N)} | {(x, y) for x in cols for y in range(N)}
+                for gx, gy in cells:
+                    before[target[1] + gy][target[0] + gx] = colour
+                self.flash_cells = {pt: before[pt[1]][pt[0]] or colour for pt in pts}
+                self.flash_clock.start(); self.flash.start()
+                s, ox, oy, _ = self.metrics()
+                cx = ox + (target[0] + .5) * s; cy = oy + (target[1] + .5) * s
+                self.popups.add(f"+{self.logic.score - score0}", cx, cy, "#FFFFFF", 20)
+                n = len(rows) + len(cols)
+                if self.logic.combo > 1:
+                    self.popups.add(f"Combo ×{self.logic.combo}", ox + s * N / 2, oy + s * 1.2, "#FFC24B", 24)
+                elif n > 1:
+                    self.popups.add(f"{n} lines!", ox + s * N / 2, oy + s * 1.2, "#2EC4D6", 22)
             if self.logic.over:
                 self.best = save_best("fit", self.logic.score)
             self.changed.emit()
@@ -193,8 +210,10 @@ class FitBoard(QtWidgets.QWidget):
         else:
             super().keyPressEvent(e)
 
-    def _end_flash(self):
-        self.flash_cells = set(); self.update()
+    def _flash_tick(self):
+        if self.flash_clock.elapsed() > 320:
+            self.flash.stop(); self.flash_cells = {}
+        self.update()
 
     # ── drawing ──
     def paintEvent(self, _e):
@@ -213,8 +232,11 @@ class FitBoard(QtWidgets.QWidget):
             for x in range(N):
                 r = QtCore.QRectF(ox + x * s + 1.5, oy + y * s + 1.5, s - 3, s - 3)
                 c = L.grid[y][x]
-                if (x, y) in self.flash_cells:
-                    tile(p, r, "#FFFFFF", 230)
+                if (x, y) in self.flash_cells:   # shrink and fade, starting from the brightest
+                    p.setPen(Qt.PenStyle.NoPen); p.setBrush(QtGui.QColor(BG)); p.drawRoundedRect(r, 3, 3)
+                    k = ease_out(self.flash_clock.elapsed() / 320)
+                    d = r.width() * k / 2
+                    tile(p, r.adjusted(d, d, -d, -d), "#FFFFFF" if k < .25 else self.flash_cells[(x, y)], int(255 * (1 - k)))
                 elif c:
                     tile(p, r, c, 140 if (x, y) in clears else 255)
                 else:
@@ -241,6 +263,7 @@ class FitBoard(QtWidgets.QWidget):
             tlx = self.mouse.x() - offx * s; tly = self.mouse.y() - offy * s - s * 1.2
             for x, y in cells:
                 tile(p, QtCore.QRectF(tlx + x * s + 1.5, tly + y * s + 1.5, s - 3, s - 3), color, 235)
+        self.popups.paint(p)
         if L.over:
             overlay(p, QtCore.QRect(ox - 4, oy - 4, s * N + 8, s * N + 8), "No room left", "R for a new game")
         p.setPen(QtGui.QPen(QtGui.QColor(LINE), 1)); p.setBrush(Qt.BrushStyle.NoBrush)

@@ -24,7 +24,7 @@ def main():
         return 2
     action, pkg = sys.argv[1], sys.argv[2]
     games = json.loads(CATALOG.read_text())["games"]
-    allowed = {n for g in games for n in g["arch" if arch else "debian"]}
+    allowed = {n for g in games for n in g.get("arch" if arch else "debian", [])}
     if pkg not in allowed:
         print(f"{pkg} is not in the btogs Games catalogue", file=sys.stderr)
         return 3

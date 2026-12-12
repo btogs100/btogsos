@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import json
 import re
+import shlex
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 from PyQt6 import QtCore, QtGui, QtWidgets
@@ -25,11 +27,50 @@ ARCH = shutil.which("pacman") is not None and shutil.which("apt-cache") is None 
 SUPPORTED = ARCH or shutil.which("apt-cache") is not None                          # …or Debian, Ubuntu, Mint…
 
 
-def _run(cmd):
+def _run(cmd, timeout=60):
     try:
-        return subprocess.run(cmd, capture_output=True, text=True, timeout=60, env={"LANG": "C", "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"})
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+                              env={"LANG": "C", "PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "HOME": str(Path.home())})
     except (OSError, subprocess.TimeoutExpired):
         return None
+
+
+# ── Arch: a private copy of the package lists ──
+# Arch install images ship without pacman's sync databases (mkarchiso deletes them), so on a
+# fresh system "pacman -Si" knows nothing until someone runs "pacman -Sy". Discover keeps its
+# own copy, the way checkupdates does: fakeroot pacman -Sy into a folder in ~/.cache, with the
+# real local database linked in. No password, and the system's own lists are never touched
+# (so no partial-upgrade risk). Refreshed when older than six hours.
+PACDB = Path.home() / ".cache/btogs-games/pacman"
+
+
+def arch_dbpath() -> str | None:
+    """--dbpath to use for "pacman -Si", or None for the system's own."""
+    sysdb = list(Path("/var/lib/pacman/sync").glob("*.db"))
+    if sysdb and time.time() - max(p.stat().st_mtime for p in sysdb) < 3 * 86400:
+        return None                                   # the system's lists are recent enough
+    if not shutil.which("fakeroot"):
+        return None
+    try:
+        (PACDB / "sync").mkdir(parents=True, exist_ok=True)
+        local = PACDB / "local"
+        if not local.is_symlink():
+            if local.exists():
+                shutil.rmtree(local)
+            local.symlink_to("/var/lib/pacman/local")
+    except OSError:
+        return None
+    dbs = list((PACDB / "sync").glob("*.db"))
+    if not dbs or time.time() - min(p.stat().st_mtime for p in dbs) > 6 * 3600:
+        _run(["fakeroot", "--", "pacman", "-Sy", "--dbpath", str(PACDB), "--logfile", "/dev/null"], timeout=180)
+    return str(PACDB) if list((PACDB / "sync").glob("*.db")) else None
+
+
+def lists_missing() -> bool:
+    """True when the package manager has no package lists to look games up in."""
+    if ARCH:
+        return not list(Path("/var/lib/pacman/sync").glob("*.db")) and not list((PACDB / "sync").glob("*.db"))
+    return not list(Path("/var/lib/apt/lists").glob("*_Packages*"))
 
 
 EXTRAS = ("-data", "-common")   # big games keep their data in packages named like this
@@ -54,7 +95,8 @@ def _query(names: list[str]) -> dict:
     if not names:
         return info
     if ARCH:
-        r = _run(["pacman", "-Si", *names])
+        db = arch_dbpath()
+        r = _run(["pacman", "-Si", *(["--dbpath", db] if db else []), *names])
         if r:
             for block in r.stdout.split("\n\n"):
                 m = re.search(r"^Name\s*:\s*(\S+)", block, re.M)
@@ -102,12 +144,64 @@ def human(value: float, unit: str) -> str:
     return f"{mib / 1024:.1f} GB" if mib >= 1024 else f"{max(1, round(mib))} MB"
 
 
+# ── web games: one HTML page each, played in the browser or kept as an offline copy ──
+WEBDIR = Path.home() / ".local/share/btogs-games/web"
+APPS = Path.home() / ".local/share/applications"
+
+
+def web_file(g) -> Path:
+    return WEBDIR / f"{g['id']}.html"
+
+
+def web_online(url: str) -> bool:
+    import urllib.request
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "btogs-games"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            return 200 <= r.status < 400
+    except Exception:
+        return False
+
+
+def web_install(g) -> str | None:
+    """Download the game page and add a menu launcher. Returns an error message, or None."""
+    import urllib.request
+    try:
+        req = urllib.request.Request(g["web"], headers={"User-Agent": "btogs-games"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = r.read()
+        WEBDIR.mkdir(parents=True, exist_ok=True)
+        web_file(g).write_bytes(data)
+        APPS.mkdir(parents=True, exist_ok=True)
+        (APPS / f"btogs-web-{g['id']}.desktop").write_text(
+            "[Desktop Entry]\nType=Application\n"
+            f"Name={g['name']}\nComment={g['blurb']}\n"
+            f"Exec=xdg-open {web_file(g)}\nIcon=btogs-games\nCategories=Game;\n", encoding="utf-8")
+        return None
+    except Exception as e:
+        return str(e)
+
+
+def web_remove(g):
+    for f in (web_file(g), APPS / f"btogs-web-{g['id']}.desktop"):
+        try:
+            f.unlink()
+        except OSError:
+            pass
+
+
 class Prober(QtCore.QThread):
     done = QtCore.pyqtSignal(dict)
 
     def run(self):
         key = "arch" if ARCH else "debian"
-        self.done.emit(query(sorted({n for g in CATALOG for n in g[key]})))
+        info = query(sorted({n for g in CATALOG for n in g.get(key, [])})) if SUPPORTED else {}
+        for g in CATALOG:
+            if "web" in g:
+                have = web_file(g).exists()
+                info["web:" + g["id"]] = {"available": have or web_online(g["web"]), "installed": have,
+                                         "size": "plays in your browser"}
+        self.done.emit(info)
 
 
 def game_icon(g, size=48) -> QtGui.QPixmap:
@@ -161,7 +255,8 @@ class GameCard(QtWidgets.QFrame):
 
     def set_state(self, installed: bool, size: str, busy: str = ""):
         self.installed = installed
-        self.meta.setText(" · ".join(x for x in (self.g["category"], size and f"{size} on disk") if x))
+        where = size if "web" in self.g else (size and f"{size} on disk")
+        self.meta.setText(" · ".join(x for x in (self.g["category"], where) if x))
         self.main.setText("Play" if installed else "Install")
         self.main.setObjectName("primary" if not installed else "")
         self.main.setStyleSheet(f"background: {CYAN}; border-color: {CYAN}; color: #1E1F22; font-weight: 600;" if installed else "")
@@ -216,7 +311,9 @@ class DiscoverPage(QtWidgets.QWidget):
     # ── state ──
     def pkg_for(self, g):
         """The package name the system offers for this game (or None)."""
-        for n in g["arch" if ARCH else "debian"]:
+        if "web" in g:
+            return "web:" + g["id"] if self.info.get("web:" + g["id"], {}).get("available") else None
+        for n in g.get("arch" if ARCH else "debian", []):
             if self.info.get(n, {}).get("installed") or self.info.get(n, {}).get("available"):
                 return n
         return None
@@ -234,7 +331,11 @@ class DiscoverPage(QtWidgets.QWidget):
                 shown += 1
                 i = info[pkg]
                 card.set_state(i["installed"], i["size"], "Working…" if self.busy_id == g["id"] else "")
-        if not SUPPORTED:
+        if SUPPORTED and lists_missing():
+            self.note.setText("Your system hasn't loaded its list of software yet. Press Load the game list "
+                              "(it asks for your password once), or check your internet connection.")
+            self.refresh_btn.setText("Load the game list")
+        elif not SUPPORTED:
             self.note.setText("Discover installs games with apt or pacman, so it works on Debian, Ubuntu, Mint and "
                               "Arch-based systems. On this system, look for these games in your software centre.")
         elif shown:
@@ -296,6 +397,15 @@ class DiscoverPage(QtWidgets.QWidget):
         if verb == "remove" and QtWidgets.QMessageBox.question(
                 self, "Remove game", f"Remove {g['name']}? Your saves in your home folder stay.") != QtWidgets.QMessageBox.StandardButton.Yes:
             return
+        if "web" in g:                     # no password needed: it's a file in your home folder
+            if verb == "install":
+                err = web_install(g)
+                self.note.setText(f"Couldn't download {g['name']} ({err}). Check your internet connection." if err
+                                  else f"{g['name']} is installed: it's in your app menu and works offline.")
+            else:
+                web_remove(g)
+            self.probe()
+            return
         self.run_helper([verb, pkg], gid, f"{'Installing' if verb == 'install' else 'Removing'} {g['name']}…")
 
     def refresh_lists(self):
@@ -303,7 +413,7 @@ class DiscoverPage(QtWidgets.QWidget):
             self.run_helper(["refresh"], None, "Reloading software sources…")
 
     def run_helper(self, args, gid, text):
-        self.busy_id = gid
+        self.busy_id, self.last_args, self.output = gid, args, ""
         self.proc = QtCore.QProcess(self)
         self.proc.setProcessChannelMode(QtCore.QProcess.ProcessChannelMode.MergedChannels)
         self.proc.readyReadStandardOutput.connect(self.on_output)
@@ -315,22 +425,58 @@ class DiscoverPage(QtWidgets.QWidget):
 
     def on_output(self):
         data = bytes(self.proc.readAllStandardOutput()).decode(errors="replace")
+        self.output += data
         lines = [l.strip() for l in re.split(r"[\r\n]", data) if l.strip()]
         if lines and self.busy_id:
             self.cards[self.busy_id].status.setText(lines[-1][:120])
 
+    def offer_terminal(self, args):
+        term = terminal_command(["sudo", str(HELPER), *args])
+        if term is None:
+            self.note.setText("No password window could open, and no terminal was found. In a terminal, run: "
+                              f"sudo {HELPER} {' '.join(args)}")
+            return
+        if QtWidgets.QMessageBox.question(
+                self, "btogs Games", "Your desktop couldn't show a password window. Do it in a terminal instead? "
+                "It asks for your password there.") == QtWidgets.QMessageBox.StandardButton.Yes:
+            proc = QtCore.QProcess(self)
+            proc.finished.connect(lambda *_: self.probe())
+            proc.start(term[0], term[1:])
+            self.note.setText("Finish in the terminal window; this list updates when it closes.")
+
     def on_finished(self, code, args):
         self.proc = None; self.refresh_btn.setEnabled(True)
         gid, self.busy_id = self.busy_id, None
-        if code in (126, 127):          # pkexec: cancelled or not allowed
+        no_agent = "authentication agent" in self.output.lower() or "no session for cookie" in self.output.lower()
+        if no_agent:                    # nothing on this desktop can show a password window
+            self.offer_terminal(args)
+        elif code in (126, 127):        # pkexec: cancelled or not allowed
             self.note.setText("Cancelled.")
         elif code != 0:
             name = next((g["name"] for g in CATALOG if g["id"] == gid), "The software sources")
             self.note.setText(f"Something went wrong ({name}). Check your internet connection and try again.")
+        self.refresh_btn.setText("Refresh")
         self.probe()
 
 
+def terminal_command(cmd):
+    """Run cmd in a terminal window that waits for Enter at the end, or None if there's none."""
+    inner = " ".join(shlex.quote(c) for c in cmd) + "; echo; read -r -p 'Done. Press Enter to close.' _"
+    shell = ["bash", "-c", inner]
+    for term, flag in (("ptyxis", "--"), ("konsole", "-e"), ("kgx", "--"), ("gnome-terminal", "--"),
+                       ("xfce4-terminal", "-x"), ("tilix", "-e"), ("alacritty", "-e"), ("kitty", ""), ("xterm", "-e"),
+                       ("x-terminal-emulator", "-e")):
+        if shutil.which(term):
+            if term == "ptyxis":   # ptyxis needs --standalone to wait for the command
+                return [term, "--standalone", "--", *shell]
+            return [term, *([flag] if flag else []), *shell]
+    return None
+
+
 def launch(g, parent=None):
+    if "web" in g:   # the offline copy if there is one, otherwise the page online
+        url = QtCore.QUrl.fromLocalFile(str(web_file(g))) if web_file(g).exists() else QtCore.QUrl(g["web"])
+        return QtGui.QDesktopServices.openUrl(url)
     for cmd in g["run"]:
         exe = shutil.which(cmd) or (f"/usr/games/{cmd}" if Path(f"/usr/games/{cmd}").exists() else None)
         if exe:

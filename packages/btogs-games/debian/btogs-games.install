@@ -3,6 +3,9 @@ _src/apps/btogs-games/common.py usr/lib/btogs-games
 _src/apps/btogs-games/blocks.py usr/lib/btogs-games
 _src/apps/btogs-games/fit.py usr/lib/btogs-games
 _src/apps/btogs-games/bubbles.py usr/lib/btogs-games
+_src/apps/btogs-games/merge.py usr/lib/btogs-games
+_src/apps/btogs-games/sweep.py usr/lib/btogs-games
+_src/apps/btogs-games/snake.py usr/lib/btogs-games
 _src/apps/btogs-games/discover.py usr/lib/btogs-games
 _src/apps/btogs-games/catalog.json usr/lib/btogs-games
 _src/apps/btogs-games/btogs-games-helper usr/lib/btogs-games
