@@ -1,0 +1,37 @@
+btogsOS stability test (debian): 2 CPUs, 4 GB RAM, UEFI — btogsos-0.1.38-amd64.iso
+
+  PASS  desktop started
+  PASS  test ran to the end (apps x3, memory pressure, 20 min soak)
+  PASS  desktop survived everything
+  PASS  no crashes
+  PASS  nothing killed for lack of memory
+
+== Steps
+started; desktop processes: plasmashell kwin_wayland
+idle suspend on AC: n/a
+idle after login: RAM used 999 MB, available 2916 MB, swap/zram used 0 MB, load 0.37 0.08 0.03
+apps: dolphin konsole kate systemsettings okular gwenview ark btogs-cleaner btogs-blocks firefox-esr
+round 1, all apps open: RAM used 2824 MB, available 1091 MB, swap/zram used 9 MB, load 1.81 0.61 0.22
+round 2, all apps open: RAM used 3017 MB, available 897 MB, swap/zram used 9 MB, load 1.64 0.83 0.32
+round 3, all apps open: RAM used 3160 MB, available 755 MB, swap/zram used 68 MB, load 1.44 1.01 0.42
+after closing the apps: RAM used 2334 MB, available 1581 MB, swap/zram used 68 MB, load 1.22 0.98 0.41
+memory pressure: finished (rc=0)
+after memory pressure: RAM used 1402 MB, available 2512 MB, swap/zram used 1209 MB, load 0.84 0.92 0.41
+soak, 5 min: RAM used 2019 MB, available 1896 MB, swap/zram used 1009 MB, load 0.01 0.34 0.29
+soak, 10 min: RAM used 1980 MB, available 1935 MB, swap/zram used 1006 MB, load 0.03 0.13 0.20
+soak, 15 min: RAM used 1985 MB, available 1930 MB, swap/zram used 1005 MB, load 0.00 0.04 0.14
+soak, 20 min: RAM used 2019 MB, available 1896 MB, swap/zram used 1005 MB, load 0.00 0.00 0.09
+desktop processes still running: plasmashell kwin_wayland
+desktop processes gone: none
+done
+
+== Report
+=== STRESS REPORT BEGIN
+--- crashes (core dumps)
+--- kernel: out of memory, hangs, oopses
+--- systemd-oomd kills
+--- failed services
+--- programs that crashed (journal)
+--- zram
+zram0: size 1957 MB, algorithm lz4 lz4hc [zstd] deflate , stats 945291264 165722774 202969088        0 258007040     9290        8     4811     8433
+=== STRESS REPORT END

@@ -1,0 +1,83 @@
+=== CALAMARES SESSION LOG BEGIN
+=== CALAMARES STDOUT
+Found linux image: /boot/vmlinuz-6.12.121+deb13-amd64
+Found initrd image: /boot/initrd.img-6.12.121+deb13-amd64
+Warning: os-prober will be executed to detect other bootable partitions.
+Its output will be used to detect bootable binaries on them and create new boot entries.
+Adding boot menu entry for UEFI Firmware Settings ...
+done
+17:59:00 [6]: virtual void Calamares::JobThread::run()
+    Starting job "Running shell processes…" ( 34 / 38 ) 
+    .. Running QList("/bin/sh", "-c", "/usr/lib/btogsos/installer/bootloader-secureboot.sh /tmp/calamares-root-82cj5xcx") 
+    .. Finished. Exit code: 0 output:
+btogsos-secureboot: boot entry btogsOS → shim on /dev/nvme0n1 partition 1
+17:59:00 [6]: virtual void Calamares::JobThread::run()
+    Starting job "plymouthcfg" ( 35 / 38 ) 
+[PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+    .. Running QList("sh", "-c", "which plymouth") 
+    .. Finished. Exit code: 0 output:
+/usr/bin/plymouth
+    .. Running QList("plymouth-set-default-theme", "btogsos") 
+17:59:00 [6]: virtual void Calamares::JobThread::run()
+    Starting job "initramfscfg" ( 36 / 38 ) 
+[PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+17:59:00 [6]: virtual void Calamares::JobThread::run()
+    Starting job "Creating initramfs…" ( 37 / 38 ) 
+17:59:00 [6]: virtual Calamares::JobResult InitramfsJob::exec()
+    Updating initramfs with kernel "all" 
+    .. Running QList("update-initramfs", "-k", "all", "-c", "-t") 
+    .. Finished. Exit code: 0 output:
+update-initramfs: Generating /boot/initrd.img-6.12.121+deb13-amd64
+17:59:14 [6]: virtual void Calamares::JobThread::run()
+    Starting job "Unmounting file systems…" ( 38 / 38 ) 
+17:59:14 [6]: Calamares::JobResult unmountTargetMounts(const QString&)
+    Read 7 entries from "/tmp/calamares-root-82cj5xcx/" 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx/sys/firmware/efi/efivars") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx/sys/firmware/efi/efivars (efivarfs) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx/sys") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx/sys (sys) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx/run/udev") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx/run/udev (tmpfs) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx/run") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx/run (tmpfs) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx/proc") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx/proc (proc) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx/dev") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx/dev (udev) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx/boot/efi") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx/boot/efi (/dev/nvme0n1p1) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx (/dev/nvme0n1p2) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+17:59:15 [6]: void Config::doNotify(bool, bool)
+    Notification not sent; completion: succeeded 
+17:59:15 [6]: void {anonymous}::PowerManagementInterface::uninhibitSleep()
+    Sleep was never inhibited. 
+17:59:55 [6]: void Config::doRestart(bool)
+    mode= "never"  user wants restart? false force restart? false 
+Shutting down Calamares... 
+Finished shutdown. 
+=== CALAMARES SESSION LOG END

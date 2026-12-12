@@ -1,0 +1,90 @@
+btogsOS live boot test: btogsos-0.1.38-amd64.iso, 420s, KVM yes
+
+== Milestones
+  ok      Run /init
+  MISSING filesystem.squashfs
+  ok      Reached target.*Basic System
+  ok      Startup finished
+  MISSING Started.*sddm\|Simple Desktop Display Manager
+  ok      Reached target.*Graphical\|graphical.target
+  note    a text login prompt appeared on the serial console (normal; check screenshots for the desktop)
+
+== Failures
+
+== In-system report (failed units, errors)
+=== BTOGSOS-CI-REPORT BEGIN ===
+--- failed system units
+--- failed user units (btogsos)
+--- errors logged this boot (priority err and worse, all sessions)
+[    7.235736] btogsos adduser[1092]: The group `powerdev' does not exist.
+[    7.269056] btogsos adduser[1094]: The group `scanner' does not exist.
+[    7.359463] btogsos adduser[1103]: The group `debian-tor' does not exist.
+[   16.049235] btogsos obexd[1891]: Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+[   16.050533] btogsos obexd[1891]: Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+--- warnings from the desktop session (last 80)
+      2 Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+      1 spa.bluez5: BlueZ system service is not available
+      1 default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+=== BTOGSOS-CI-REPORT END ===
+
+== Last 60 lines
+[  OK  ] Started keyd.service - key remapping daemon.
+         Starting systemd-logind.service - User Login Management...
+         Starting udisks2.service - Disk Manager...
+btogsos-live-graphics.service: Deactivated successfully.
+[  OK  [[    9.721472] input: keyd virtual keyboard as /devices/virtual/input/input6
+0m] Finished btogsos-live-graphics.ser…op session (X11 for safe graphics).
+e2scrub_reap.service: Deactivated successfully.
+[  OK  ] Finished e2scrub_reap.service - Re…line ext4 Metadata Check Snapshots.
+input: keyd virtual keyboard as /devices/virtual/input/input6
+[  OK  ] Started dbus.service - D-Bus System Message Bus.
+         Starting NetworkManager.service - Network Manager...
+         Starting wpa_supplicant.service - WPA supplicant...
+[  OK  ] Started systemd-logind.service - User Login Management.
+[    9.798172] input: keyd virtual pointer as /devices/virtual/input/input7
+input: keyd virtual pointer as /devices/virtual/input/input7
+         Starting polkit.service - Authorization Manager...
+[  OK  ] Started wpa_supplicant.service - WPA supplicant.
+         Starting systemd-hostnamed.service - Hostname Service...
+[  OK  ] Started polkit.service - Authorization Manager.
+[  OK  ] Started accounts-daemon.service - Accounts Service.
+[  OK  ] Started systemd-hostnamed.service - Hostname Service.
+[  OK  ] Listening on systemd-rfkill.socket…ll Switch Status /dev/rfkill Watch.
+[  OK  ] Started udisks2.service - Disk Manager.
+         Starting NetworkManager-dispatcher…anager Script Dispatcher Service...
+[  OK  ] Started NetworkManager.service - Network Manager.
+[  OK  ] Reached target network.target - Network.
+         Starting NetworkManager-wait-onlin…ce - Network Manager Wait Online...
+         Starting systemd-user-sessions.service - Permit User Sessions...
+[  OK  ] Finished systemd-user-sessions.service - Permit User Sessions.
+         Starting plymouth-quit-wait.servic…d until boot process finishes up...
+         Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+[  OK  ] Started NetworkManager-dispatcher.… Manager Script Dispatcher Service.
+[  OK  ] Finished plymouth-quit-wait.servic…old until boot process finishes up.
+[  OK  ] Finished plymouth-quit.service - Terminate Plymouth Boot Screen.
+Received SIGRTMIN+21 from PID 211 (n/a).
+[!p]104[?7h[6n[32766;32766H[6nbtogsos-boot-check.service: Deactivated successfully.
+[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 btogsos ttyS0
+
+btogsOS 0.1.38 — A Debian system, cut to fit.
+
+btogsos login: NetworkManager-dispatcher.service: Deactivated successfully.
+systemd-hostnamed.service: Deactivated successfully.
+systemd-localed.service: Deactivated successfully.
+=== BTOGSOS-CI-REPORT BEGIN ===
+--- failed system units
+--- failed user units (btogsos)
+--- errors logged this boot (priority err and worse, all sessions)
+[    7.235736] btogsos adduser[1092]: The group `powerdev' does not exist.
+[    7.269056] btogsos adduser[1094]: The group `scanner' does not exist.
+[    7.359463] btogsos adduser[1103]: The group `debian-tor' does not exist.
+[   16.049235] btogsos obexd[1891]: Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+[   16.050533] btogsos obexd[1891]: Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+--- warnings from the desktop session (last 80)
+      2 Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+      1 spa.bluez5: BlueZ system service is not available
+      1 default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+=== BTOGSOS-CI-REPORT END ===
+btogsos-ci-report.service: Deactivated successfully.
+Startup finished in 4.160s (kernel) + 2min 35.860s (userspace) = 2min 40.020s.

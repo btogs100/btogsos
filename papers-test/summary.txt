@@ -1,0 +1,50 @@
+btogsOS stability test (debian, with btogs Papers: Aurora + thunderstorm): 2 CPUs, 4 GB RAM, UEFI — btogsos-0.1.38-amd64.iso
+
+  PASS  desktop started
+  PASS  test ran to the end (apps x3, memory pressure, 20 min soak)
+  PASS  desktop survived everything
+  PASS  no crashes
+  PASS  nothing killed for lack of memory
+
+== Steps
+started; desktop processes: plasmashell kwin_wayland
+idle suspend on AC: n/a
+idle after login: RAM used 1015 MB, available 2900 MB, swap/zram used 0 MB, load 1.28 0.28 0.09
+plain desktop (no live wallpaper): CPU 4% busy (both cores)
+plain desktop (no live wallpaper): RAM used 1272 MB, available 2643 MB, swap/zram used 0 MB, load 0.60 0.28 0.10
+plain desktop (no live wallpaper): busiest: 
+btogs Papers: Aurora + thunderstorm set on the Plasma desktop
+Aurora + thunderstorm, desktop visible: CPU 59% busy (both cores), drawing 33.4 frames/s (wallpaper target 15)
+Aurora + thunderstorm, desktop visible: RAM used 1474 MB, available 2440 MB, swap/zram used 0 MB, load 1.85 0.88 0.35
+Aurora + thunderstorm, desktop visible: busiest: plasmashell 84.3% cpu, 467 MB; kwin_wayland 30.8% cpu, 242 MB; 
+apps: dolphin konsole kate systemsettings okular gwenview ark btogs-cleaner btogs-blocks firefox-esr
+round 1, all apps open: RAM used 2907 MB, available 1008 MB, swap/zram used 85 MB, load 2.08 1.21 0.51
+round 1 with the wallpaper: CPU 1% busy
+round 2, all apps open: RAM used 3061 MB, available 854 MB, swap/zram used 129 MB, load 1.52 1.26 0.58
+round 3, all apps open: RAM used 3174 MB, available 741 MB, swap/zram used 302 MB, load 1.80 1.48 0.70
+after closing the apps: RAM used 2330 MB, available 1585 MB, swap/zram used 302 MB, load 2.06 1.55 0.74
+memory pressure: finished (rc=0)
+after memory pressure: RAM used 1315 MB, available 2600 MB, swap/zram used 1513 MB, load 2.11 1.61 0.78
+soak, 5 min: RAM used 1815 MB, available 2100 MB, swap/zram used 1395 MB, load 0.02 0.62 0.57
+soak, 10 min: RAM used 1836 MB, available 2079 MB, swap/zram used 1394 MB, load 0.00 0.22 0.40
+soak, 15 min: RAM used 1849 MB, available 2066 MB, swap/zram used 1389 MB, load 0.01 0.09 0.29
+soak, 20 min: RAM used 1876 MB, available 2039 MB, swap/zram used 1382 MB, load 0.00 0.02 0.20
+Aurora + thunderstorm after 20 min, desktop visible again: CPU 59% busy (both cores), drawing 31.9 frames/s (wallpaper target 15)
+Aurora + thunderstorm after 20 min, desktop visible again: RAM used 1440 MB, available 2475 MB, swap/zram used 1368 MB, load 1.54 0.73 0.44
+Aurora + thunderstorm after 20 min, desktop visible again: busiest: plasmashell 93.2% cpu, 275 MB; kwin_wayland 25.7% cpu, 580 MB; systemd-journal 1.0% cpu, 23 MB; 
+btogs Papers still running: yes
+desktop processes still running: plasmashell kwin_wayland
+desktop processes gone: none
+done
+
+== Report
+=== STRESS REPORT BEGIN
+--- crashes (core dumps)
+--- kernel: out of memory, hangs, oopses
+--- systemd-oomd kills
+--- failed services
+● drkonqi-coredump-pickup.service loaded failed failed Consume pending crashes using DrKonqi
+--- programs that crashed (journal)
+--- zram
+zram0: size 1957 MB, algorithm lz4 lz4hc [zstd] deflate , stats 1304756224 208870134 233779200        0 267673600    49672        0     4831     8451
+=== STRESS REPORT END

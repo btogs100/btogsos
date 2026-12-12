@@ -1,0 +1,134 @@
+btogsOS install test (debian): 2 CPUs, 4 GB RAM, 32 GB disk, UEFI — btogsos-0.1.38-amd64.iso
+
+  PASS  installer started
+  PASS  installer ran to the end
+  PASS  no installer errors
+  PASS  installed system booted on its own (UEFI)
+  PASS  installed system reached the desktop
+
+== Free space during the install
+Free space for the virtual disk:  100G
+  60s:   95G free for the virtual disk
+  120s:   95G free for the virtual disk
+
+== Installer errors and warnings
+Warning: os-prober will be executed to detect other bootable partitions.
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+
+== Installer log (last 60 lines)
+17:59:00 [6]: virtual void Calamares::JobThread::run()
+    Starting job "Creating initramfs…" ( 37 / 38 ) 
+17:59:00 [6]: virtual Calamares::JobResult InitramfsJob::exec()
+    Updating initramfs with kernel "all" 
+    .. Running QList("update-initramfs", "-k", "all", "-c", "-t") 
+    .. Finished. Exit code: 0 output:
+update-initramfs: Generating /boot/initrd.img-6.12.121+deb13-amd64
+17:59:14 [6]: virtual void Calamares::JobThread::run()
+    Starting job "Unmounting file systems…" ( 38 / 38 ) 
+17:59:14 [6]: Calamares::JobResult unmountTargetMounts(const QString&)
+    Read 7 entries from "/tmp/calamares-root-82cj5xcx/" 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx/sys/firmware/efi/efivars") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx/sys/firmware/efi/efivars (efivarfs) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx/sys") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx/sys (sys) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx/run/udev") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx/run/udev (tmpfs) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx/run") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx/run (tmpfs) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx/proc") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx/proc (proc) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx/dev") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx/dev (udev) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx/boot/efi") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx/boot/efi (/dev/nvme0n1p1) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-82cj5xcx") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-82cj5xcx (/dev/nvme0n1p2) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+17:59:15 [6]: void Config::doNotify(bool, bool)
+    Notification not sent; completion: succeeded 
+17:59:15 [6]: void {anonymous}::PowerManagementInterface::uninhibitSleep()
+    Sleep was never inhibited. 
+17:59:55 [6]: void Config::doRestart(bool)
+    mode= "never"  user wants restart? false force restart? false 
+Shutting down Calamares... 
+Finished shutdown. 
+=== CALAMARES SESSION LOG END
+
+== Installed system: failures
+         Starting grub-common.service - Record successful boot for GRUB...
+[  OK  ] Finished grub-common.service - Record successful boot for GRUB.
+
+== Installed system: last 40 lines
+[  OK  ] Reached target sockets.target - Socket Units.
+[  OK  ] Reached target basic.target - Basic System.
+[  OK  ] Started earlyoom.service - Early OOM Daemon.
+         Starting accounts-daemon.service - Accounts Service...
+[  OK  ] Started cron.service - Regular background program processing daemon.
+         Starting dbus.service - D-Bus System Message Bus...
+         Starting e2scrub_reap.service - Re…ne ext4 Metadata Check Snapshots...
+         Starting grub-common.service - Record successful boot for GRUB...
+[  OK  ] Started keyd.service - key remapping daemon.
+         Starting systemd-logind.service - User Login Management...
+         Starting udisks2.service - Disk Manager...
+[  OK  ] Started dbus.service - D-Bus System Message Bus.
+         Starting NetworkManager.service - Network Manager...
+         Starting wpa_supplicant.service - WPA supplicant...
+[  OK  ] Finished e2scrub_reap.service - Re…line ext4 Metadata Check Snapshots.
+         Starting polkit.service - Authorization Manager...
+[  OK  ] Started wpa_supplicant.service - WPA supplicant.
+         Starting systemd-hostnamed.service - Hostname Service...
+[  OK  ] Finished grub-common.service - Record successful boot for GRUB.
+[  OK  ] Started systemd-logind.service - User Login Management.
+[  OK  ] Started systemd-hostnamed.service - Hostname Service.
+[  OK  ] Started polkit.service - Authorization Manager.
+[  OK  ] Started accounts-daemon.service - Accounts Service.
+[  OK  ] Listening on systemd-rfkill.socket…ll Switch Status /dev/rfkill Watch.
+         Starting NetworkManager-dispatcher…anager Script Dispatcher Service...
+[  OK  ] Started NetworkManager.service - Network Manager.
+[  OK  ] Reached target network.target - Network.
+         Starting NetworkManager-wait-onlin…ce - Network Manager Wait Online...
+         Starting systemd-user-sessions.service - Permit User Sessions...
+[  OK  ] Finished systemd-user-sessions.service - Permit User Sessions.
+         Starting plymouth-quit-wait.servic…d until boot process finishes up...
+         Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+[  OK  ] Started NetworkManager-dispatcher.… Manager Script Dispatcher Service.
+[  OK  ] Started udisks2.service - Disk Manager.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 btogsos-x8664 ttyS0
+
+btogsOS 0.1.38 — A Debian system, cut to fit.
+
+btogsos-x8664 login: 
