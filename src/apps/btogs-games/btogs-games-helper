@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+# btogs Games' root helper, run through pkexec:
+#   btogs-games-helper install|remove PACKAGE    btogs-games-helper refresh
+# It installs or removes only package names listed in the Discover catalogue that ships
+# with the app (root-owned, next to this file), using the system's own package manager;
+# "refresh" reloads the package lists.
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+CATALOG = Path("/usr/lib/btogs-games/catalog.json")
+
+
+def main():
+    arch = Path("/etc/arch-release").exists()
+    env = dict(os.environ, DEBIAN_FRONTEND="noninteractive", LANG="C.UTF-8")
+    if sys.argv[1:] == ["refresh"]:
+        return subprocess.call(["pacman", "-Sy"] if arch else ["apt-get", "update", "-q"], env=env)
+    if len(sys.argv) != 3 or sys.argv[1] not in ("install", "remove"):
+        print("usage: btogs-games-helper install|remove PACKAGE | refresh", file=sys.stderr)
+        return 2
+    action, pkg = sys.argv[1], sys.argv[2]
+    games = json.loads(CATALOG.read_text())["games"]
+    allowed = {n for g in games for n in g["arch" if arch else "debian"]}
+    if pkg not in allowed:
+        print(f"{pkg} is not in the btogs Games catalogue", file=sys.stderr)
+        return 3
+    if arch:
+        cmd = (["pacman", "-Syu", "--needed", "--noconfirm", pkg] if action == "install"
+               else ["pacman", "-Rns", "--noconfirm", pkg])
+        return subprocess.call(cmd, env=env)
+    if action == "install":
+        subprocess.call(["apt-get", "update", "-q"], env=env)
+        return subprocess.call(["apt-get", "install", "-y", "-q", "--no-install-recommends", pkg], env=env)
+    # just the game; btogs Cleaner's "packages nothing needs" tidies up what it leaves behind
+    return subprocess.call(["apt-get", "remove", "-y", "-q", pkg], env=env)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

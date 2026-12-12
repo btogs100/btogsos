@@ -164,6 +164,9 @@ class Start(QtWidgets.QWidget):
         if shutil.which("btogs-cleaner"):
             tiles.append(("btogs-cleaner", "Free up space", "Clear caches, the Trash and old package files with btogs Cleaner.",
                           lambda: launch("btogs-cleaner")))
+        if shutil.which("btogs-games") or shutil.which("/usr/games/btogs-games"):
+            tiles.append(("btogs-games", "Play something", "Blocks, Fit and Bubbles, or find SuperTuxKart and more in Discover.",
+                          lambda: launch(shutil.which("btogs-games") or "/usr/games/btogs-games")))
         for i, (icon, title, text, act) in enumerate(tiles):
             tile = Tile(icon, title, text); tile.clicked.connect(act)
             grid.addWidget(tile, i // 2, i % 2)

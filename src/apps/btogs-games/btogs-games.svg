@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="8" y="8" width="112" height="112" rx="22" fill="#2A2C30"/>
+  <rect x="8.5" y="8.5" width="111" height="111" rx="21.5" fill="none" stroke="#3A3C41"/>
+  <!-- game controller -->
+  <path d="M40 44h48c11 0 18 8 20 19l4 22c2 10-4 17-12 17-6 0-10-4-13-9l-4-6H45l-4 6c-3 5-7 9-13 9-8 0-14-7-12-17l4-22c2-11 9-19 20-19z" fill="#FF7A1A"/>
+  <path d="M40 44h48c11 0 18 8 20 19l1 6C96 58 32 58 19 69l1-6c2-11 9-19 20-19z" fill="#FFFFFF" opacity=".18"/>
+  <!-- d-pad -->
+  <rect x="33" y="61" width="7" height="21" rx="2" fill="#1E1F22"/>
+  <rect x="26" y="68" width="21" height="7" rx="2" fill="#1E1F22"/>
+  <!-- buttons -->
+  <circle cx="88" cy="64" r="5" fill="#2EC4D6"/>
+  <circle cx="99" cy="73" r="5" fill="#1E1F22"/>
+  <circle cx="77" cy="73" r="5" fill="#1E1F22"/>
+  <circle cx="88" cy="82" r="5" fill="#1E1F22"/>
+  <!-- a little block and bubble above it -->
+  <rect x="49" y="18" width="14" height="14" rx="3" fill="#2EC4D6"/>
+  <circle cx="74" cy="25" r="7" fill="#B07CFF"/>
+</svg>

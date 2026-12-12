@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>btogsOS</vendor>
+  <vendor_url>https://btogs100.github.io/btogsos/</vendor_url>
+  <action id="org.btogs.games.helper">
+    <description>Install or remove a game</description>
+    <message>btogs Games needs your password to install or remove a game</message>
+    <icon_name>btogs-games</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/btogs-games/btogs-games-helper</annotate>
+  </action>
+</policyconfig>

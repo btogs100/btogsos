@@ -68,7 +68,7 @@ fi
 # 1. everyday apps, three rounds of open → use → close
 apps=""
 for a in dolphin nemo konsole ptyxis kate gnome-text-editor systemsettings budgie-control-center \
-         okular gwenview loupe ark file-roller gnome-calculator btogs-cleaner btogs-blocks; do
+         okular gwenview loupe ark file-roller gnome-calculator btogs-cleaner btogs-games; do
   command -v "$a" >/dev/null && apps="$apps $a"
 done
 browser=""; for b in firefox-esr firefox; do command -v "$b" >/dev/null && { browser=$b; break; }; done

@@ -1,0 +1,23 @@
+# Built by arch/build.sh (src-apps is a copy of src/apps).
+pkgname=btogs-games
+pkgver=${BTOS_PKGVER:-0.0.0}
+pkgrel=1
+pkgdesc="btogs Games: Blocks, Fit and Bubbles, plus Discover for more free games"
+arch=(any)
+url="https://btogs100.github.io/btogsos/"
+license=(GPL-3.0-or-later)
+depends=(python python-pyqt6 polkit)
+replaces=(btogs-blocks)
+conflicts=(btogs-blocks)
+provides=(btogs-blocks)
+
+package() {
+  cd "$startdir/src-apps/btogs-games"
+  install -d "$pkgdir/usr/lib/btogs-games"
+  install -m755 btogs_games.py btogs-games-helper "$pkgdir/usr/lib/btogs-games/"
+  install -m644 common.py blocks.py fit.py bubbles.py discover.py catalog.json "$pkgdir/usr/lib/btogs-games/"
+  install -Dm644 org.btogs.games.policy "$pkgdir/usr/share/polkit-1/actions/org.btogs.games.policy"
+  install -Dm644 btogs-games.desktop "$pkgdir/usr/share/applications/btogs-games.desktop"
+  install -Dm644 btogs-games.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/btogs-games.svg"
+  install -d "$pkgdir/usr/bin"; ln -s /usr/lib/btogs-games/btogs_games.py "$pkgdir/usr/bin/btogs-games"
+}

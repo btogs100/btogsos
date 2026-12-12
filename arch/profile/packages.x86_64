@@ -93,7 +93,7 @@ btogsos-keyring
 # optional btogs apps (the installer removes the ones you untick)
 btogs-papers
 btogs-cleaner
-btogs-blocks
+btogs-games
 python-pyqt6
 pacman-contrib
 # ── easier to use, still Arch ──

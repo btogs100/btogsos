@@ -17,7 +17,7 @@ optdepends=('firefox: web browser' 'nemo: file manager' 'ptyxis: terminal'
             'gnome-software: Get apps (Flathub)' 'flatpak: Flathub apps'
             'gnome-text-editor: text editor' 'loupe: image viewer' 'gnome-calculator: calculator'
             'yay: AUR helper' 'btogs-papers: live wallpapers' 'btogs-cleaner: free up disk space'
-            'btogs-blocks: a falling-blocks game')
+            'btogs-games: Blocks, Fit, Bubbles and Discover for more games')
 backup=(etc/budgie-desktop/panel.ini etc/btogsos/bashrc etc/systemd/zram-generator.conf etc/fonts/local.conf)
 install=btogsos-arch.install
 

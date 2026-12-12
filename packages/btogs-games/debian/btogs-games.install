@@ -1,0 +1,11 @@
+_src/apps/btogs-games/btogs_games.py usr/lib/btogs-games
+_src/apps/btogs-games/common.py usr/lib/btogs-games
+_src/apps/btogs-games/blocks.py usr/lib/btogs-games
+_src/apps/btogs-games/fit.py usr/lib/btogs-games
+_src/apps/btogs-games/bubbles.py usr/lib/btogs-games
+_src/apps/btogs-games/discover.py usr/lib/btogs-games
+_src/apps/btogs-games/catalog.json usr/lib/btogs-games
+_src/apps/btogs-games/btogs-games-helper usr/lib/btogs-games
+_src/apps/btogs-games/org.btogs.games.policy usr/share/polkit-1/actions
+_src/apps/btogs-games/btogs-games.desktop usr/share/applications
+_src/apps/btogs-games/btogs-games.svg usr/share/icons/hicolor/scalable/apps

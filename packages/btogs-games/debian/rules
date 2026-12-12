@@ -1,0 +1,11 @@
+#!/usr/bin/make -f
+export PYTHONDONTWRITEBYTECODE=1
+%:
+	dh $@
+
+override_dh_auto_build:
+	python3 -m py_compile _src/apps/btogs-games/*.py
+
+override_dh_fixperms:
+	dh_fixperms
+	chmod 755 debian/btogs-games/usr/lib/btogs-games/btogs_games.py debian/btogs-games/usr/lib/btogs-games/btogs-games-helper

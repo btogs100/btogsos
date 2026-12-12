@@ -1,5 +1,5 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: btogs-blocks
+Upstream-Name: btogs-games
 Source: @BTOS_HOME_URL@
 
 Files: *

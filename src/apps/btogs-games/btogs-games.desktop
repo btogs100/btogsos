@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Name=btogs Games
+GenericName=Games
+Comment=Blocks, Fit and Bubbles, and more free games to install
+Exec=btogs-games
+Icon=btogs-games
+Categories=Game;BlocksGame;LogicGame;
+Keywords=game;games;blocks;puzzle;bubbles;fit;discover;supertuxkart;
+StartupNotify=true
+Actions=blocks;fit;bubbles;discover;
+
+[Desktop Action blocks]
+Name=Blocks
+Exec=btogs-games blocks
+
+[Desktop Action fit]
+Name=Fit
+Exec=btogs-games fit
+
+[Desktop Action bubbles]
+Name=Bubbles
+Exec=btogs-games bubbles
+
+[Desktop Action discover]
+Name=Discover games
+Exec=btogs-games discover

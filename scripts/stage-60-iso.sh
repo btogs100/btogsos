@@ -37,7 +37,7 @@ stage_iso() {
     echo "btogsos-live"          # welcome wizard + installer; removed by the installer
     echo "btogs-papers"          # optional btogs apps: the installer removes unticked ones
     echo "btogs-cleaner"
-    echo "btogs-blocks"
+    echo "btogs-games"
     read_list "$BTOS_ROOT/config/packages/live.list"
   } >"$live/config/package-lists/btogsos.list.chroot"
 

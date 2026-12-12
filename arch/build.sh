@@ -96,8 +96,8 @@ gpg --batch --dearmor <"$KEYASC" >"$PK/btogsos-keyring/btogsos.gpg"
 FPR=$(gpg --batch --with-colons --import-options show-only --import "$KEYASC" | awk -F: '/^fpr/ {print $10; exit}')
 echo "$FPR:4:" >"$PK/btogsos-keyring/btogsos-trusted"
 
-# btogs apps: Cleaner and Blocks from src/apps, Papers from its own repository
-for d in "$PK"/btogs-cleaner "$PK"/btogs-blocks; do
+# btogs apps: Cleaner and Games from src/apps, Papers from its own repository
+for d in "$PK"/btogs-cleaner "$PK"/btogs-games; do
   rm -rf "$d/src-apps"; cp -a "$ROOT/src/apps" "$d/src-apps"
 done
 PAPERS_REPO=$(. "$ROOT/config/build.conf"; echo "$PAPERS_REPO"); PAPERS_REF=$(. "$ROOT/config/build.conf"; echo "${PAPERS_REF:-main}")

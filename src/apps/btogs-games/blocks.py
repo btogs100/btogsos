@@ -1,25 +1,20 @@
-#!/usr/bin/env python3
-"""btogs Blocks: a falling-blocks puzzle in btogsOS colours.
+"""btogs Games: Blocks, a falling-blocks puzzle in btogsOS colours.
 
   ← →  move      ↑ or X  rotate      Z  rotate the other way
   ↓    drop faster        Space  drop  P or Esc  pause      R  new game
 Clear full rows to score; every 10 rows the level (and speed) goes up.
-Your best score is kept in ~/.local/share/btogs-blocks/best.
+Your best score is kept with the other btogs Games scores.
 """
 from __future__ import annotations
 
-import os
 import random
-import sys
-from pathlib import Path
 
 from PyQt6 import QtCore, QtGui, QtWidgets
 
+from common import BG, GRID, best, overlay, save_best, side_panel, tile
+
 Qt = QtCore.Qt
 W, H = 10, 20
-BEST = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "btogs-blocks/best"
-
-BG, PANEL, GRID, TEXT, MUTED = "#1E1F22", "#2A2C30", "#26282C", "#E2E3E5", "#9A9DA3"
 SHAPES = {   # rotation 0 cells; colours from the btogsOS palette
     "I": ([(0, 1), (1, 1), (2, 1), (3, 1)], "#2EC4D6"),
     "O": ([(1, 0), (2, 0), (1, 1), (2, 1)], "#FFC24B"),
@@ -60,10 +55,7 @@ class Board(QtWidgets.QWidget):
         self.setMinimumSize(W * 24, H * 24)
         self.timer = QtCore.QTimer(self, timeout=self.tick)
         self.flash = QtCore.QTimer(self, singleShot=True, timeout=self.finish_clear)
-        try:
-            self.best = int(BEST.read_text())
-        except (OSError, ValueError):
-            self.best = 0
+        self.best = best("blocks")
         self.new_game()
 
     # ── game state ──
@@ -92,12 +84,7 @@ class Board(QtWidgets.QWidget):
     def end_game(self):
         self.over = True
         self.timer.stop()
-        if self.score > self.best:
-            self.best = self.score
-            try:
-                BEST.parent.mkdir(parents=True, exist_ok=True); BEST.write_text(str(self.best))
-            except OSError:
-                pass
+        self.best = save_best("blocks", self.score)
 
     def fits(self, cells):
         return all(0 <= x < W and y < H and (y < 0 or self.grid[y][x] is None) for x, y in cells)
@@ -212,7 +199,7 @@ class Board(QtWidgets.QWidget):
                 p.setPen(Qt.PenStyle.NoPen); p.setBrush(c)
             p.drawRoundedRect(r, 3, 3)
             if not outline:
-                p.setBrush(QtGui.QColor(255, 255, 255, 40)); p.drawRoundedRect(QtCore.QRectF(r.x(), r.y(), r.width(), r.height() * 0.3), 3, 3)
+                tile(p, r, color, alpha)
 
         for y, row in enumerate(self.grid):
             for x, c in enumerate(row):
@@ -226,13 +213,8 @@ class Board(QtWidgets.QWidget):
             for x, y in self.piece.cells():
                 block(x, y, color)
         if self.paused or self.over:
-            p.fillRect(ox, oy, s * W, s * H, QtGui.QColor(30, 31, 34, 200))
-            p.setPen(QtGui.QColor(TEXT)); f = p.font(); f.setPointSize(18); f.setBold(True); p.setFont(f)
-            msg = "Game over" if self.over else "Paused"
-            p.drawText(QtCore.QRect(ox, oy, s * W, s * H - 40), Qt.AlignmentFlag.AlignCenter, msg)
-            f.setPointSize(10); f.setBold(False); p.setFont(f); p.setPen(QtGui.QColor(MUTED))
-            p.drawText(QtCore.QRect(ox, oy + 30, s * W, s * H), Qt.AlignmentFlag.AlignCenter,
-                       "R for a new game" if self.over else "P to carry on")
+            overlay(p, QtCore.QRect(ox, oy, s * W, s * H), "Game over" if self.over else "Paused",
+                    "R for a new game" if self.over else "P to carry on")
 
 
 class NextView(QtWidgets.QWidget):
@@ -250,53 +232,38 @@ class NextView(QtWidgets.QWidget):
             p.drawRoundedRect(QtCore.QRectF(ox + x * s + 1, oy + y * s + 1, s - 2, s - 2), 3, 3)
 
 
-class Window(QtWidgets.QWidget):
+class BlocksGame(QtWidgets.QWidget):
+    """Blocks with its side panel, as shown inside btogs Games."""
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("btogs Blocks")
-        self.setWindowIcon(QtGui.QIcon.fromTheme("btogs-blocks", QtGui.QIcon.fromTheme("applications-games")))
-        self.setStyleSheet(f"QWidget {{ background: {BG}; color: {TEXT}; font-size: 10.5pt; }}"
-                           f"#panel {{ background: {PANEL}; border-radius: 8px; }} #panel QLabel {{ background: transparent; }}"
-                           f"#k {{ color: {MUTED}; font-size: 9pt; }} #v {{ font-size: 16pt; font-weight: 600; }}"
-                           f"#title {{ color: #FF7A1A; font-size: 15pt; font-weight: 700; }}"
-                           f"#help {{ color: {MUTED}; font-size: 9pt; }}")
         self.board = Board()
+        self.nextview = NextView(self.board)
         lay = QtWidgets.QHBoxLayout(self); lay.setContentsMargins(18, 18, 18, 18); lay.setSpacing(16)
         lay.addWidget(self.board, 1)
-        side = QtWidgets.QVBoxLayout(); side.setSpacing(10)
-        t = QtWidgets.QLabel("btogs Blocks"); t.setObjectName("title"); side.addWidget(t)
-        panel = QtWidgets.QFrame(); panel.setObjectName("panel"); pl = QtWidgets.QVBoxLayout(panel)
-        pl.setContentsMargins(14, 12, 14, 12)
-        k = QtWidgets.QLabel("NEXT"); k.setObjectName("k"); pl.addWidget(k)
-        self.next = NextView(self.board); pl.addWidget(self.next)
-        self.vals = {}
-        for name in ("Score", "Best", "Level", "Rows"):
-            k = QtWidgets.QLabel(name.upper()); k.setObjectName("k")
-            v = QtWidgets.QLabel("0"); v.setObjectName("v")
-            pl.addWidget(k); pl.addWidget(v); self.vals[name] = v
-        side.addWidget(panel)
-        hl = QtWidgets.QLabel("← →  move\n↑ / X  rotate · Z  back\n↓  faster · Space  drop\nP  pause · R  new game")
-        hl.setObjectName("help"); side.addWidget(hl)
-        side.addStretch(1)
+        side, self.vals = side_panel(
+            "Blocks", ["Score", "Best", "Level", "Rows"],
+            "← →  move\n↑ / X  rotate · Z  back\n↓  faster · Space  drop\nP  pause · R  new game",
+            extra=self._next_box())
         lay.addLayout(side)
         self.board.changed.connect(self.refresh)
         self.refresh()
-        self.resize(460, 600)
-        self.board.setFocus()
+
+    def _next_box(self):
+        w = QtWidgets.QWidget(); w.setStyleSheet("background: transparent;")
+        v = QtWidgets.QVBoxLayout(w); v.setContentsMargins(0, 0, 0, 4)
+        k = QtWidgets.QLabel("NEXT"); k.setObjectName("k"); v.addWidget(k); v.addWidget(self.nextview)
+        return w
 
     def refresh(self):
         b = self.board
         for name, val in (("Score", b.score), ("Best", max(b.best, b.score)), ("Level", b.level), ("Rows", b.lines)):
             self.vals[name].setText(f"{val:,}")
-        self.next.update()
+        self.nextview.update()
 
+    def start(self):
+        self.board.setFocus()
 
-def main():
-    app = QtWidgets.QApplication(sys.argv)
-    app.setApplicationName("btogs Blocks"); app.setDesktopFileName("btogs-blocks")
-    w = Window(); w.show()
-    sys.exit(app.exec())
-
-
-if __name__ == "__main__":
-    main()
+    def pause(self):
+        b = self.board
+        if not b.paused and not b.over:
+            b.paused = True; b.timer.stop(); b.changed.emit(); b.update()

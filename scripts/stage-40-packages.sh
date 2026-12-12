@@ -12,7 +12,7 @@ BTOS_PACKAGES=(
   btogsos-desktop
   btogsos-live
   btogs-cleaner      # optional apps: on the ISO, removable in the installer
-  btogs-blocks
+  btogs-games
   btogs-papers
 )
 
@@ -82,10 +82,18 @@ EOF
     tail -n 40 "$plog" >&2
     die "dpkg-buildpackage failed for $p." "Full package log: ${plog#"$BTOS_ROOT"/}"
   fi
-  mv "$src"/"${p}"_*.deb "$out"/
+  # every binary package this source builds (btogs-games also builds the transitional btogs-blocks)
+  local built=()
+  mapfile -t built < <(sed -n 's/^Package: *//p' "$d/debian/control")
+  local b
+  for b in "${built[@]}"; do
+    mv "$src"/"${b}"_*.deb "$out"/
+  done
   if command -v lintian >/dev/null; then
-    lintian --no-tag-display-limit --suppress-tags-from-file "$BTOS_ROOT/scripts/lintian-suppress" \
-      "$out"/"${p}"_*.deb >>"$plog" 2>&1 || warn "lintian has remarks for $p (see ${plog#"$BTOS_ROOT"/}); not fatal."
+    for b in "${built[@]}"; do
+      lintian --no-tag-display-limit --suppress-tags-from-file "$BTOS_ROOT/scripts/lintian-suppress" \
+        "$out"/"${b}"_*.deb >>"$plog" 2>&1 || warn "lintian has remarks for $b (see ${plog#"$BTOS_ROOT"/}); not fatal."
+    done
   fi
   ok "$p"
 }

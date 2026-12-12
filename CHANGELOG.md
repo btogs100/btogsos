@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.0 (Arch edition 0.5.0)
+
+- **btogs Games replaces btogs Blocks.** One app with three games in btogsOS colours:
+  - **Blocks**: the falling-blocks puzzle (your best score carries over from btogs Blocks).
+  - **Fit**: drag pieces onto an 8 × 8 grid; fill rows and columns to clear them, with
+    combo bonuses for back-to-back clears.
+  - **Bubbles**: a bubble shooter with wall bounces, falling clusters and new rows.
+  - **Discover**: free games from your own software sources (SuperTuxKart, SuperTux,
+    Extreme Tux Racer, Luanti, Battle for Wesnoth, 0 A.D., Hedgewars, Neverball,
+    Frozen Bubble, X-Moto, KPatience, KMines, KMahjongg, Pingus). It shows only what your
+    repositories offer, with sizes from the package manager, and installs or removes them
+    after one password prompt. The helper only accepts games from its own catalogue.
+- Existing systems switch over on their next update (KDE: a transitional btogs-blocks
+  package; Arch: btogs-games replaces btogs-blocks).
+- Getting started has a "Play something" tile.
+- Build: packages that build more than one .deb now publish all of them.
+
 ## 0.1.38 (Arch edition 0.4.26)
 
 - **Hands drawn as vector outlines.** Each hand is now a single continuous outline of
