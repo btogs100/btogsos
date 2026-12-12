@@ -19,7 +19,7 @@
     <a href="#home" role="tab" data-tab="home">Home</a>
     <a href="#editions" role="tab" data-tab="editions">Editions</a>
     <a href="#preview" role="tab" data-tab="preview">Desktop preview</a>
-    <a href="#papers" role="tab" data-tab="papers">btogs Papers</a>
+    <a href="#extras" role="tab" data-tab="extras">Extras</a>
     <a href="#download" role="tab" data-tab="download">Download</a>
     <a href="#docs" role="tab" data-tab="docs">Docs</a>
   </nav>
@@ -69,12 +69,12 @@
     </a>
   </div>
 
-  <a class="papers-band" href="#papers" data-tab="papers">
+  <a class="papers-band" href="#extras" data-tab="extras">
     <div>
       <p class="eyebrow">New · btogs Papers</p>
       <h2>Live wallpapers for btogsOS</h2>
       <p>The real sky outside, aurora, rain on glass and clock faces, made to barely touch a 4&nbsp;GB Chromebook. For both editions, and Ubuntu.</p>
-      <span class="link">See btogs Papers →</span>
+      <span class="link">btogs Papers and more on the Extras page →</span>
     </div>
     <img src="assets/papers-weather-effects.jpg" alt="Four btogs Papers live wallpapers: aurora with rain, snow over a blue gradient, rain on a city window, and a snowy clock" loading="lazy">
   </a>
@@ -88,7 +88,7 @@
     <img src="assets/shot-games.png" alt="btogs Games: the Play page with Blocks, Fit and Bubbles" loading="lazy">
   </div>
 
-  <h2 class="band-title">More btogs apps</h2>
+  <h2 class="band-title">More btogs apps <a class="link small-link" href="#extras" data-tab="extras">Get them for any Linux →</a></h2>
   <div class="apps-row">
     <article class="app-card"><img src="assets/app-cleaner.png" alt="" width="56" height="56">
       <div><h3>btogs Cleaner</h3><p>Frees disk space (caches, the Trash, old package files and logs) and shows what's using it.</p></div></article>
@@ -171,30 +171,117 @@
 </section>
 
 <!-- ═══ BTOGS PAPERS ═══ -->
-<section id="papers" class="page" role="tabpanel" hidden>
+<section id="extras" class="page" role="tabpanel" hidden>
   <div class="page-head">
-    <p class="eyebrow">New app</p>
-    <h1>btogs Papers</h1>
-    <p>A live wallpaper app for btogsOS, in the spirit of Lively. Real-weather skies, aurora, flowing colour and rain on glass, with clock faces on top, built to barely touch performance on a 4&nbsp;GB, 1.1&nbsp;GHz Chromebook. Works on the KDE and Budgie editions, and on Ubuntu (GNOME).</p>
-    <div class="cta">
-      <a class="btn primary" href="https://btogs100.github.io/btogs-Papers/">Visit the btogs Papers site ↗</a>
-      <a class="btn" href="https://github.com/btogs100/btogs-Papers/releases">Download from GitHub</a>
+    <p class="eyebrow">For any Linux</p>
+    <h1>Extras</h1>
+    <p>btogsOS's own apps, games, themes and cursors. They come with btogsOS, and they're free for any Linux desktop too: each one has its own download, with a version for Debian and Ubuntu, one for Arch, and one for everything else.</p>
+    <nav class="jump"><a href="#ex-apps">Apps</a><a href="#ex-games">Games</a><a href="#ex-themes">Themes</a><a href="#ex-cursors">Cursors</a></nav>
+    <p class="extras-version" data-extras-version hidden></p>
+  </div>
+
+  <h2 class="band-title" id="ex-apps">Apps</h2>
+  <div class="extras-list">
+    <article class="xcard" id="papers">
+      <img src="assets/papers-weather-effects.jpg" alt="btogs Papers live wallpapers: aurora with rain, snow, rain on a city window and a snowy clock" loading="lazy">
+      <div class="xbody">
+        <h3>btogs Papers <span class="tag">Live wallpapers</span></h3>
+        <p>The real sky outside (synced to your weather and the real sun and moon), aurora over a still lake, flowing colour and rain on glass, with clock faces on top. Snow settles on your icons. Built to barely touch a 4&nbsp;GB Chromebook. Works on KDE Plasma, Budgie and GNOME (Ubuntu).</p>
+        <div class="dl-row"><a class="btn primary" href="https://github.com/btogs100/btogs-Papers/releases">⭳ Download from GitHub</a><a class="btn" href="https://btogs100.github.io/btogs-Papers/">btogs Papers site ↗</a></div>
+      </div>
+    </article>
+    <article class="xcard">
+      <img src="assets/shot-games.png" alt="btogs Games: the Play page with Blocks, Fit and Bubbles" loading="lazy">
+      <div class="xbody">
+        <h3>btogs Games <span class="tag">Games</span></h3>
+        <p>Blocks, Fit and Bubbles in one app, plus Discover: free games from your own software sources, like SuperTuxKart, SuperTux, Luanti and Battle for Wesnoth, installed in one click (Discover works on Debian, Ubuntu, Mint and Arch-based systems).</p>
+        <div class="dl-row"><a class="btn primary" href="extras/apps/btogs-games.deb" download>⭳ Debian / Ubuntu <small>.deb</small></a><a class="btn" href="extras/apps/btogs-games.pkg.tar.zst" download>⭳ Arch <small>.pkg.tar.zst</small></a><a class="btn" href="extras/apps/btogs-games.tar.gz" download>⭳ Any Linux <small>.tar.gz</small></a></div>
+        <p class="sizes" data-sizes="btogs-games"></p>
+      </div>
+    </article>
+    <article class="xcard">
+      <img src="assets/shot-cleaner.png" alt="btogs Cleaner showing caches, the Trash and old package files with their sizes" loading="lazy">
+      <div class="xbody">
+        <h3>btogs Cleaner <span class="tag">Utility</span></h3>
+        <p>Shows how much space app caches, thumbnails, the Trash, old package files, unused packages and logs take, cleans the ones you tick (system items after one password prompt), and lists the biggest folders in your home folder.</p>
+        <div class="dl-row"><a class="btn primary" href="extras/apps/btogs-cleaner.deb" download>⭳ Debian / Ubuntu <small>.deb</small></a><a class="btn" href="extras/apps/btogs-cleaner.pkg.tar.zst" download>⭳ Arch <small>.pkg.tar.zst</small></a><a class="btn" href="extras/apps/btogs-cleaner.tar.gz" download>⭳ Any Linux <small>.tar.gz</small></a></div>
+        <p class="sizes" data-sizes="btogs-cleaner"></p>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="band-title" id="ex-games">Games</h2>
+  <p class="band-sub">These three come together in btogs Games, so any of these buttons gets you all three.</p>
+  <div class="extras-grid">
+    <article class="gcard"><img src="assets/game-blocks.png" alt="Blocks: falling pieces stacking up" loading="lazy">
+      <h3>Blocks</h3><p>Stack falling pieces and clear full rows. Ghost piece, next-piece preview, and it speeds up as you go.</p>
+      <div class="dl-row"><a class="btn primary" href="extras/apps/btogs-games.deb" download>⭳ Debian / Ubuntu <small>.deb</small></a><a class="btn" href="extras/apps/btogs-games.pkg.tar.zst" download>⭳ Arch <small>.pkg.tar.zst</small></a><a class="btn" href="extras/apps/btogs-games.tar.gz" download>⭳ Any Linux <small>.tar.gz</small></a></div></article>
+    <article class="gcard"><img src="assets/game-fit.png" alt="Fit: an 8 by 8 grid with a full row lighting up" loading="lazy">
+      <h3>Fit</h3><p>Drag pieces onto an 8&nbsp;×&nbsp;8 grid. Fill a row or column to clear it; clear on back-to-back moves for a combo.</p>
+      <div class="dl-row"><a class="btn primary" href="extras/apps/btogs-games.deb" download>⭳ Debian / Ubuntu <small>.deb</small></a><a class="btn" href="extras/apps/btogs-games.pkg.tar.zst" download>⭳ Arch <small>.pkg.tar.zst</small></a><a class="btn" href="extras/apps/btogs-games.tar.gz" download>⭳ Any Linux <small>.tar.gz</small></a></div></article>
+    <article class="gcard"><img src="assets/game-bubbles.png" alt="Bubbles: rows of coloured bubbles and an aim line" loading="lazy">
+      <h3>Bubbles</h3><p>Aim, bounce off the walls and pop groups of three or more. Anything left hanging falls; new rows keep coming.</p>
+      <div class="dl-row"><a class="btn primary" href="extras/apps/btogs-games.deb" download>⭳ Debian / Ubuntu <small>.deb</small></a><a class="btn" href="extras/apps/btogs-games.pkg.tar.zst" download>⭳ Arch <small>.pkg.tar.zst</small></a><a class="btn" href="extras/apps/btogs-games.tar.gz" download>⭳ Any Linux <small>.tar.gz</small></a></div></article>
+  </div>
+
+  <h2 class="band-title" id="ex-themes">Themes</h2>
+  <div class="extras-grid">
+    <article class="gcard"><img src="assets/wall-dark.jpg" alt="The btogsOS wallpaper, dark version" loading="lazy">
+      <h3>btogsOS wallpapers</h3><p>The btogsOS wallpaper in dark and light, at 1366×768, 1920×1080 and 2560×1440, plus a KDE wallpaper package that follows your light/dark setting.</p>
+      <div class="dl-row"><a class="btn primary" href="extras/themes/btogsos-wallpapers.zip" download>⭳ Download <small>.zip</small></a></div>
+      <p class="sizes" data-size="themes/btogsos-wallpapers.zip"></p></article>
+    <article class="gcard"><img src="assets/preview-dark.jpg" alt="The btogsOS KDE Plasma desktop in dark mode" loading="lazy">
+      <h3>btogsOS for KDE Plasma</h3><p>The KDE edition's look: btogsOS Dark and Light colours, four Plasma styles (btogsOS, Pill, Medium, Sharp), window borders and Konsole colours. Run <code>install.sh</code>, then pick them in System Settings → Colors &amp; Themes.</p>
+      <div class="dl-row"><a class="btn primary" href="extras/themes/btogsos-plasma-theme.tar.gz" download>⭳ Download <small>.tar.gz</small></a></div>
+      <p class="sizes" data-size="themes/btogsos-plasma-theme.tar.gz"></p></article>
+    <article class="gcard"><img src="assets/tray-icons.png" alt="btogs tray icons: Wi-Fi, sound, battery and Bluetooth on dark and light" loading="lazy">
+      <h3>btogs Tray Icons</h3><p>btogsOS's Wi-Fi, sound, battery and Bluetooth icons, in dark and light. Everything else comes from Papirus, Breeze or Adwaita, so it fits in with what you have.</p>
+      <div class="dl-row"><a class="btn primary" href="extras/themes/btogs-tray-icons.tar.gz" download>⭳ Download <small>.tar.gz</small></a></div>
+      <p class="sizes" data-size="themes/btogs-tray-icons.tar.gz"></p></article>
+  </div>
+
+  <div class="cursors" id="cursors">
+    <h2 class="band-title" id="ex-cursors">Cursors</h2>
+    <p class="band-sub">Four cursor sets with pointers, hands, resize arrows and an animated busy spinner, 24–96&nbsp;px, for X11 and Wayland.</p>
+    <div class="cursor-cards">
+      <article class="cursor-card">
+        <img src="assets/cursors-ember.png" alt="btogs Ember cursors: charcoal arrows and hands with orange accents" loading="lazy">
+        <div class="cursor-row">
+          <div><h3>btogs Ember</h3><p>Charcoal with an orange accent and a classic arrow. Stands out on light windows.</p></div>
+          <a class="btn primary" href="extras/cursors/btogs-ember.tar.gz" download>⭳ Download</a>
+        </div>
+      </article>
+      <article class="cursor-card">
+        <img src="assets/cursors-ember-rounded.png" alt="btogs Ember Rounded cursors: charcoal slim arrows with a short centred tail and orange accents" loading="lazy">
+        <div class="cursor-row">
+          <div><h3>btogs Ember Rounded</h3><p>Ember's colours on the slim arrow with a short, centred tail.</p></div>
+          <a class="btn primary" href="extras/cursors/btogs-ember-rounded.tar.gz" download>⭳ Download</a>
+        </div>
+      </article>
+      <article class="cursor-card frost">
+        <img src="assets/cursors-frost.png" alt="btogs Frost cursors: white rounded arrows and hands with cyan accents" loading="lazy">
+        <div class="cursor-row">
+          <div><h3>btogs Frost</h3><p>White with a cyan accent and a rounded dart arrow. Stands out on dark windows.</p></div>
+          <a class="btn primary" href="extras/cursors/btogs-frost.tar.gz" download>⭳ Download</a>
+        </div>
+      </article>
+      <article class="cursor-card mono">
+        <img src="assets/cursors-mono.png" alt="btogs Mono cursors: minimal dark arrows with a short rounded tail" loading="lazy">
+        <div class="cursor-row">
+          <div><h3>btogs Mono</h3><p>Minimal: a slim dark arrow with a thin white edge and a short, narrow tail. No accent stripes.</p></div>
+          <a class="btn" href="extras/cursors/btogs-mono.tar.gz" download>⭳ Download</a>
+        </div>
+      </article>
     </div>
-  </div>
-  <div class="papers-shots">
-    <img src="assets/papers-weather-effects.jpg" alt="Weather effects layered over different wallpapers" loading="lazy">
-    <img src="assets/papers-clocks.jpg" alt="The clock faces: lock screen, Mond, analog, stacked, minimal and ring" loading="lazy">
-  </div>
-  <div class="grid features">
-    <article class="card"><div class="ico">☁</div><h3>Live Weather</h3><p>The real sky outside, synced to your area's weather and the real sun and moon: clouds, rain on the glass, snow, fog, storms, stars.</p></article>
-    <article class="card"><div class="ico">◠</div><h3>Aurora, Fluid, Rainy Window</h3><p>Northern lights over a still lake, soft flowing gradients (including btogsOS orange and cyan), city lights through fogged glass.</p></article>
-    <article class="card"><div class="ico">▶</div><h3>Your own</h3><p>Videos, GIFs, animated WebP and pictures, with weather effects on top if you like.</p></article>
-    <article class="card"><div class="ico">❄</div><h3>Snow that settles</h3><p>Snow piles up on the clock and your desktop icons, then melts; rain splashes off them.</p></article>
-    <article class="card"><div class="ico">◷</div><h3>Clock faces</h3><p>Lock screen, Mond, analog, stacked, minimal and ring, each with its own fonts, colours and position.</p></article>
-    <article class="card"><div class="ico">⌁</div><h3>Light by design</h3><p>2 fps for a clear sky, up to 24 only for rain or snow; pauses behind full-screen windows and slows on battery. No browser engine.</p></article>
-  </div>
-  <p class="papers-foot">btogs Papers has its own site with screenshots, install steps for each system and the source:
-    <a href="https://btogs100.github.io/btogs-Papers/">btogs100.github.io/btogs-Papers</a></p>
+
+  <details class="xhelp"><summary>How to install these on another Linux</summary>
+    <p><strong>Apps, Debian / Ubuntu (24.04 or newer):</strong> open the <code>.deb</code> with your software installer, or run <code>sudo apt install ./btogs-games.deb</code>.</p>
+    <p><strong>Apps, Arch and Arch-based:</strong> <code>sudo pacman -U btogs-games.pkg.tar.zst</code>.</p>
+    <p><strong>Apps, anything else:</strong> unpack the <code>.tar.gz</code> and run <code>./install.sh</code>. It installs for your user only (no root), adds the app to your menu, and tells you how to get Python&nbsp;3 with PyQt6 if it's missing. <code>./install.sh --uninstall</code> removes it.</p>
+    <p><strong>Cursors and tray icons:</strong> <code>mkdir -p ~/.local/share/icons &amp;&amp; tar -xzf btogs-ember.tar.gz -C ~/.local/share/icons</code>, then pick the theme in your desktop's settings (on GNOME: <code>gsettings set org.gnome.desktop.interface cursor-theme btogs-ember</code>).</p>
+    <p><strong>KDE Plasma theme:</strong> unpack it, run <code>./install.sh</code>, then choose the colours, Plasma style and window decorations in System Settings.</p>
+    <p>Everything here is free software under the GPL&nbsp;3, built from the <a href="https://github.com/btogs100/btogsos">btogsOS source</a> with every release.</p>
+  </details>
 </section>
 
 <!-- ═══ PREVIEW ═══ -->
@@ -246,41 +333,7 @@
     </div>
     <a class="btn big" data-arch-iso href="https://github.com/btogs100/btogsos/releases/download/arch-latest/btogsos-arch-x86_64.iso">⭳ Download Arch ISO</a>
   </div>
-  <div class="cursors" id="cursors">
-    <h2>btogs cursor themes</h2>
-    <p>Four cursor sets made for btogsOS, with a full set of pointers, hands, resize arrows and an animated busy spinner, in sizes 24–96 px. They come with both editions (pick one in <em>System Settings → Colors &amp; Themes → Cursors</em> on KDE, or <em>Budgie Desktop Settings → Style → Cursors</em>), and they work on any Linux desktop: Ubuntu, Fedora, KDE, GNOME, X11 or Wayland.</p>
-    <div class="cursor-cards">
-      <article class="cursor-card">
-        <img src="assets/cursors-ember.png" alt="btogs Ember cursors: charcoal arrows and hands with orange accents" loading="lazy">
-        <div class="cursor-row">
-          <div><h3>btogs Ember</h3><p>Charcoal with an orange accent and a classic arrow. Stands out on light windows.</p></div>
-          <a class="btn primary" href="cursors/btogs-ember.tar.gz" download>⭳ Download</a>
-        </div>
-      </article>
-      <article class="cursor-card">
-        <img src="assets/cursors-ember-rounded.png" alt="btogs Ember Rounded cursors: charcoal slim arrows with a short centred tail and orange accents" loading="lazy">
-        <div class="cursor-row">
-          <div><h3>btogs Ember Rounded</h3><p>Ember's colours on the slim arrow with a short, centred tail.</p></div>
-          <a class="btn primary" href="cursors/btogs-ember-rounded.tar.gz" download>⭳ Download</a>
-        </div>
-      </article>
-      <article class="cursor-card frost">
-        <img src="assets/cursors-frost.png" alt="btogs Frost cursors: white rounded arrows and hands with cyan accents" loading="lazy">
-        <div class="cursor-row">
-          <div><h3>btogs Frost</h3><p>White with a cyan accent and a rounded dart arrow. Stands out on dark windows.</p></div>
-          <a class="btn primary" href="cursors/btogs-frost.tar.gz" download>⭳ Download</a>
-        </div>
-      </article>
-      <article class="cursor-card mono">
-        <img src="assets/cursors-mono.png" alt="btogs Mono cursors: minimal dark arrows with a short rounded tail" loading="lazy">
-        <div class="cursor-row">
-          <div><h3>btogs Mono</h3><p>Minimal: a slim dark arrow with a thin white edge and a short, narrow tail. No accent stripes.</p></div>
-          <a class="btn" href="cursors/btogs-mono.tar.gz" download>⭳ Download</a>
-        </div>
-      </article>
-    </div>
-    <p class="cursor-how"><strong>Install on another Linux:</strong> <code>mkdir -p ~/.local/share/icons &amp;&amp; tar -xzf btogs-ember.tar.gz -C ~/.local/share/icons</code> (or <code>btogs-ember-rounded</code> / <code>btogs-frost</code> / <code>btogs-mono</code>), then choose it in your desktop's cursor settings. On GNOME/Ubuntu: <code>gsettings set org.gnome.desktop.interface cursor-theme btogs-ember</code>. Log out and back in if some apps keep the old cursor.</p>
-  </div>
+  <p class="extras-pointer">Want btogsOS's apps, themes or cursors on another Linux? They're on the <a href="#extras" data-tab="extras">Extras</a> page.</p>
   <div class="steps">
     <div class="step"><span>1</span><div><h3>Check the download (optional)</h3>
       <p>Linux: <code>sha256sum -c btogsos-amd64.iso.sha256</code> in the folder with both files. Windows: <code>certutil -hashfile btogsos-amd64.iso SHA256</code> and compare with the checksum file.</p></div></div>

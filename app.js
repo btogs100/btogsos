@@ -9,13 +9,17 @@
   };
 
   /* ── tabs (hash routing, works on any static host) ─────────────── */
-  const pages = ["home", "editions", "preview", "papers", "download", "docs"];
+  const pages = ["home", "editions", "preview", "extras", "download", "docs"];
   function show(tab) {
+    let anchor = null;
+    if (tab === "papers" || tab === "cursors") { anchor = tab; tab = "extras"; }   // old links
     if (!pages.includes(tab)) tab = "home";
     pages.forEach(p => { $("#" + p).hidden = p !== tab; });
     $$(".tabs a").forEach(a => a.setAttribute("aria-selected", String(a.dataset.tab === tab)));
     document.title = (tab === "home" ? "" : $(".tabs a[data-tab=" + tab + "]").textContent + " · ") + "btogsOS — Linux, cut to fit.";
     if (tab === "preview") desktop.start();
+    if (tab === "extras") extrasSizes();
+    if (anchor) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView());
   }
   document.addEventListener("click", e => {
     const a = e.target.closest("a[data-tab]");
@@ -26,6 +30,29 @@
     window.scrollTo({ top: 0 });
   });
   window.addEventListener("popstate", () => show(location.hash.slice(1)));
+
+  /* ── Extras: real sizes and the version, from the manifests CI writes ── */
+  let sizesDone = false;
+  function fmt(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
+  async function extrasSizes() {
+    if (sizesDone) return; sizesDone = true;
+    const get = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const [m, a] = await Promise.all([get("extras/manifest.json"), get("extras/manifest-arch.json")]);
+    const files = Object.assign({}, m?.files || {});
+    for (const [f, n] of Object.entries(a || {})) files["apps/" + f] = n;
+    if (m?.version) { const v = $("[data-extras-version]"); v.textContent = "From btogsOS " + m.version + "."; v.hidden = false; }
+    $$("[data-size]").forEach(el => { const n = files[el.dataset.size]; if (n) el.textContent = fmt(n); });
+    $$("[data-sizes]").forEach(el => {
+      const b = el.dataset.sizes, parts = [[".deb", b + ".deb"], ["Arch", b + ".pkg.tar.zst"], ["any Linux", b + ".tar.gz"]]
+        .map(([k, f]) => files["apps/" + f] ? k + " " + fmt(files["apps/" + f]) : null).filter(Boolean);
+      el.textContent = parts.join(" · ");
+    });
+    // hide a download that isn't published (yet), rather than offer a broken link
+    $$("#extras a[download]").forEach(link => {
+      const rel = link.getAttribute("href").replace(/^extras\//, "");
+      if (m && !(rel in files)) link.hidden = true;
+    });
+  }
 
   /* ── site light/dark ───────────────────────────────────────────── */
   const root = document.documentElement;
