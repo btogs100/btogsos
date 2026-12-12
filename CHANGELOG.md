@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Build: the package-name check skips packages btogsOS builds itself (the transitional
+  btogs-blocks depends on btogs-games).
+
 ## 0.2.0 (Arch edition 0.5.0)
 
 - **btogs Games replaces btogs Blocks.** One app with three games in btogsOS colours:

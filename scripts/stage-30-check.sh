@@ -35,6 +35,9 @@ btos_all_listed_packages() {
   # (btogsos-* themselves and ${substvars} are skipped).
   python3 - "$BTOS_ROOT"/packages/*/debian/control <<'PY'
 import re, sys
+ours = set()   # packages we build ourselves (e.g. the transitional btogs-blocks depends on btogs-games)
+for path in sys.argv[1:]:
+    ours |= set(re.findall(r"^Package:\s*(\S+)", open(path, encoding="utf-8").read(), re.M))
 for path in sys.argv[1:]:
     text = re.sub(r"\n[ \t]+", " ", open(path, encoding="utf-8").read())
     for m in re.finditer(r"^(?:Depends|Recommends|Pre-Depends):(.*)$", text, re.M):
@@ -43,7 +46,7 @@ for path in sys.argv[1:]:
         for alt in m.group(1).split(","):
             for name in alt.split("|"):
                 name = re.sub(r"\(.*?\)|\[.*?\]", "", name).strip()
-                if name and not name.startswith(("${", "btogsos-")) and "@" not in name:
+                if name and not name.startswith(("${", "btogsos-")) and "@" not in name and name not in ours:
                     print(name)
 PY
 }
