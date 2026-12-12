@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.2 (Arch edition 0.5.1)
+
+- **Extras for any Linux.** Every build now publishes btogsOS's apps and themes for people
+  who don't run btogsOS (scripts/make-extras.sh): btogs Games and btogs Cleaner as .deb,
+  Arch package and a per-user "any Linux" archive with install.sh; the four cursor themes;
+  the btogsOS wallpapers; the KDE Plasma look (colours, Plasma styles, window borders,
+  Konsole colours) taken from this build's btogsos-theme; and btogs Tray Icons.
+  Archives are reproducible, so unchanged downloads don't grow the site's history.
+- btogs Games and btogs Cleaner find their helpers next to themselves, and Discover
+  recognises apt or pacman directly, so both work when installed outside btogsOS.
+
 ## 0.2.1
 
 - Build: the package-name check skips packages btogsOS builds itself (the transitional

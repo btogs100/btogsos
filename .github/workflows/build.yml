@@ -170,9 +170,11 @@ jobs:
           rsync -a --delete --exclude conf/ --exclude db/ repo/ /tmp/pages/apt/
           cp "$(ls build/debs/btogsos-archive-keyring_*.deb | head -n1)" /tmp/pages/apt/btogsos-archive-keyring.deb
           cp scripts/enable-updates.sh /tmp/pages/apt/enable-updates.sh
+          # Extras page downloads (apps, themes, cursors for any Linux), from this build's packages
+          ./scripts/make-extras.sh /tmp/pages/extras build/debs
           cd /tmp/pages
           git config user.name "btogsOS CI"; git config user.email "ci@users.noreply.github.com"
-          git add -A apt
+          git add -A apt extras
           git diff --cached --quiet && { echo "repository unchanged"; exit 0; }
           git commit -q -m "APT repository: btogsOS $(. "$BTOS_DIR/config/build.conf"; echo "$BTOS_VERSION") (run ${{ github.run_id }})"
           for i in 1 2 3; do git push -q origin gh-pages && break; git pull -q --rebase origin gh-pages; done

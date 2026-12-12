@@ -23,7 +23,7 @@ Qt = QtCore.Qt
 HOME = Path.home()
 CACHE = Path(os.environ.get("XDG_CACHE_HOME", HOME / ".cache"))
 TRASH = Path(os.environ.get("XDG_DATA_HOME", HOME / ".local/share")) / "Trash"
-HELPER = "/usr/lib/btogs-cleaner/btogs-cleaner-helper"
+HELPER = str(Path(__file__).resolve().parent / "btogs-cleaner-helper")   # /usr/lib/btogs-cleaner on btogsOS
 ARCH = Path("/etc/arch-release").exists()
 PKG_CACHE = Path("/var/cache/pacman/pkg" if ARCH else "/var/cache/apt/archives")
 

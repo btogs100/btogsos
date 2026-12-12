@@ -6,15 +6,16 @@
 # "refresh" reloads the package lists.
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-CATALOG = Path("/usr/lib/btogs-games/catalog.json")
+CATALOG = Path(__file__).resolve().parent / "catalog.json"   # next to this helper (root-owned on btogsOS)
 
 
 def main():
-    arch = Path("/etc/arch-release").exists()
+    arch = shutil.which("pacman") is not None and shutil.which("apt-get") is None
     env = dict(os.environ, DEBIAN_FRONTEND="noninteractive", LANG="C.UTF-8")
     if sys.argv[1:] == ["refresh"]:
         return subprocess.call(["pacman", "-Sy"] if arch else ["apt-get", "update", "-q"], env=env)

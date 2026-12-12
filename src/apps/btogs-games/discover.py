@@ -21,7 +21,8 @@ Qt = QtCore.Qt
 HERE = Path(__file__).resolve().parent
 CATALOG = json.loads((HERE / "catalog.json").read_text())["games"]
 HELPER = HERE / "btogs-games-helper"
-ARCH = Path("/etc/arch-release").exists()
+ARCH = shutil.which("pacman") is not None and shutil.which("apt-cache") is None   # Arch, Manjaro, EndeavourOS…
+SUPPORTED = ARCH or shutil.which("apt-cache") is not None                          # …or Debian, Ubuntu, Mint…
 
 
 def _run(cmd):
@@ -233,7 +234,10 @@ class DiscoverPage(QtWidgets.QWidget):
                 shown += 1
                 i = info[pkg]
                 card.set_state(i["installed"], i["size"], "Working…" if self.busy_id == g["id"] else "")
-        if shown:
+        if not SUPPORTED:
+            self.note.setText("Discover installs games with apt or pacman, so it works on Debian, Ubuntu, Mint and "
+                              "Arch-based systems. On this system, look for these games in your software centre.")
+        elif shown:
             self.note.setText(f"{shown} games ready to install from your software sources.")
         else:
             self.note.setText("Couldn't find these games in your software sources. Check your internet "

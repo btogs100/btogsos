@@ -6,7 +6,7 @@ name: Build btogsOS Arch ISO
 on:
   push:
     branches: [main]
-    paths: ["arch/**", "assets/**", "src/gen/**", "src/apps/**", "src/installer/**", "scripts/ci-install-test.sh", "scripts/ci-stress-test.sh", "config/keys/**", ".github/workflows/build-arch.yml"]
+    paths: ["arch/**", "assets/**", "src/gen/**", "src/apps/**", "src/installer/**", "scripts/ci-install-test.sh", "scripts/ci-stress-test.sh", "scripts/make-extras.sh", "config/keys/**", ".github/workflows/build-arch.yml"]
   workflow_dispatch:
 
 permissions:
@@ -118,9 +118,16 @@ jobs:
           git clone -q --depth 1 -b gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/pages
           mkdir -p /tmp/pages/arch
           rsync -a --delete out-arch/repo/x86_64/ /tmp/pages/arch/x86_64/
+          # Extras page: the latest Arch packages of the btogs apps, under fixed names
+          mkdir -p /tmp/pages/extras/apps
+          for p in btogs-games btogs-cleaner; do
+            f=$(ls -t out-arch/repo/x86_64/"$p"-[0-9]*.pkg.tar.zst 2>/dev/null | head -n1)
+            [ -n "$f" ] && cp "$f" "/tmp/pages/extras/apps/$p.pkg.tar.zst"
+          done
+          python3 -c 'import json,os,sys; d="/tmp/pages/extras/apps"; json.dump({f: os.path.getsize(os.path.join(d,f)) for f in sorted(os.listdir(d)) if f.endswith(".pkg.tar.zst")}, open("/tmp/pages/extras/manifest-arch.json","w"), indent=1)'
           cd /tmp/pages
           git config user.name "btogsOS CI"; git config user.email "ci@users.noreply.github.com"
-          git add -A arch
+          git add -A arch extras
           git diff --cached --quiet && { echo "repository unchanged"; exit 0; }
           git commit -q -m "pacman repository: btogsOS Arch $(cat "$GITHUB_WORKSPACE/arch/VERSION") (run ${{ github.run_id }})"
           for i in 1 2 3; do git push -q origin gh-pages && break; git pull -q --rebase origin gh-pages; done
