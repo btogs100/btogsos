@@ -1,0 +1,137 @@
+btogsOS install test (arch): 2 CPUs, 4 GB RAM, 32 GB disk, UEFI — btogsos-arch-x86_64.iso
+
+  PASS  installer started
+  PASS  installer ran to the end
+  PASS  no installer errors
+  PASS  installed system booted on its own (UEFI)
+  PASS  installed system reached the desktop
+
+== Free space during the install
+Free space for the virtual disk:  108G
+  60s:  104G free for the virtual disk
+  120s:  103G free for the virtual disk
+  180s:  102G free for the virtual disk
+
+== Installer errors and warnings
+    .. Target cmd: QList("sh", "-c", "which plymouth") Exit code: 1 output:
+    .. Finished. Exit code: 0 output:
+Installation finished. No error reported.
+    .. Finished. Exit code: 0 output:
+Warning: os-prober will be executed to detect other bootable partitions.
+ERROR: mkdir /var/lock/dmraid
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+    .. Finished. Exit code: 0 output:
+
+== Installer log (last 60 lines)
+Warning: os-prober will be executed to detect other bootable partitions.
+Its output will be used to detect bootable binaries on them and create new boot entries.
+ERROR: mkdir /var/lock/dmraid
+Adding boot menu entry for UEFI Firmware Settings ...
+Adding boot menu entry for EFI BootNext: UiApp (Boot0000)
+Adding boot menu entry for EFI BootNext: btogsos (Boot0001)
+done
+16:06:52 [6]: virtual void Calamares::JobThread::run()
+    Starting job "Unmounting file systems…" ( 34 / 34 ) 
+16:06:52 [6]: Calamares::JobResult unmountTargetMounts(const QString&)
+    Read 7 entries from "/tmp/calamares-root-0hfc47ef/" 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-0hfc47ef/sys/firmware/efi/efivars") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-0hfc47ef/sys/firmware/efi/efivars (efivarfs) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-0hfc47ef/sys") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-0hfc47ef/sys (sys) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-0hfc47ef/run/udev") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-0hfc47ef/run/udev (run) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-0hfc47ef/run") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-0hfc47ef/run (tmpfs) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-0hfc47ef/proc") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-0hfc47ef/proc (proc) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-0hfc47ef/dev") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-0hfc47ef/dev (dev) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-0hfc47ef/boot/efi") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-0hfc47ef/boot/efi (/dev/nvme0n1p1) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+    .. Running QList("umount", "-lv", "/tmp/calamares-root-0hfc47ef") 
+    .. Finished. Exit code: 0 output:
+umount: /tmp/calamares-root-0hfc47ef (/dev/nvme0n1p2) unmounted
+    .. Running QList("udevadm", "settle") 
+    .. Running QList("sync") 
+16:06:52 [6]: void Config::doNotify(bool, bool)
+    Notification not sent; completion: succeeded 
+16:06:52 [6]: void {anonymous}::PowerManagementInterface::uninhibitSleep()
+    Sleep was never inhibited. 
+16:07:00 [6]: void Config::doRestart(bool)
+    mode= "never"  user wants restart? false force restart? false 
+Shutting down Calamares... 
+Finished shutdown. 
+=== CALAMARES SESSION LOG END
+
+== Installed system: failures
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "btogsos" from HD(1,GPT,A7D1610C-4EE6-4B0C-90DE-65CBEE2D80A7,0x1000,0x100000)/\EFI\btogsos\grubx64.efi
+BdsDxe: starting Boot0001 "btogsos" from HD(1,GPT,A7D1610C-4EE6-4B0C-90DE-65CBEE2D80A7,0x1000,0x100000)/\EFI\btogsos\grubx64.efi
+
+== Installed system: last 40 lines
+         Starting Hostname Service...
+[  OK  ] Started User Login Management.
+[  OK  ] Started Authorization Manager.
+         Starting Modem Manager...
+[  OK  ] Started Hostname Service.
+[  OK  ] Listening on Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[  OK  ] Started Modem Manager.
+         Starting Network Manager Script Dispatcher Service...
+[  OK  ] Started Network Manager.
+[  OK  ] Reached target Network.
+         Starting Permit User Sessions...
+[  OK  ] Started Network Manager Script Dispatcher Service.
+[  OK  ] Finished Permit User Sessions.
+[  OK  ] Started Simple Desktop Display Manager.
+[  OK  ] Started Serial Getty on ttyS0.
+[  OK  ] Reached target Login Prompts.
+[  OK  ] Reached target Multi-User System.
+         Starting Power Profiles daemon...
+[  OK  ] Started Power Profiles daemon.
+[  OK  ] Reached target Graphical Interface.
+[  OK  ] Created slice User Slice of UID 1000.
+         Starting User Runtime Directory /run/user/1000...
+[  OK  ] Finished User Runtime Directory /run/user/1000.
+         Starting User Manager for UID 1000...
+[  OK  ] Started User Manager for UID 1000.
+[  OK  ] Started Session 1 of User citest.
+         Starting RealtimeKit Scheduling Policy Service...
+[  OK  ] Started RealtimeKit Scheduling Policy Service.
+         Starting Daemon for power management...
+[  OK  ] Started Daemon for power management.
+         Starting Accounts Service...
+[  OK  ] Started Accounts Service.
+         Starting Disk Manager...
+[  OK  ] Started Disk Manager.
+         Starting flatpak system helper...
+[  OK  ] Started flatpak system helper.
+[!p]104\[?7h[1G[0J7[32766;32766H[6n8[!p]104\[?7h[1G[0J7[32766;32766H[6n8]3008;start=dbfc1b2d3a224db99139e0ba2f833365;user=root;hostname=btogsos-x8664;machineid=f7abb484edea494db8943a531b86d8ad;bootid=28442549d1f14da9a3018f8d6ab795fd;pid=410;pidfdid=4291;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=96f0f3a315cd47ee868a71bcf7d4d01b;type=service\P+q6E616D65\
+Arch Linux 7.3.8-arch1-1 (ttyS0)
+
+btogsos-x8664 login: 

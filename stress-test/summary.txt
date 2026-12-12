@@ -1,0 +1,38 @@
+btogsOS stability test (arch): 2 CPUs, 4 GB RAM, UEFI — btogsos-arch-x86_64.iso
+
+  PASS  desktop started
+  PASS  test ran to the end (apps x3, memory pressure, 20 min soak)
+  PASS  desktop survived everything
+  PASS  no crashes
+  PASS  nothing killed for lack of memory
+
+== Steps
+started; desktop processes: budgie-panel labwc budgie-daemon
+idle suspend on AC: 'nothing'
+idle after login: RAM used 708 MB, available 3191 MB, swap/zram used 0 MB, load 1.21 0.28 0.09
+apps: nemo ptyxis gnome-text-editor budgie-control-center loupe file-roller gnome-calculator btogs-cleaner btogs-blocks firefox
+round 1, all apps open: RAM used 2058 MB, available 1842 MB, swap/zram used 12 MB, load 1.54 0.56 0.20
+round 2, all apps open: RAM used 2038 MB, available 1862 MB, swap/zram used 11 MB, load 1.02 0.61 0.24
+round 3, all apps open: RAM used 2164 MB, available 1735 MB, swap/zram used 11 MB, load 1.01 0.72 0.30
+after closing the apps: RAM used 1561 MB, available 2339 MB, swap/zram used 11 MB, load 0.93 0.72 0.30
+memory pressure: finished (rc=0)
+after memory pressure: RAM used 942 MB, available 2957 MB, swap/zram used 771 MB, load 0.76 0.70 0.31
+soak, 5 min: RAM used 1428 MB, available 2472 MB, swap/zram used 688 MB, load 0.00 0.27 0.23
+soak, 10 min: RAM used 1414 MB, available 2485 MB, swap/zram used 688 MB, load 0.00 0.09 0.15
+soak, 15 min: RAM used 1410 MB, available 2489 MB, swap/zram used 687 MB, load 0.00 0.02 0.10
+soak, 20 min: RAM used 1412 MB, available 2488 MB, swap/zram used 687 MB, load 0.00 0.00 0.06
+desktop processes still running: budgie-panel labwc budgie-daemon
+desktop processes gone: none
+done
+
+== Report
+=== STRESS REPORT BEGIN
+--- crashes (core dumps)
+--- kernel: out of memory, hangs, oopses
+--- systemd-oomd kills
+--- failed services
+● systemd-networkd-wait-online.service loaded failed failed Wait for Network to be Online
+--- programs that crashed (journal)
+--- zram
+zram0: size 1950 MB, algorithm lzo-rle lzo lz4 lz4hc [zstd] deflate 842 , stats   528384   120278   589824        0   589824        0        0        0        0
+=== STRESS REPORT END

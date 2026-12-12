@@ -1,0 +1,112 @@
+btogsOS Arch live boot test: btogsos-arch-x86_64.iso, 300s
+
+== Milestones
+  MISSING Run /init
+  ok      airootfs
+  ok      Reached target.*Basic System
+  ok      btogsOS live session setup
+  ok      Simple Desktop Display Manager
+  MISSING Reached target.*Graphical
+  MISSING Startup finished
+
+== Failures
+      1 vkEnumeratePhysicalDevices(): Initialization of an object could not be completed for implementation-specific reasons. (VK_ERROR_INITIALIZATION_FAILED) (-3)
+
+== In-system report (failed units, errors)
+btogsos login: === BTOGSOS-CI-REPORT BEGIN ===
+--- failed system units
+--- failed user units (btogsos)
+--- errors logged this boot (priority err and worse, all sessions)
+[    5.393858] btogsos kernel: virt/tdx: TDX not supported by the host platform
+[   15.810512] btogsos sddm-helper[708]: gkr-pam: couldn't unlock the login keyring.
+--- warnings from the desktop session (last 80)
+      3 statusnotifier.vala:149: Registered status notifier host org.freedesktop.StatusNotifierHost-budgie_522e5500-f5be-11f1-b0bc-525400123456
+      2 brightness-util.vala:49: No backlight device found in /sys/class/backlight
+      2 WARNING: Desktop file /etc/xdg/autostart/org.buddiesofbudgie.SettingsDaemon.DiskUtilityNotify.desktop for application org.buddiesofbudgie.SettingsDaemon.DiskUtilityNotify.desktop could not be parsed or references a missing TryExec binary
+      1 vkEnumeratePhysicalDevices(): Initialization of an object could not be completed for implementation-specific reasons. (VK_ERROR_INITIALIZATION_FAILED) (-3)
+      1 statusnotifier.vala:155: Unregistered status notifier host org.freedesktop.StatusNotifierHost-budgie_522e5500-f5be-11f1-b0bc-525400123456
+      1 statusnotifier.vala:149: Registered status notifier host org.freedesktop.StatusNotifierHost-budgie_daemon
+      1 statusnotifier.vala:119: Registering item with service=/org/ayatana/NotificationItem/nm_applet, path=/org/ayatana/NotificationItem/nm_applet, name=:1.63, sender=:1.63, owner=:1.63
+      1 statusnotifier.vala:117: Received register request for item with service=/org/ayatana/NotificationItem/nm_applet, path=/org/ayatana/NotificationItem/nm_applet, name=:1.63, sender=:1.63, owner=:1.63
+      1 spa.bluez5: BlueZ system service is not available
+      1 osd.vala:161: Cannot move OSD: WaylandClient not initialized
+      1 notifications_view.vala:186: Unable to connect to notifications dispatcher: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+      1 manager.vala:1078: No panels to load
+      1 gtk_widget_destroy: assertion 'GTK_IS_WIDGET (widget)' failed
+      1 gsd_power_backlight_abs_to_percentage: assertion 'max > min' failed
+      1 g_value_unset: assertion 'value_table' failed
+      1 g_object_ref_sink: assertion 'G_IS_OBJECT (object)' failed
+      1 default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+      1 can't peek value table for type '<unknown>' which is not currently referenced
+      1 budgie_desktop_view.vala:338: Trash folder does not exist. Creating the necessary directories.
+      1 budgie_app_sound_control_construct: assertion 'c_primary != NULL' failed
+      1 background.vala:147: Failed to set the background '/usr/share/backgrounds/btogsos/ember-dark.png': GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.DisplayManager.AccountsService”
+      1 Vulkan: Loader Message: setup_loader_term_phys_devs:  Failed to detect any valid GPUs in the current config
+      1 Vulkan: ../mesa-26.3.1/src/amd/vulkan/radv_physical_device.c:2682: failed to query GPU info (VK_ERROR_INCOMPATIBLE_DRIVER)
+      1 Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Thumbnailer1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Thumbnailer1'.
+      1 Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Manager1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Manager1'.
+      1 Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Cache1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Cache1'.
+      1 Service file '/usr/share//dbus-1/services/nemo.service' is not named after the D-Bus name 'org.Nemo'.
+      1 Service file '/usr/share//dbus-1/services/nemo.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+      1 OverlayMenus.vala:129: Unable to connect to Budgie XDGDirTracker: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+      1 Failed to stop rygel.service: GDBus.Error:org.freedesktop.systemd1.NoSuchUnit: Unit rygel.service not loaded.
+      1 Failed to stop orca.service: GDBus.Error:org.freedesktop.systemd1.NoSuchUnit: Unit orca.service not loaded.
+      1 Failed to stop gnome-user-share-webdav.service: GDBus.Error:org.freedesktop.systemd1.NoSuchUnit: Unit gnome-user-share-webdav.service not loaded.
+      1 Failed to get screen saver status: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+      1 Failed to fetch USBGuard parameters: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+      1 Failed to disable orca.service: GDBus.Error:org.freedesktop.systemd1.NoSuchUnit: Unit orca.service does not exist
+      1 Error setting property 'PowerSaveMode' on interface org.gnome.Mutter.DisplayConfig: Cannot invoke method; proxy is for the well-known name org.gnome.Mutter.DisplayConfig without an owner, and proxy was constructed with the G_DBUS_PROXY_FLAGS_DO_NOT_AUTO_START flag (g-io-error-quark, 0)
+      1 ../glib/gobject/gtype.c:4158: type id '2' is invalid
+=== BTOGSOS-CI-REPORT END ===
+
+== Last 50 lines
+[  OK  ] Started RealtimeKit Scheduling Policy Service.
+         Starting Daemon for power management...
+[!p]104\[?7h[1G[0J7[32766;32766H[6n8[!p]104\[?7h[1G[0J7[32766;32766H[6n8]3008;start=34225a64a8804d1c81f68800d1af71e7;user=root;hostname=btogsos;machineid=5f10fc7dff3242b687a7cda0e6636df6;bootid=739ead0fea8e4601884ac2496a894e4c;pid=663;pidfdid=4429;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=22f3e42a19d84806bb410fa8cb91ff88;type=service\P+q6E616D65\
+Arch Linux 7.3.8-arch1-1 (ttyS0)
+
+btogsos login: === BTOGSOS-CI-REPORT BEGIN ===
+--- failed system units
+--- failed user units (btogsos)
+--- errors logged this boot (priority err and worse, all sessions)
+[    5.393858] btogsos kernel: virt/tdx: TDX not supported by the host platform
+[   15.810512] btogsos sddm-helper[708]: gkr-pam: couldn't unlock the login keyring.
+--- warnings from the desktop session (last 80)
+      3 statusnotifier.vala:149: Registered status notifier host org.freedesktop.StatusNotifierHost-budgie_522e5500-f5be-11f1-b0bc-525400123456
+      2 brightness-util.vala:49: No backlight device found in /sys/class/backlight
+      2 WARNING: Desktop file /etc/xdg/autostart/org.buddiesofbudgie.SettingsDaemon.DiskUtilityNotify.desktop for application org.buddiesofbudgie.SettingsDaemon.DiskUtilityNotify.desktop could not be parsed or references a missing TryExec binary
+      1 vkEnumeratePhysicalDevices(): Initialization of an object could not be completed for implementation-specific reasons. (VK_ERROR_INITIALIZATION_FAILED) (-3)
+      1 statusnotifier.vala:155: Unregistered status notifier host org.freedesktop.StatusNotifierHost-budgie_522e5500-f5be-11f1-b0bc-525400123456
+      1 statusnotifier.vala:149: Registered status notifier host org.freedesktop.StatusNotifierHost-budgie_daemon
+      1 statusnotifier.vala:119: Registering item with service=/org/ayatana/NotificationItem/nm_applet, path=/org/ayatana/NotificationItem/nm_applet, name=:1.63, sender=:1.63, owner=:1.63
+      1 statusnotifier.vala:117: Received register request for item with service=/org/ayatana/NotificationItem/nm_applet, path=/org/ayatana/NotificationItem/nm_applet, name=:1.63, sender=:1.63, owner=:1.63
+      1 spa.bluez5: BlueZ system service is not available
+      1 osd.vala:161: Cannot move OSD: WaylandClient not initialized
+      1 notifications_view.vala:186: Unable to connect to notifications dispatcher: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+      1 manager.vala:1078: No panels to load
+      1 gtk_widget_destroy: assertion 'GTK_IS_WIDGET (widget)' failed
+      1 gsd_power_backlight_abs_to_percentage: assertion 'max > min' failed
+      1 g_value_unset: assertion 'value_table' failed
+      1 g_object_ref_sink: assertion 'G_IS_OBJECT (object)' failed
+      1 default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+      1 can't peek value table for type '<unknown>' which is not currently referenced
+      1 budgie_desktop_view.vala:338: Trash folder does not exist. Creating the necessary directories.
+      1 budgie_app_sound_control_construct: assertion 'c_primary != NULL' failed
+      1 background.vala:147: Failed to set the background '/usr/share/backgrounds/btogsos/ember-dark.png': GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.DisplayManager.AccountsService”
+      1 Vulkan: Loader Message: setup_loader_term_phys_devs:  Failed to detect any valid GPUs in the current config
+      1 Vulkan: ../mesa-26.3.1/src/amd/vulkan/radv_physical_device.c:2682: failed to query GPU info (VK_ERROR_INCOMPATIBLE_DRIVER)
+      1 Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Thumbnailer1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Thumbnailer1'.
+      1 Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Manager1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Manager1'.
+      1 Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Cache1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Cache1'.
+      1 Service file '/usr/share//dbus-1/services/nemo.service' is not named after the D-Bus name 'org.Nemo'.
+      1 Service file '/usr/share//dbus-1/services/nemo.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+      1 OverlayMenus.vala:129: Unable to connect to Budgie XDGDirTracker: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+      1 Failed to stop rygel.service: GDBus.Error:org.freedesktop.systemd1.NoSuchUnit: Unit rygel.service not loaded.
+      1 Failed to stop orca.service: GDBus.Error:org.freedesktop.systemd1.NoSuchUnit: Unit orca.service not loaded.
+      1 Failed to stop gnome-user-share-webdav.service: GDBus.Error:org.freedesktop.systemd1.NoSuchUnit: Unit gnome-user-share-webdav.service not loaded.
+      1 Failed to get screen saver status: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+      1 Failed to fetch USBGuard parameters: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+      1 Failed to disable orca.service: GDBus.Error:org.freedesktop.systemd1.NoSuchUnit: Unit orca.service does not exist
+      1 Error setting property 'PowerSaveMode' on interface org.gnome.Mutter.DisplayConfig: Cannot invoke method; proxy is for the well-known name org.gnome.Mutter.DisplayConfig without an owner, and proxy was constructed with the G_DBUS_PROXY_FLAGS_DO_NOT_AUTO_START flag (g-io-error-quark, 0)
+      1 ../glib/gobject/gtype.c:4158: type id '2' is invalid
+=== BTOGSOS-CI-REPORT END ===

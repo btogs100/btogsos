@@ -1,0 +1,4 @@
+Free space for the virtual disk:  108G
+  60s:  104G free for the virtual disk
+  120s:  103G free for the virtual disk
+  180s:  102G free for the virtual disk
