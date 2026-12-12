@@ -211,3 +211,7 @@ details p { margin: 0 0 16px; }
 .cursor-card.frost .btn.primary { background: var(--focus); border-color: var(--focus); }
 .cursor-how { font-size: 14px; color: var(--muted); max-width: 860px; }
 .cursor-card.mono .btn { border-color: var(--strong); color: var(--strong); }
+
+/* btogs Games band */
+.games-band { margin: 8px 0 56px; }
+.games-band img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
