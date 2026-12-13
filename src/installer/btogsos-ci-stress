@@ -28,7 +28,7 @@ import sys, time
 sys.path.insert(0, "/usr/lib/btogs-games")
 import discover as D
 t = time.time()
-names = sorted({n for g in D.CATALOG for n in g["arch" if D.ARCH else "debian"]})
+names = sorted({n for g in D.CATALOG for n in g.get("arch" if D.ARCH else "debian", [])})
 info = D.query(names)
 ok = [n for n in names if info[n]["available"]]
 print(f"{'pacman' if D.ARCH else 'apt'}; lists missing: {D.lists_missing()}; {len(ok)} of {len(names)} available in {time.time() - t:.0f} s")
