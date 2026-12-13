@@ -1,0 +1,42 @@
+btogsOS stability test (arch): 2 CPUs, 4 GB RAM, UEFI — btogsos-arch-x86_64.iso
+
+  PASS  desktop started
+  PASS  test ran to the end (apps x3, memory pressure, 20 min soak)
+  PASS  desktop survived everything
+  PASS  no crashes
+  PASS  nothing killed for lack of memory
+
+== Steps
+started; desktop processes: budgie-panel labwc budgie-daemon
+idle suspend on AC: 'nothing'
+idle after login: RAM used 694 MB, available 3205 MB, swap/zram used 0 MB, load 0.21 0.05 0.02
+discover: system package lists: 0 files
+discover: password agent: budgie-polkit-dialog 
+discover: pacman; lists missing: False; 10 of 14 available in 1 s
+discover: available: 0ad(about 3.4 GB) hedgewars(about 178 MB) kmahjongg(about 5 MB) kmines(about 2 MB) kpat(about 6 MB) luanti(about 30 MB) pingus(about 23 MB) supertux(about 320 MB) supertuxkart(about 774 MB) wesnoth(about 560 MB)
+discover: not offered: extremetuxracer frozen-bubble neverball xmoto
+apps: nemo ptyxis gnome-text-editor budgie-control-center loupe file-roller gnome-calculator btogs-cleaner btogs-games firefox
+round 1, all apps open: RAM used 2118 MB, available 1780 MB, swap/zram used 0 MB, load 0.71 0.26 0.09
+round 2, all apps open: RAM used 2085 MB, available 1813 MB, swap/zram used 0 MB, load 0.51 0.29 0.11
+round 3, all apps open: RAM used 2212 MB, available 1686 MB, swap/zram used 7 MB, load 0.32 0.28 0.11
+after closing the apps: RAM used 1633 MB, available 2265 MB, swap/zram used 7 MB, load 0.27 0.27 0.11
+memory pressure: finished (rc=0)
+after memory pressure: RAM used 1055 MB, available 2843 MB, swap/zram used 756 MB, load 0.43 0.31 0.13
+soak, 5 min: RAM used 1565 MB, available 2333 MB, swap/zram used 674 MB, load 0.00 0.11 0.08
+soak, 10 min: RAM used 1493 MB, available 2405 MB, swap/zram used 673 MB, load 0.00 0.03 0.05
+soak, 15 min: RAM used 1490 MB, available 2408 MB, swap/zram used 673 MB, load 0.00 0.00 0.02
+soak, 20 min: RAM used 1491 MB, available 2408 MB, swap/zram used 673 MB, load 0.00 0.00 0.00
+desktop processes still running: budgie-panel labwc budgie-daemon
+desktop processes gone: none
+done
+
+== Report
+=== STRESS REPORT BEGIN
+--- crashes (core dumps)
+--- kernel: out of memory, hangs, oopses
+--- systemd-oomd kills
+--- failed services
+--- programs that crashed (journal)
+--- zram
+zram0: size 1949 MB, algorithm lzo-rle lzo lz4 lz4hc [zstd] deflate 842 , stats     4096       64    20480        0    20480        0        0        0        0
+=== STRESS REPORT END

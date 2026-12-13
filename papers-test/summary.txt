@@ -1,0 +1,55 @@
+btogsOS stability test (arch, with btogs Papers: Aurora + thunderstorm): 2 CPUs, 4 GB RAM, UEFI — btogsos-arch-x86_64.iso
+
+  PASS  desktop started
+  PASS  test ran to the end (apps x3, memory pressure, 20 min soak)
+  PASS  desktop survived everything
+  PASS  no crashes
+  PASS  nothing killed for lack of memory
+
+== Steps
+started; desktop processes: budgie-panel labwc budgie-daemon
+idle suspend on AC: 'nothing'
+idle after login: RAM used 701 MB, available 3197 MB, swap/zram used 0 MB, load 0.29 0.06 0.02
+discover: system package lists: 0 files
+discover: password agent: budgie-polkit-dialog 
+discover: pacman; lists missing: False; 10 of 14 available in 1 s
+discover: available: 0ad(about 3.4 GB) hedgewars(about 178 MB) kmahjongg(about 5 MB) kmines(about 2 MB) kpat(about 6 MB) luanti(about 30 MB) pingus(about 23 MB) supertux(about 320 MB) supertuxkart(about 774 MB) wesnoth(about 560 MB)
+discover: not offered: extremetuxracer frozen-bubble neverball xmoto
+plain desktop (no live wallpaper): CPU 0% busy (both cores)
+plain desktop (no live wallpaper): RAM used 781 MB, available 3118 MB, swap/zram used 0 MB, load 0.10 0.05 0.01
+plain desktop (no live wallpaper): busiest: 
+btogs Papers: livewall running
+Aurora + thunderstorm, desktop visible: CPU 67% busy (both cores), drawing n/a frames/s (wallpaper target 15)
+Aurora + thunderstorm, desktop visible: RAM used 1063 MB, available 2835 MB, swap/zram used 0 MB, load 1.80 0.90 0.35
+Aurora + thunderstorm, desktop visible: busiest: qml6 96.3% cpu, 400 MB; labwc 41.6% cpu, 179 MB; 
+apps: nemo ptyxis gnome-text-editor budgie-control-center loupe file-roller gnome-calculator btogs-cleaner btogs-games firefox
+round 1, all apps open: RAM used 2237 MB, available 1661 MB, swap/zram used 159 MB, load 1.78 1.13 0.47
+round 1 with the wallpaper: CPU 0% busy
+round 2, all apps open: RAM used 2251 MB, available 1648 MB, swap/zram used 157 MB, load 1.00 1.05 0.49
+round 3, all apps open: RAM used 2397 MB, available 1501 MB, swap/zram used 158 MB, load 0.48 0.90 0.47
+after closing the apps: RAM used 1813 MB, available 2085 MB, swap/zram used 158 MB, load 0.48 0.89 0.47
+memory pressure: finished (rc=0)
+after memory pressure: RAM used 869 MB, available 3030 MB, swap/zram used 1313 MB, load 0.50 0.85 0.47
+soak, 5 min: RAM used 1276 MB, available 2622 MB, swap/zram used 1231 MB, load 0.02 0.37 0.37
+soak, 10 min: RAM used 1267 MB, available 2632 MB, swap/zram used 1231 MB, load 0.06 0.14 0.26
+soak, 15 min: RAM used 1268 MB, available 2630 MB, swap/zram used 1229 MB, load 0.00 0.04 0.17
+soak, 20 min: RAM used 1267 MB, available 2631 MB, swap/zram used 1229 MB, load 0.00 0.01 0.12
+Aurora + thunderstorm after 20 min, desktop visible again: CPU 0% busy (both cores), drawing n/a frames/s (wallpaper target 15)
+Aurora + thunderstorm after 20 min, desktop visible again: RAM used 953 MB, available 2946 MB, swap/zram used 1227 MB, load 0.00 0.00 0.09
+Aurora + thunderstorm after 20 min, desktop visible again: busiest: 
+btogs Papers still running: yes
+desktop processes still running: budgie-panel labwc budgie-daemon
+desktop processes gone: none
+done
+
+== Report
+=== STRESS REPORT BEGIN
+--- crashes (core dumps)
+--- kernel: out of memory, hangs, oopses
+--- systemd-oomd kills
+--- failed services
+● systemd-networkd-wait-online.service loaded failed failed Wait for Network to be Online
+--- programs that crashed (journal)
+--- zram
+zram0: size 1949 MB, algorithm lzo-rle lzo lz4 lz4hc [zstd] deflate 842 , stats     4096       64    20480        0    20480        0        0        0        0
+=== STRESS REPORT END
