@@ -11,6 +11,7 @@ import json
 import re
 import shlex
 import shutil
+import sys
 import subprocess
 import time
 from pathlib import Path
@@ -62,7 +63,14 @@ def arch_dbpath() -> str | None:
         return None
     dbs = list((PACDB / "sync").glob("*.db"))
     if not dbs or time.time() - min(p.stat().st_mtime for p in dbs) > 6 * 3600:
-        _run(["fakeroot", "--", "pacman", "-Sy", "--dbpath", str(PACDB), "--logfile", "/dev/null"], timeout=180)
+        # pacman 7 downloads as the "alpm" user inside a filesystem sandbox, which can't write
+        # to a folder in our home; Arch's own checkupdates turns that sandbox off the same way.
+        base = ["fakeroot", "--", "pacman", "-Sy", "--dbpath", str(PACDB), "--logfile", "/dev/null"]
+        r = _run(base[:4] + ["--disable-sandbox-filesystem"] + base[4:], timeout=180)
+        if r is not None and r.returncode and "disable-sandbox" in (r.stderr or ""):
+            r = _run(base, timeout=180)                  # an older pacman without that option
+        if r is not None and r.returncode:
+            print("btogs Games: couldn't load the package lists:", (r.stderr or "").strip()[-300:], file=sys.stderr)
     return str(PACDB) if list((PACDB / "sync").glob("*.db")) else None
 
 

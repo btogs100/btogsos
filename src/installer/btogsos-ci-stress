@@ -25,6 +25,7 @@ if [ -d /usr/lib/btogs-games ]; then
   say "discover: password agent: $(pgrep -a -f 'polkit.*(agent|kde|gnome|dialog)|budgie-polkit|polkit-mate|lxpolkit' 2>/dev/null | awk '{print $2}' | xargs -r -n1 basename | sort -u | tr '\n' ' ')"
   python3 - <<'PY' 2>&1 | sed 's/^/BTOGSOS-CI-STRESS: discover: /' | sudo tee /dev/ttyS0 >/dev/null
 import sys, time
+sys.stderr = sys.stdout
 sys.path.insert(0, "/usr/lib/btogs-games")
 import discover as D
 t = time.time()
