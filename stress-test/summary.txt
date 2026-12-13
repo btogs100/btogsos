@@ -1,0 +1,39 @@
+btogsOS stability test (debian): 2 CPUs, 4 GB RAM, UEFI — btogsos-0.2.3-amd64.iso
+
+  PASS  desktop started
+  PASS  test ran to the end (apps x3, memory pressure, 20 min soak)
+  PASS  desktop survived everything
+  PASS  no crashes
+  PASS  nothing killed for lack of memory
+
+== Steps
+started; desktop processes: plasmashell kwin_wayland
+idle suspend on AC: n/a
+idle after login: RAM used 1009 MB, available 2906 MB, swap/zram used 0 MB, load 0.53 0.12 0.04
+discover: system package lists: 8 files
+discover: password agent: polkit-kde-authentication-agent-1 
+apps: dolphin konsole kate systemsettings okular gwenview ark btogs-cleaner btogs-games firefox-esr
+round 1, all apps open: RAM used 3012 MB, available 903 MB, swap/zram used 72 MB, load 2.53 0.84 0.30
+round 2, all apps open: RAM used 3147 MB, available 768 MB, swap/zram used 292 MB, load 1.66 0.93 0.36
+round 3, all apps open: RAM used 3178 MB, available 737 MB, swap/zram used 651 MB, load 0.99 0.89 0.38
+after closing the apps: RAM used 2332 MB, available 1583 MB, swap/zram used 651 MB, load 0.84 0.86 0.37
+memory pressure: finished (rc=0)
+after memory pressure: RAM used 1831 MB, available 2083 MB, swap/zram used 1266 MB, load 0.61 0.80 0.37
+soak, 5 min: RAM used 2463 MB, available 1452 MB, swap/zram used 1123 MB, load 0.01 0.33 0.28
+soak, 10 min: RAM used 2463 MB, available 1452 MB, swap/zram used 1121 MB, load 0.00 0.11 0.19
+soak, 15 min: RAM used 2482 MB, available 1433 MB, swap/zram used 1120 MB, load 0.00 0.03 0.13
+soak, 20 min: RAM used 2484 MB, available 1431 MB, swap/zram used 1120 MB, load 0.00 0.00 0.08
+desktop processes still running: plasmashell kwin_wayland
+desktop processes gone: none
+done
+
+== Report
+=== STRESS REPORT BEGIN
+--- crashes (core dumps)
+--- kernel: out of memory, hangs, oopses
+--- systemd-oomd kills
+--- failed services
+--- programs that crashed (journal)
+--- zram
+zram0: size 1957 MB, algorithm lz4 lz4hc [zstd] deflate , stats 1046433792 187779870 217337856        0 262094848     7486        0     4905     8534
+=== STRESS REPORT END
