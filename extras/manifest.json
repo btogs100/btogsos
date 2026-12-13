@@ -1,10 +1,10 @@
 {
- "version": "0.2.1",
+ "version": "0.2.3",
  "files": {
-  "apps/btogs-cleaner.deb": 8308,
-  "apps/btogs-cleaner.tar.gz": 6975,
-  "apps/btogs-games.deb": 22112,
-  "apps/btogs-games.tar.gz": 22953,
+  "apps/btogs-cleaner.deb": 8332,
+  "apps/btogs-cleaner.tar.gz": 6976,
+  "apps/btogs-games.deb": 33508,
+  "apps/btogs-games.tar.gz": 36599,
   "themes/btogs-tray-icons.tar.gz": 15275,
   "themes/btogsos-plasma-theme.tar.gz": 202012,
   "themes/btogsos-wallpapers.zip": 19725737,
